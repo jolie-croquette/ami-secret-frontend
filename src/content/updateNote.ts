@@ -34,12 +34,12 @@ export const PWA_INSTALL_INSTRUCTIONS = {
     'Ouvre amisecret.xyz dans Safari.',
     'Touche l’icône de partage (carré avec une flèche vers le haut).',
     'Choisis « Sur l’écran d’accueil ».',
-    'Touche « Ajouter » : l’icône Ami Secret apparaît sur ton écran d’accueil.',
+    'Touche « Ajouter » : l’icône Kidonne apparaît sur ton écran d’accueil.',
   ],
   android: [
     'Ouvre amisecret.xyz dans Chrome.',
     'Touche le menu (⋮) en haut à droite.',
     'Choisis « Ajouter à l’écran d’accueil » (ou « Installer l’application »).',
-    'Confirme : l’icône Ami Secret apparaît sur ton écran d’accueil.',
+    'Confirme : l’icône Kidonne apparaît sur ton écran d’accueil.',
   ],
 };

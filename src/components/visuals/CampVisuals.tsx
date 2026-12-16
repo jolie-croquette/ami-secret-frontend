@@ -1,5 +1,5 @@
 /**
- * Illustrations d'Ami Secret, direction « La pige ».
+ * Illustrations de Kidonne, direction « La pige ».
  * Tout part de l'objet réel : des bouts de papier pliés qu'on pige dans une tuque.
  * Dessiné à la main en SVG et en CSS : aucune image externe, aucun emoji.
  */

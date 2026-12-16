@@ -51,7 +51,7 @@ export default function LandingPage() {
               Fini les petits papiers dans la tuque.
             </h1>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-camp-bark sm:text-[18px]">
-              Ami Secret fait le tirage de ton échange de cadeaux, peu importe l’occasion, garde chaque nom secret et envoie les
+              Kidonne fait le tirage de ton échange de cadeaux, peu importe l’occasion, garde chaque nom secret et envoie les
               rappels jusqu’au jour J. Gratuit, sans pub, en français.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

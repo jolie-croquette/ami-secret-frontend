@@ -39,7 +39,7 @@ export default function InstallPrompt() {
         <div className="flex-1 min-w-0">
           <p className="font-display font-semibold text-camp-ink text-sm">Installer l'app</p>
           <p className="text-xs text-camp-bark mt-0.5">
-            Accède à Ami Secret directement depuis ton écran d'accueil.
+            Accède à Kidonne directement depuis ton écran d'accueil.
           </p>
           <button
             type="button"

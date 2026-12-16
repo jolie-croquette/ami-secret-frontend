@@ -3,7 +3,7 @@ import { ArrowLeft, ScrollText } from 'lucide-react';
 
 const LAST_UPDATED = '30 juin 2026';
 const CONTACT_EMAIL = 'no-reply@amisecret.xyz';
-const SITE_NAME = 'Ami Secret';
+const SITE_NAME = 'Kidonne';
 const SITE_URL = 'https://amisecret.xyz';
 
 export default function TermsOfUse() {

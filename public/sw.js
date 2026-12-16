@@ -111,7 +111,7 @@ async function handleShareTarget(request) {
 // ── Push notifications ─────────────────────────────────────────────────────────
 self.addEventListener('push', (event) => {
   const data = event.data ? event.data.json() : {};
-  const title = data.title || 'Ami Secret';
+  const title = data.title || 'Kidonne';
   event.waitUntil(
     self.registration.showNotification(title, {
       body: data.body,

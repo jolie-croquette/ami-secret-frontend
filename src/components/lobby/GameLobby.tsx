@@ -905,7 +905,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
             </p>
             <p className="mb-5 flex items-start justify-center gap-1.5 text-center text-xs text-camp-bark/70">
               <AlertTriangle aria-hidden className="mt-0.5 h-3.5 w-3.5 shrink-0 text-camp-sun" />
-              Si tu partages une photo, fais attention à ne pas révéler l'identité de ton Ami Secret.
+              Si tu partages une photo, fais attention à ne pas révéler l'identité de ton ami secret.
             </p>
             <label className="mb-4 flex cursor-pointer items-center gap-2 text-sm text-camp-bark select-none">
               <input

@@ -63,10 +63,10 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-camp-ink/10 bg-white">
       <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6">
-        <Link to={auth?.user ? '/dashboard' : '/'} className="group flex items-center gap-2.5" aria-label="Ami Secret, accueil">
+        <Link to={auth?.user ? '/dashboard' : '/'} className="group flex items-center gap-2.5" aria-label="Kidonne, accueil">
           <LogoMark className="h-9 w-9 " />
           <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-tight text-camp-ink sm:text-[21px]">
-            Ami Secret
+            Kidonne
           </span>
         </Link>
 

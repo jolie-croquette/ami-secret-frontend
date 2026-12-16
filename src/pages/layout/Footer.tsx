@@ -9,7 +9,7 @@ export default function Footer() {
         <div className="flex items-center gap-2.5">
           <LogoMark className="h-8 w-8" />
           <div>
-            <p className="text-[17px] font-semibold">Ami Secret</p>
+            <p className="text-[17px] font-semibold">Kidonne</p>
             <p className="text-[13.5px] text-camp-bark">Fait au Québec par Splash, {year}.</p>
           </div>
         </div>

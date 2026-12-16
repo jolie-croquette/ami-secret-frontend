@@ -56,7 +56,7 @@ const STEPS: Step[] = [
     icon: Smartphone,
     title: 'Installe l’app !',
     body: [
-      'Ajoute Ami Secret à ton écran d’accueil pour l’ouvrir comme une vraie application et recevoir les notifications.',
+      'Ajoute Kidonne à ton écran d’accueil pour l’ouvrir comme une vraie application et recevoir les notifications.',
     ],
   },
 ];
@@ -130,7 +130,7 @@ export default function MobileTutorial() {
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Tutoriel Ami Secret"
+          aria-label="Tutoriel Kidonne"
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 32 }}
