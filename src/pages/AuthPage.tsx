@@ -2,7 +2,10 @@ import { useState, useContext } from 'react';
 import { AuthContext } from '@/context/AuthContext';
 import { AnimatePresence, motion } from 'motion/react';
 import { toast, ToastContainer } from 'react-toastify';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Link } from '@/i18n/router';
+import { useNavigate, useLang } from '@/i18n/navigation';
 import { peekNext } from '@/lib/next';
 import { Mail, Lock, User, Loader2, Tent } from 'lucide-react';
 import { ApiError } from '@/api/client';
@@ -10,6 +13,8 @@ import { PaperSlip } from '@/components/visuals/CampVisuals';
 import 'react-toastify/dist/ReactToastify.css';
 
 export default function AuthPage() {
+  const { t } = useTranslation('auth');
+  const lang = useLang();
   // `/login?mode=signup` ouvre directement l'onglet Inscription (CTA de l'accueil).
   const [searchParams] = useSearchParams();
   const [isLogin, setIsLogin] = useState(searchParams.get('mode') !== 'signup');
@@ -28,16 +33,16 @@ export default function AuthPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!auth) return toast.error('Erreur interne : contexte d’authentification indisponible');
+    if (!auth) return toast.error(t('toasts.noContext'));
 
     const { firstName, lastName, campName, email, password } = form;
-    if (!email || !password) return toast.warning('Courriel et mot de passe sont requis.');
+    if (!email || !password) return toast.warning(t('toasts.required'));
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/i;
-    if (!emailRegex.test(email)) return toast.warning('Adresse courriel invalide.');
-    if (!isLogin && !firstName.trim()) return toast.warning('Le prénom est requis.');
-    if (!isLogin && !lastName.trim()) return toast.warning('Le nom est requis.');
-    if (password.length < 6) return toast.warning('Mot de passe trop court (min. 6 caractères).');
+    if (!emailRegex.test(email)) return toast.warning(t('toasts.invalidEmail'));
+    if (!isLogin && !firstName.trim()) return toast.warning(t('toasts.firstNameRequired'));
+    if (!isLogin && !lastName.trim()) return toast.warning(t('toasts.lastNameRequired'));
+    if (password.length < 6) return toast.warning(t('toasts.passwordTooShort'));
 
     setIsSubmitting(true);
     try {
@@ -48,21 +53,22 @@ export default function AuthPage() {
           campName: campName.trim() || undefined,
           email,
           password,
+          locale: lang,
         });
-        toast.success('Compte créé.');
+        toast.success(t('toasts.created'));
         navigate('/onboard', { replace: true });
       } else {
         await auth.login(email, password);
-        toast.success('Connexion réussie.');
+        toast.success(t('toasts.loggedIn'));
         navigate(peekNext() ?? '/dashboard', { replace: true });
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        toast.error('Ce courriel est déjà utilisé.');
+        toast.error(t('toasts.emailTaken'));
       } else if (err instanceof ApiError && err.status === 401) {
-        toast.error('Courriel ou mot de passe incorrect.');
+        toast.error(t('toasts.badCredentials'));
       } else {
-        toast.error(err instanceof Error ? err.message : 'Erreur d’authentification.');
+        toast.error(err instanceof Error ? err.message : t('toasts.authError'));
       }
       setIsSubmitting(false);
     }
@@ -74,14 +80,20 @@ export default function AuthPage() {
       <aside className="relative hidden overflow-hidden bg-camp-ember text-white lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-14">
         <div>
           <h2 className="wide max-w-md text-[46px] leading-[1]">
-            Personne ne voit le nom que tu as pigé.
+            {t('aside.title')}
           </h2>
           <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-white/85">
-            Le tirage, les listes de souhaits, les indices et les rappels sont dans l’app. Ta gang s’occupe juste des cadeaux.
+            {t('aside.body')}
           </p>
         </div>
         <div className="relative mt-10 flex justify-center">
-          <PaperSlip className="-rotate-3" name="Mathieu" likes="Café, BD, plantes" avoid="Chandelles" budget="40 $" />
+          <PaperSlip
+            className="-rotate-3"
+            name="Mathieu"
+            likes={t('aside.slipLikes')}
+            avoid={t('aside.slipAvoid')}
+            budget={t('aside.slipBudget')}
+          />
         </div>
       </aside>
 
@@ -89,15 +101,15 @@ export default function AuthPage() {
       <div className="w-full max-w-[420px]">
         <div className="mb-8">
           <h1 className="text-[32px] leading-[1.05] text-camp-ink sm:text-[38px]">
-            {isLogin ? 'Connecte-toi à ton échange.' : 'Crée ton compte en 30 secondes.'}
+            {isLogin ? t('heading.login') : t('heading.signup')}
           </h1>
         </div>
 
         {/* Sélecteur connexion / inscription */}
         <div className="relative mb-7 grid grid-cols-2 gap-1 rounded-xl border border-camp-ink/10 bg-camp-sand/60 p-1">
           {[
-            { login: true, label: 'Connexion' },
-            { login: false, label: 'Inscription' },
+            { login: true, label: t('tabs.login') },
+            { login: false, label: t('tabs.signup') },
           ].map(({ login, label }) => {
             const active = login === isLogin;
             return (
@@ -134,7 +146,7 @@ export default function AuthPage() {
               >
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="firstName" className="field-label">Prénom</label>
+                    <label htmlFor="firstName" className="field-label">{t('fields.firstName')}</label>
                     <div className="relative">
                       <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
                       <input
@@ -142,7 +154,7 @@ export default function AuthPage() {
                         type="text"
                         autoComplete="given-name"
                         className="field pl-11"
-                        placeholder="Ton prénom"
+                        placeholder={t('fields.firstNamePlaceholder')}
                         value={form.firstName}
                         onChange={(e) => setForm({ ...form, firstName: e.target.value })}
                         disabled={isSubmitting}
@@ -150,7 +162,7 @@ export default function AuthPage() {
                     </div>
                   </div>
                   <div>
-                    <label htmlFor="lastName" className="field-label">Nom</label>
+                    <label htmlFor="lastName" className="field-label">{t('fields.lastName')}</label>
                     <div className="relative">
                       <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
                       <input
@@ -158,7 +170,7 @@ export default function AuthPage() {
                         type="text"
                         autoComplete="family-name"
                         className="field pl-11"
-                        placeholder="Ton nom"
+                        placeholder={t('fields.lastNamePlaceholder')}
                         value={form.lastName}
                         onChange={(e) => setForm({ ...form, lastName: e.target.value })}
                         disabled={isSubmitting}
@@ -167,7 +179,7 @@ export default function AuthPage() {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="campName" className="field-label">Nom de camp (optionnel)</label>
+                  <label htmlFor="campName" className="field-label">{t('fields.campName')}</label>
                   <div className="relative">
                     <Tent className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
                     <input
@@ -175,14 +187,14 @@ export default function AuthPage() {
                       type="text"
                       autoComplete="nickname"
                       className="field pl-11"
-                      placeholder="Ex : Castor"
+                      placeholder={t('fields.campNamePlaceholder')}
                       value={form.campName}
                       onChange={(e) => setForm({ ...form, campName: e.target.value })}
                       disabled={isSubmitting}
                     />
                   </div>
                   <p className="mt-1 text-xs text-camp-bark/70">
-                    S’il est renseigné, c’est lui qui sera affiché dans les parties.
+                    {t('fields.campNameHint')}
                   </p>
                 </div>
               </motion.div>
@@ -190,7 +202,7 @@ export default function AuthPage() {
           </AnimatePresence>
 
           <div>
-            <label htmlFor="email" className="field-label">Courriel</label>
+            <label htmlFor="email" className="field-label">{t('fields.email')}</label>
             <div className="relative">
               <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
               <input
@@ -199,7 +211,7 @@ export default function AuthPage() {
                 inputMode="email"
                 autoComplete="email"
                 className="field pl-11"
-                placeholder="exemple@courriel.com"
+                placeholder={t('fields.emailPlaceholder')}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 disabled={isSubmitting}
@@ -208,7 +220,7 @@ export default function AuthPage() {
           </div>
 
           <div>
-            <label htmlFor="password" className="field-label">Mot de passe</label>
+            <label htmlFor="password" className="field-label">{t('fields.password')}</label>
             <div className="relative">
               <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
               <input
@@ -228,12 +240,12 @@ export default function AuthPage() {
             {isSubmitting ? (
               <>
                 <Loader2 className="h-5 w-5 animate-spin" />
-                {isLogin ? 'Connexion…' : 'Création…'}
+                {isLogin ? t('submit.loggingIn') : t('submit.signingUp')}
               </>
             ) : isLogin ? (
-              'Se connecter'
+              t('submit.login')
             ) : (
-              'Créer mon compte'
+              t('submit.signup')
             )}
           </button>
 
@@ -243,7 +255,8 @@ export default function AuthPage() {
                 to="/forgot-password"
                 className="text-sm font-medium text-camp-bark underline decoration-camp-ink/20 underline-offset-4 hover:text-camp-ink"
               >
-                Mot de passe oublié ?
+                {t('forgotLink')}
+
               </Link>
             </p>
           )}

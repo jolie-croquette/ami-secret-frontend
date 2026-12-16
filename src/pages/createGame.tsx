@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import type { TFunction } from 'i18next';
+import { useNavigate } from '@/i18n/navigation';
 import { toast, ToastContainer } from 'react-toastify';
 import {
   Tag,
@@ -21,10 +23,13 @@ const CUSTOM = 'custom';
 /** Réglages de départ de « Sur mesure » (et si les formules ne chargent pas). */
 const CUSTOM_DEFAULTS = { weeks: 1, reminderDays: 2, monthly: false, avoidRepeat: true };
 
-const weeksLabel = (n: number) => (n > 1 ? `${n} semaines, un cadeau par semaine` : 'Un seul échange');
+type CreateT = TFunction<'games', 'create'>;
 
-const reminderLabel = (d: number) =>
-  d === 0 ? 'Pas de rappel' : d === 1 ? 'La veille' : `${d} jours avant`;
+const weeksLabel = (t: CreateT, n: number) =>
+  n > 1 ? t('weeksMany', { count: n }) : t('weeksOne');
+
+const reminderLabel = (t: CreateT, d: number) =>
+  d === 0 ? t('reminderNone') : d === 1 ? t('reminderDayBefore') : t('reminderDaysBefore', { count: d });
 
 /** Nombre entier dans [min, max], ou null si le champ est vide ou invalide. */
 const parseIntIn = (v: string, min: number, max: number): number | null => {
@@ -34,6 +39,8 @@ const parseIntIn = (v: string, min: number, max: number): number | null => {
 };
 
 export default function CreateGame() {
+  const { t, i18n } = useTranslation('games', { keyPrefix: 'create' });
+  const presetsLoaded = useRef(false);
   const [presets, setPresets] = useState<GamePreset[]>([]);
   const [preset, setPreset] = useState<string>(CUSTOM);
   const [name, setName] = useState('');
@@ -59,6 +66,8 @@ export default function CreateGame() {
     if (!keepBudget) setBudget(p?.budgetHint ?? '');
   };
 
+  // Les formules viennent de l'API, déjà traduites : on les recharge si la
+  // langue change, sans toucher au choix ni aux réglages en cours.
   useEffect(() => {
     let cancelled = false;
     gamesApi
@@ -66,6 +75,8 @@ export default function CreateGame() {
       .then((list) => {
         if (cancelled || !Array.isArray(list) || list.length === 0) return;
         setPresets(list);
+        if (presetsLoaded.current) return;
+        presetsLoaded.current = true;
         // Une formule est choisie par défaut : un clic de moins pour la plupart des gens.
         setPreset(list[0].key);
         applyPreset(list[0], false);
@@ -77,7 +88,7 @@ export default function CreateGame() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [i18n.language]);
 
   const selected = presets.find((p) => p.key === preset) ?? null;
   const isCustom = selected === null;
@@ -94,10 +105,10 @@ export default function CreateGame() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = name.trim();
-    if (!cleanName) return toast.warning('Donne un nom à ta partie.');
+    if (!cleanName) return toast.warning(t('nameRequired'));
     if (weeksNum === null) {
       setSettingsOpen(true);
-      return toast.warning('La durée doit être entre 1 et 52 semaines.');
+      return toast.warning(t('weeksInvalid'));
     }
 
     setSubmitting(true);
@@ -113,10 +124,10 @@ export default function CreateGame() {
         avoidRepeat,
         ...(cleanBudget ? { budget: cleanBudget } : {}),
       });
-      toast.success('Partie créée.');
+      toast.success(t('created'));
       navigate(`/lobby/${game.code}/admin`);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : 'Erreur lors de la création.');
+      toast.error(err instanceof Error ? err.message : t('error'));
       setSubmitting(false);
     }
   };
@@ -128,36 +139,35 @@ export default function CreateGame() {
         : 'border-camp-ink/10 bg-camp-paper hover:border-camp-pine/40'
     }`;
 
-  const reminderText = reminderDays > 0 ? ` Rappel ${reminderLabel(reminderDays).toLowerCase()}.` : '';
+  const reminderText =
+    reminderDays > 0 ? t('steps.reminder', { when: reminderLabel(t, reminderDays).toLowerCase() }) : '';
 
   // Les règles du jeu en mots simples, d'après les réglages actuels.
   const steps: string[] = [
-    'Tu invites ta gang par courriel ou avec un lien. Chacun peut remplir sa liste de cadeaux.',
-    'Avant le tirage, tu peux dire qui ne doit pas se piger entre eux (un couple, des colocs).',
-    `Tu lances le tirage : chaque personne pige quelqu’un d’autre, en secret.${
-      avoidRepeat ? ' Personne ne retombe sur la même personne qu’aux tirages d’avant.' : ''
-    }`,
+    t('steps.invite'),
+    t('steps.exclusions'),
+    `${t('steps.draw')}${avoidRepeat ? t('steps.noRepeat') : ''}`,
     monthly
-      ? `Ensuite, un nouveau tirage se fait tout seul chaque mois, avec une petite mission.${reminderText}`
+      ? `${t('steps.monthly')}${reminderText}`
       : shownWeeks > 1
-        ? `Pendant ${shownWeeks} semaines, chacun offre un petit cadeau par semaine.${reminderText}`
-        : `Chacun offre un cadeau à la personne pigée.${reminderText}`,
-    'Quand tu veux, tu révèles qui offrait à qui.',
+        ? `${t('steps.multiWeek', { count: shownWeeks })}${reminderText}`
+        : `${t('steps.single')}${reminderText}`,
+    t('steps.reveal'),
   ];
 
   return (
     <div className="min-h-[calc(100vh-4rem)] px-4 pb-20 pt-10 sm:pt-16">
       <div className="mx-auto mb-8 max-w-2xl px-1">
-        <h1 className="text-[36px] leading-[1.02] text-camp-ink sm:text-[44px]">Nouvelle partie</h1>
+        <h1 className="text-[36px] leading-[1.02] text-camp-ink sm:text-[44px]">{t('title')}</h1>
         <p className="mt-3 text-[15px] text-camp-bark">
-          Un nom et un genre d’échange, c’est tout. Les réglages sont déjà faits ; tu peux les ajuster si tu veux.
+          {t('subtitle')}
         </p>
       </div>
       <form onSubmit={handleSubmit} className="card-sign mx-auto w-full max-w-2xl p-5 sm:p-9" noValidate>
         <div className="space-y-7">
           <div>
             <label htmlFor="name" className="field-label">
-              <span className="mr-1.5 text-camp-ember">1.</span>Nom de la partie
+              <span className="mr-1.5 text-camp-ember">1.</span>{t('name')}
             </label>
             <div className="relative">
               <Tag className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/45" />
@@ -168,7 +178,7 @@ export default function CreateGame() {
                 maxLength={100}
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex : Fête de Julie"
+                placeholder={t('namePlaceholder')}
                 className="field pl-11"
                 disabled={submitting}
               />
@@ -177,9 +187,9 @@ export default function CreateGame() {
 
           <fieldset>
             <legend className="field-label">
-              <span className="mr-1.5 text-camp-ember">2.</span>Genre d’échange
+              <span className="mr-1.5 text-camp-ember">2.</span>{t('kind')}
             </legend>
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label="Genre d’échange">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup" aria-label={t('kind')}>
               {presets.map((p) => {
                 const active = preset === p.key;
                 return (
@@ -199,7 +209,7 @@ export default function CreateGame() {
                       </span>
                       <span className="block text-xs text-camp-bark">{p.description}</span>
                       <span className="mt-1.5 block text-[12.5px] font-medium text-camp-ink/80">
-                        {p.recurrence === 'monthly' ? 'Nouveau tirage chaque mois' : weeksLabel(p.numberOfWeeks)}
+                        {p.recurrence === 'monthly' ? t('monthlyDraw') : weeksLabel(t, p.numberOfWeeks)}
                       </span>
                     </span>
                   </button>
@@ -215,22 +225,22 @@ export default function CreateGame() {
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5 font-semibold text-camp-ink">
-                    Sur mesure
+                    {t('custom')}
                     {isCustom && <Check className="h-4 w-4 text-camp-pine" />}
                   </span>
                   <span className="block text-xs text-camp-bark">
-                    Tu pars de zéro et tu choisis la durée, les rappels et le rythme.
+                    {t('customHint')}
                   </span>
                 </span>
               </button>
             </div>
-            {selected?.tip && <p className="mt-2 text-xs text-camp-bark">Astuce : {selected.tip}</p>}
+            {selected?.tip && <p className="mt-2 text-xs text-camp-bark">{t('tip', { tip: selected.tip })}</p>}
           </fieldset>
 
           <div>
             <label htmlFor="budget" className="field-label">
-              <span className="mr-1.5 text-camp-ember">3.</span>Budget suggéré
-              <span className="ml-1 font-normal normal-case text-camp-bark">(facultatif)</span>
+              <span className="mr-1.5 text-camp-ember">3.</span>{t('budget')}
+              <span className="ml-1 font-normal normal-case text-camp-bark">{t('optional')}</span>
             </label>
             <div className="relative">
               <Wallet className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/45" />
@@ -243,20 +253,20 @@ export default function CreateGame() {
                   setBudget(e.target.value);
                   setBudgetTouched(true);
                 }}
-                placeholder="Ex : 25 $"
+                placeholder={t('budgetPlaceholder')}
                 className="field pl-11"
                 disabled={submitting}
               />
             </div>
             <p className="mt-1 text-xs text-camp-bark">
-              Une indication pour tout le monde. Kidonne ne te demande jamais de payer.
+              {t('budgetHint')}
             </p>
           </div>
 
           {/* Les règles du jeu, en clair */}
           <section aria-labelledby="recap-title" className="rounded-md bg-camp-cream p-4 sm:p-5" data-testid="recap">
             <h2 id="recap-title" className="mb-3 text-sm font-semibold uppercase tracking-wide text-camp-ink">
-              Comment ça va se passer
+              {t('recapTitle')}
             </h2>
             <ol className="space-y-2.5">
               {steps.map((text, i) => (
@@ -281,11 +291,11 @@ export default function CreateGame() {
             >
               <SlidersHorizontal className="h-5 w-5 shrink-0 text-camp-bark" />
               <span className="min-w-0 flex-1">
-                <span className="block font-semibold text-camp-ink">Ajuster les réglages</span>
+                <span className="block font-semibold text-camp-ink">{t('settings.title')}</span>
                 <span className="block text-xs text-camp-bark">
-                  {monthly ? 'Tirage chaque mois' : weeksLabel(shownWeeks)} · Rappel : {reminderLabel(reminderDays).toLowerCase()}
-                  {avoidRepeat ? ' · Jamais deux fois la même personne' : ''}
-                  {tweaked && !isCustom ? ' · ajusté' : ''}
+                  {monthly ? t('settings.monthly') : weeksLabel(t, shownWeeks)} · {t('settings.reminder', { when: reminderLabel(t, reminderDays).toLowerCase() })}
+                  {avoidRepeat ? ` · ${t('settings.noRepeat')}` : ''}
+                  {tweaked && !isCustom ? ` · ${t('settings.tweaked')}` : ''}
                 </span>
               </span>
               <ChevronDown className={`h-5 w-5 shrink-0 text-camp-bark transition-transform ${settingsOpen ? 'rotate-180' : ''}`} />
@@ -295,7 +305,7 @@ export default function CreateGame() {
               <div id="game-settings" className="space-y-5 border-t border-camp-ink/10 px-4 pb-5 pt-4">
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
-                    <label htmlFor="weeks" className="field-label">Durée en semaines</label>
+                    <label htmlFor="weeks" className="field-label">{t('settings.weeks')}</label>
                     <div className="relative">
                       <CalendarDays className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/45" />
                       <input
@@ -319,13 +329,11 @@ export default function CreateGame() {
                       id="weeks-help"
                       className={`mt-1 text-xs ${weeksNum === null ? 'font-semibold text-camp-berry' : 'text-camp-bark'}`}
                     >
-                      {weeksNum === null
-                        ? 'Entre un nombre de 1 à 52.'
-                        : '1 = un seul échange. Plus = un petit cadeau par semaine.'}
+                      {weeksNum === null ? t('settings.weeksInvalid') : t('settings.weeksHelp')}
                     </p>
                   </div>
                   <div>
-                    <label htmlFor="reminder" className="field-label">Rappel avant chaque cadeau</label>
+                    <label htmlFor="reminder" className="field-label">{t('settings.reminderLabel')}</label>
                     <div className="relative">
                       <BellRing className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/45" />
                       <select
@@ -340,12 +348,12 @@ export default function CreateGame() {
                       >
                         {[0, 1, 2, 3, 4, 5, 6].map((d) => (
                           <option key={d} value={d}>
-                            {reminderLabel(d)}
+                            {reminderLabel(t, d)}
                           </option>
                         ))}
                       </select>
                     </div>
-                    <p className="mt-1 text-xs text-camp-bark">Un courriel et une notification aux participants.</p>
+                    <p className="mt-1 text-xs text-camp-bark">{t('settings.reminderHelp')}</p>
                   </div>
                 </div>
 
@@ -361,9 +369,9 @@ export default function CreateGame() {
                     disabled={submitting}
                   />
                   <span className="text-sm text-camp-ink">
-                    <span className="font-bold">Jamais deux fois la même personne</span>
+                    <span className="font-bold">{t('settings.noRepeat')}</span>
                     <span className="block text-xs text-camp-bark">
-                      Quand tu refais un tirage, personne ne repige la personne qu’il avait déjà. Recommandé.
+                      {t('settings.noRepeatHelp')}
                     </span>
                   </span>
                 </label>
@@ -380,16 +388,15 @@ export default function CreateGame() {
                     disabled={submitting}
                   />
                   <span className="text-sm text-camp-ink">
-                    <span className="font-bold">Groupe permanent</span>
+                    <span className="font-bold">{t('settings.recurring')}</span>
                     <span className="block text-xs text-camp-bark">
-                      Le même groupe toute l’année : un nouveau tirage se fait tout seul chaque mois, avec une petite mission.
+                      {t('settings.recurringHelp')}
                     </span>
                   </span>
                 </label>
 
                 <p className="text-xs text-camp-bark">
-                  Qui ne doit pas piger qui (couples, colocs) se règle dans la partie, une fois que les gens l’ont rejointe.
-                  Tu pourras aussi changer la durée, le budget et le rythme plus tard.
+                  {t('settings.later')}
                 </p>
               </div>
             )}
@@ -398,13 +405,14 @@ export default function CreateGame() {
 
         <div className="mt-7 flex items-center justify-between gap-3">
           <button type="button" onClick={() => navigate(-1)} className="btn-ghost" disabled={submitting}>
-            <ArrowLeft className="h-4 w-4" /> Retour
+            <ArrowLeft className="h-4 w-4" /> {t('back')}
           </button>
           <button type="submit" className="btn-primary flex-1" disabled={submitting}>
-            {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Créer la partie'}
+            {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : t('submit')}
           </button>
         </div>
-        <p className="mt-3 text-center text-xs text-camp-bark">Tu participes aussi, et c’est toi qui organises.</p>
+        <p className="mt-3 text-center text-xs text-camp-bark">{t('hint')}</p>
+
       </form>
 
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
