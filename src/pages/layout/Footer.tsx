@@ -11,6 +11,9 @@ export default function Footer() {
           <div>
             <p className="text-[17px] font-semibold">Kidonne</p>
             <p className="text-[13.5px] text-camp-bark">Fait au Québec par Splash, {year}.</p>
+            <Link to="/nouveau-nom" className="text-[13.5px] text-camp-bark underline underline-offset-2 hover:text-camp-ink">
+              Anciennement Ami Secret
+            </Link>
           </div>
         </div>
         <nav aria-label="Liens du pied de page" className="flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] text-camp-bark">

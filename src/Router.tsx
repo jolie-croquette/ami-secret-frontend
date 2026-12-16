@@ -30,6 +30,7 @@ const AdminPrivacyRequests = lazy(() => import('@/pages/admin/AdminPrivacyReques
 
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 const TermsOfUse = lazy(() => import('@/pages/TermsOfUse'));
+const NewName = lazy(() => import('@/pages/NewName'));
 const SharePhoto = lazy(() => import('@/pages/SharePhoto'));
 
 const NotFound = () => (
@@ -151,6 +152,9 @@ export const router = createBrowserRouter([
       // pages légales (publiques)
       { path: '/privacy', element: withSuspense(<PrivacyPolicy />) },
       { path: '/terms', element: withSuspense(<TermsOfUse />) },
+
+      // Ami Secret devient Kidonne (publique)
+      { path: '/nouveau-nom', element: withSuspense(<NewName />) },
 
       // PWA share target
       {

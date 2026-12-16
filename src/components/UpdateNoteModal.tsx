@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { Sparkles, Check, X, Smartphone } from 'lucide-react';
 import { AuthContext } from '@/context/AuthContext';
 import { userApi } from '@/api/user';
@@ -87,6 +88,16 @@ export default function UpdateNoteModal() {
                 </li>
               ))}
             </ul>
+
+            {UPDATE_NOTE.moreLink && (
+              <Link
+                to={UPDATE_NOTE.moreLink.to}
+                onClick={() => void dismiss()}
+                className="mb-5 inline-block text-sm font-semibold text-camp-pine underline underline-offset-2 hover:text-camp-pine-dark"
+              >
+                {UPDATE_NOTE.moreLink.label}
+              </Link>
+            )}
 
             <details className="mb-6 rounded-2xl border border-camp-ink/10 bg-white/50 p-4">
               <summary className="flex cursor-pointer items-center gap-2 font-display text-sm font-semibold text-camp-ink">
