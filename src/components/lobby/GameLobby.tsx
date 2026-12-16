@@ -25,6 +25,9 @@ import {
   ArrowRight,
   AlertTriangle,
   Trash2,
+  Wallet,
+  Repeat,
+  Target,
 } from 'lucide-react';
 import { gamesApi } from '@/api/games';
 import { messagesApi, type MessageRecipient } from '@/api/messages';
@@ -41,6 +44,7 @@ import { MeritBadge, Tent, Campfire, CampScene } from '@/components/visuals/Camp
 import ProgressViz from '@/components/lobby/ProgressViz';
 import GiftPhotoPrompt from '@/components/lobby/GiftPhotoPrompt';
 import GiftPhotoFeed from '@/components/lobby/GiftPhotoFeed';
+import OrganizerTools from '@/components/lobby/OrganizerTools';
 import 'react-toastify/dist/ReactToastify.css';
 
 const STATUS_META: Record<GameStatus, { label: string; classes: string }> = {
@@ -232,8 +236,11 @@ export default function GameLobby({ admin }: { admin: boolean }) {
     if (!window.confirm('Lancer le tirage ? Cette action est définitive.')) return;
     setActing(true);
     try {
-      await gamesApi.draw(code);
+      const res = await gamesApi.draw(code);
       toast.success('Tirage effectué.');
+      if (res?.repeatRelaxed) {
+        toast.info('Le groupe est petit : certaines personnes retombent sur quelqu’un d’un tirage précédent.');
+      }
       await load();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Échec du tirage.');
@@ -365,6 +372,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
 
   const status = STATUS_META[game.status] ?? STATUS_META.lobby;
   const drawn = game.status !== 'lobby';
+  const recurringGroup = game.recurrence?.frequency === 'monthly';
 
   return (
     <div className="relative min-h-screen bg-camp-cream bg-topo px-4 py-8 pb-40">
@@ -378,8 +386,27 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 <h1 className="font-display text-3xl font-black text-camp-pine-dark">{game.name}</h1>
                 <div className="mt-1 flex items-center gap-2">
                   <span className={`badge-merit ${status.classes}`}>{status.label}</span>
-                  <span className="text-sm text-camp-bark">{game.numberOfWeeks} semaines</span>
+                  {recurringGroup ? (
+                    <span className="badge-merit bg-camp-pine/15 text-camp-pine-dark">
+                      <Repeat className="h-3.5 w-3.5" /> Chaque mois{drawn ? ` · manche ${game.recurrence?.round ?? 1}` : ''}
+                    </span>
+                  ) : (
+                    <span className="text-sm text-camp-bark">
+                      {game.numberOfWeeks > 1 ? `${game.numberOfWeeks} semaines` : '1 cadeau'}
+                    </span>
+                  )}
+                  {game.budget && (
+                    <span className="badge-merit bg-camp-sun/30 text-camp-bark normal-case tracking-normal">
+                      <Wallet className="h-3.5 w-3.5" /> {game.budget}
+                    </span>
+                  )}
                 </div>
+                {recurringGroup && drawn && game.mission && (
+                  <p className="mt-2 flex items-start gap-1.5 text-sm text-camp-bark">
+                    <Target className="mt-0.5 h-4 w-4 shrink-0 text-camp-ember" />
+                    <span><span className="font-bold">Mission du mois :</span> {game.mission}</span>
+                  </p>
+                )}
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -484,6 +511,9 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 </div>
               </div>
             )}
+
+            {/* Invitations, règles du tirage, groupe permanent (organisateur) */}
+            {admin && game.isAdmin && <OrganizerTools game={game} onChanged={load} />}
 
             {/* Tirage / lobby */}
             {!drawn ? (

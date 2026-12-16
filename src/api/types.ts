@@ -135,6 +135,62 @@ export interface GameSummary {
   status: GameStatus;
   adminUsers: AdminUser[];
   adminIds: string[];
+  /** Formule de départ (« custom » = personnalisée). */
+  preset?: string;
+  /** true pour un groupe permanent (nouveau tirage chaque mois). */
+  recurring?: boolean;
+}
+
+export type RecurrenceFrequency = 'none' | 'monthly';
+
+/** Formule prête à l'emploi proposée à la création d'une partie. */
+export interface GamePreset {
+  key: string;
+  label: string;
+  description: string;
+  numberOfWeeks: number;
+  reminderDayBefore: number;
+  avoidRepeat: boolean;
+  recurrence: RecurrenceFrequency;
+  budgetHint?: string;
+  tip?: string;
+}
+
+/** Deux personnes qui ne doivent jamais se piger (couple, colocs…). */
+export interface ExclusionPair {
+  a: string;
+  b: string;
+}
+
+export interface GameRules {
+  exclusions: ExclusionPair[];
+  avoidRepeat: boolean;
+}
+
+export interface GameInvite {
+  email: string;
+  invitedAt: string;
+  sentCount: number;
+}
+
+export interface InviteResult {
+  sent: string[];
+  failed: string[];
+  skipped: { email: string; reason: string }[];
+  joinLink: string;
+  code: string;
+}
+
+export interface DrawResult {
+  status: string;
+  startDate: string;
+  round?: number;
+  /** true si le tirage a évité de refaire les mêmes paires qu'avant. */
+  repeatAvoided?: boolean;
+  /** true s'il a fallu réutiliser une ancienne paire (groupe trop petit). */
+  repeatRelaxed?: boolean;
+  nextDrawAt?: string | null;
+  mission?: string | null;
 }
 
 export interface GamePlayer {
@@ -161,6 +217,18 @@ export interface GameDetails {
   players: GamePlayer[];
   /** Résultat du tirage (qui offre à qui) — fourni uniquement aux admins du site. */
   assignments?: { from: { _id: string; name: string }; to: { _id: string; name: string | null } }[];
+  preset?: string;
+  /** Budget suggéré (texte libre), ou null. */
+  budget?: string | null;
+  recurrence?: { frequency: RecurrenceFrequency; nextDrawAt: string | null; round: number };
+  /** Mission de la manche en cours (groupe permanent). */
+  mission?: string | null;
+  /** Nombre de tirages déjà faits dans ce groupe. */
+  drawCount?: number;
+  /** Règles du tirage — visibles des organisateurs seulement. */
+  rules?: GameRules;
+  /** Invitations envoyées — visibles des organisateurs seulement. */
+  invites?: GameInvite[];
 }
 
 export interface TargetPreferences {
