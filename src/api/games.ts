@@ -22,7 +22,8 @@ export interface CreateGamePayload {
   budget?: string | null;
   avoidRepeat?: boolean;
   recurrence?: RecurrenceFrequency;
-  players: string[];
+  /** Ignoré par le serveur : les autres rejoignent avec le code ou le lien. */
+  players?: string[];
 }
 
 export interface UpdateGameBody {

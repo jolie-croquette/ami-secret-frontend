@@ -31,7 +31,8 @@ import {
 import { gamesApi } from '@/api/games';
 import { messagesApi, type MessageRecipient } from '@/api/messages';
 import { giftPhotoApi, type GiftPhoto } from '@/api/giftPhoto';
-import { ApiError } from '@/api/client';
+import { ApiError, isWebLink } from '@/api/client';
+import Avatar from '@/components/Avatar';
 import type {
   GameDetails,
   GameStatus,
@@ -52,8 +53,6 @@ const STATUS_META: Record<GameStatus, { label: string; classes: string }> = {
   revealed: { label: 'Noms révélés', classes: 'bg-camp-sand text-camp-ink' },
 };
 
-const initials = (name = '') =>
-  name.trim().split(/\s+/).filter(Boolean).map((w) => w[0]?.toUpperCase()).slice(0, 2).join('') || 'AS';
 
 function Chips({ items, tone }: { items?: string[]; tone: string }) {
   if (!items?.length) return <p className="text-sm text-camp-bark/60">—</p>;
@@ -538,9 +537,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                     {target ? (
                       <div className="space-y-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-camp-pine text-camp-cream font-bold">
-                            {initials(target.name)}
-                          </span>
+                          <Avatar name={target.name} url={target.avatarUrl} size="md" />
                           <p className="font-display text-lg font-semibold text-camp-ink">{target.name}</p>
                         </div>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -567,7 +564,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                           {target.wishlist && target.wishlist.length > 0 && (
                             <div className="sm:col-span-2">
                               <p className="field-label flex items-center gap-1.5">
-                                <Gift className="h-4 w-4 text-camp-ember" /> Idées de cadeaux
+                                <Gift className="h-4 w-4 text-camp-ember" /> Sa liste de cadeaux
                               </p>
                               <ul className="space-y-1.5">
                                 {target.wishlist.map((w, i) => (
@@ -575,11 +572,11 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                                     key={i}
                                     className="flex flex-wrap items-center gap-x-2 rounded-xl border border-camp-ink/10 bg-camp-paper px-3 py-2 text-sm"
                                   >
-                                    {w.url ? (
+                                    {isWebLink(w.url) ? (
                                       <a
-                                        href={w.url}
+                                        href={w.url.trim()}
                                         target="_blank"
-                                        rel="noreferrer"
+                                        rel="noopener noreferrer nofollow"
                                         className="font-semibold text-camp-pine underline underline-offset-2 hover:text-camp-pine-dark"
                                       >
                                         {w.title}
@@ -592,6 +589,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                                         {w.price}
                                       </span>
                                     )}
+                                    {w.note && <span className="basis-full text-xs text-camp-bark">{w.note}</span>}
                                   </li>
                                 ))}
                               </ul>
@@ -791,14 +789,17 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                   </div>
                 )}
 
-                {/* Résultat du tirage — réservé à l'admin du site (modération) */}
-                {game.isSiteAdmin && game.assignments && game.assignments.length > 0 && (
-                  <div className="card-sign border-camp-ember/40 p-6">
+                {/* Qui offrait à qui : tout le monde une fois révélé, l'admin du site dès le tirage */}
+                {game.assignments && game.assignments.length > 0 && (game.status === 'revealed' || game.isSiteAdmin) && (
+                  <div className="card-sign border-camp-ember/40 p-6" data-testid="reveal-card">
                     <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
-                      <Eye className="h-5 w-5 text-camp-ember" /> Résultat du tirage
+                      <Eye className="h-5 w-5 text-camp-ember" />
+                      {game.status === 'revealed' ? 'Qui offrait à qui' : 'Résultat du tirage'}
                     </h2>
                     <p className="mb-3 text-xs text-camp-bark">
-                      Visible seulement par l’administration du site : qui offre à qui.
+                      {game.status === 'revealed'
+                        ? 'Les noms sont révélés : voici qui gâtait qui.'
+                        : 'Visible seulement par l’administration du site : qui offre à qui.'}
                     </p>
                     <ul className="space-y-1.5">
                       {game.assignments.map((a) => (
@@ -806,9 +807,11 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                           key={a.from._id}
                           className="flex items-center gap-2 rounded-xl bg-camp-sand/30 px-3 py-2 text-sm"
                         >
-                          <span className="font-semibold text-camp-pine-dark">{a.from.name}</span>
-                          <ArrowRight className="h-4 w-4 shrink-0 text-camp-ember" />
-                          <span className="font-semibold text-camp-pine">{a.to.name ?? '—'}</span>
+                          <Avatar name={a.from.name} url={a.from.avatarUrl} size="xs" />
+                          <span className="min-w-0 truncate font-semibold text-camp-pine-dark">{a.from.name}</span>
+                          <ArrowRight className="h-4 w-4 shrink-0 text-camp-ember" aria-label="offrait à" />
+                          <Avatar name={a.to.name} url={a.to.avatarUrl} size="xs" />
+                          <span className="min-w-0 truncate font-semibold text-camp-pine">{a.to.name ?? '—'}</span>
                         </li>
                       ))}
                     </ul>
@@ -833,9 +836,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                   const playerBusy = busyPlayer === p._id;
                   return (
                     <li key={p._id} className="flex items-center gap-2 rounded-2xl border border-camp-ink/10 bg-white/50 p-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-camp-moss text-sm font-bold text-white">
-                        {initials(p.name)}
-                      </span>
+                      <Avatar name={p.name} url={p.avatarUrl} size="sm" />
                       <span className="flex-1 truncate text-sm font-semibold text-camp-ink">{p.name}</span>
                       {isP_admin && (
                         <span className="badge-merit bg-camp-sun/30 text-camp-bark">

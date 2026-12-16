@@ -7,6 +7,7 @@ import NotificationBell from '@/components/NotificationBell';
 import { OPEN_TUTORIAL_EVENT } from '@/components/MobileTutorial';
 import { isMobileDevice } from '@/lib/pwa';
 import { LogoMark } from '@/components/visuals/CampVisuals';
+import Avatar from '@/components/Avatar';
 
 function capitalizeWords(s?: string) {
   if (!s) return '';
@@ -46,11 +47,6 @@ export default function Header() {
   }, []);
 
   const userName = capitalizeWords(auth?.user?.name) || 'Mon compte';
-  const initials = (auth?.user?.name || 'AS')
-    .split(/\s+/)
-    .map((w) => w.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join('');
 
   const menuItems = [
     { to: '/profile', icon: UserRound, label: 'Mon profil' },
@@ -105,9 +101,7 @@ export default function Header() {
               aria-expanded={open}
               className="flex h-9 items-center gap-2 rounded-xl border border-camp-ink/10 bg-camp-paper py-1 pl-1 pr-2 font-body font-semibold text-camp-ink transition hover:border-camp-ink/25"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-camp-ember font-display text-[13px] font-semibold text-white">
-                {initials}
-              </span>
+              <Avatar name={auth?.user?.name} url={auth?.user?.avatarUrl} size="xs" />
               <span className="hidden sm:inline text-sm">{userName}</span>
               <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>

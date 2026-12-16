@@ -3,11 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/context/AuthContext';
 import { motion } from 'motion/react';
 import { toast, ToastContainer } from 'react-toastify';
-import { X, Heart, HeartCrack, ShieldAlert, Palette, PawPrint, Loader2, Mail, Gift, ShieldCheck, ChevronDown, Bell, BellOff, BellRing, UserRound, Tent } from 'lucide-react';
+import { X, Heart, HeartCrack, ShieldAlert, Palette, PawPrint, Loader2, Mail, Gift, ShieldCheck, ChevronDown, Bell, BellOff, BellRing, UserRound, Tent, Camera } from 'lucide-react';
 import { userApi } from '@/api/user';
 import type { WishlistItem } from '@/api/types';
 import WishlistEditor from '@/components/WishlistEditor';
-import { MeritBadge } from '@/components/visuals/CampVisuals';
+import { cleanWishlist, firstBadLink } from '@/lib/wishlist';
+import Avatar from '@/components/Avatar';
+import AvatarPicker from '@/components/AvatarPicker';
 import {
   privacyRequestApi,
   TYPE_LABELS,
@@ -34,8 +36,6 @@ function StatusBadge({ status }: { status: string }) {
   );
 }
 
-const initials = (name = '') =>
-  name.trim().split(/\s+/).filter(Boolean).map((w) => w[0]?.toUpperCase()).slice(0, 2).join('') || 'AS';
 
 function TagInput({
   label,
@@ -284,6 +284,8 @@ export default function PlayerProfilePage() {
   const [wishlist, setWishlist] = useState<WishlistItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [savingWishlist, setSavingWishlist] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
 
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [myRequests, setMyRequests] = useState<PrivacyRequest[]>([]);
@@ -375,17 +377,41 @@ export default function PlayerProfilePage() {
         allergies,
         color: color.trim(),
         animal: animal.trim(),
-        wishlist: wishlist
-          .map((w) => ({ title: w.title.trim(), url: w.url?.trim() || undefined, price: w.price?.trim() || undefined }))
-          .filter((w) => w.title),
       });
       await auth?.refresh();
-      toast.success('Profil mis à jour.');
+      toast.success('Préférences enregistrées.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Erreur de sauvegarde.');
     } finally {
       setSaving(false);
     }
+  };
+
+  const saveWishlist = async () => {
+    const bad = firstBadLink(wishlist);
+    if (bad) return toast.warning(`Le lien de « ${bad.title.trim()} » doit commencer par https://`);
+    setSavingWishlist(true);
+    try {
+      const res = await userApi.updateWishlist(cleanWishlist(wishlist));
+      setWishlist(res.wishlist);
+      toast.success('Liste de cadeaux enregistrée.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Erreur de sauvegarde.');
+    } finally {
+      setSavingWishlist(false);
+    }
+  };
+
+  const uploadAvatar = async (image: Blob) => {
+    await userApi.uploadAvatar(image);
+    await auth?.refresh();
+    toast.success('Photo de profil enregistrée.');
+  };
+
+  const removeAvatar = async () => {
+    await userApi.deleteAvatar();
+    await auth?.refresh();
+    toast.success('Photo de profil retirée.');
   };
 
   return (
@@ -397,14 +423,35 @@ export default function PlayerProfilePage() {
           transition={{ duration: 0.4 }}
           className="card-sign mb-6 flex items-center gap-4 p-6"
         >
-          <MeritBadge label={initials(user?.name)} className="h-16 w-16" />
+          <button
+            type="button"
+            onClick={() => setPickerOpen(true)}
+            className="group relative shrink-0 rounded-full outline-none focus-visible:ring-4 focus-visible:ring-camp-sun/50"
+            aria-label={user?.avatarUrl ? 'Changer ma photo de profil' : 'Ajouter une photo de profil'}
+          >
+            <Avatar name={user?.name} url={user?.avatarUrl} size="lg" />
+            <span className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-camp-ember text-white shadow transition group-hover:bg-camp-ember-dark">
+              <Camera className="h-4 w-4" />
+            </span>
+          </button>
           <div className="min-w-0">
             <h1 className="font-display text-2xl font-semibold text-camp-ink">{user?.name}</h1>
             <p className="flex items-center gap-1.5 truncate text-sm text-camp-bark">
               <Mail className="h-4 w-4" /> {user?.email}
             </p>
+            <button type="button" onClick={() => setPickerOpen(true)} className="mt-1 text-sm font-semibold text-camp-lake underline underline-offset-2 hover:text-camp-lake-dark">
+              {user?.avatarUrl ? 'Changer ma photo' : 'Ajouter une photo'}
+            </button>
           </div>
         </motion.div>
+
+        <AvatarPicker
+          open={pickerOpen}
+          hasPhoto={!!user?.avatarUrl}
+          onClose={() => setPickerOpen(false)}
+          onSave={uploadAvatar}
+          onRemove={removeAvatar}
+        />
 
         <div className="card-sign mb-6 space-y-5 p-6 sm:p-8">
           <h2 className="font-display text-xl font-semibold text-camp-ink">Mon identité</h2>
@@ -476,24 +523,31 @@ export default function PlayerProfilePage() {
               </div>
             </div>
 
-            <div>
-              <label className="field-label flex items-center gap-2">
-                <Gift className="h-4 w-4 text-camp-pine" /> Liste de souhaits
-              </label>
-              <p className="mb-2 text-xs text-camp-bark">
-                Des idées précises (avec lien et prix) pour aider ton ami secret.
-              </p>
-              <WishlistEditor items={wishlist} onChange={setWishlist} />
-            </div>
-
             <div className="flex flex-col gap-3 sm:flex-row">
               <button onClick={save} disabled={saving} className="btn-primary flex-1">
-                {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Enregistrer'}
+                {saving ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Enregistrer mes préférences'}
               </button>
               <button onClick={() => navigate('/dashboard')} disabled={saving} className="btn-ghost">
                 Retour
               </button>
             </div>
+          </div>
+        )}
+
+        {!loading && (
+          <div className="card-sign mt-6 space-y-4 p-6 sm:p-8" id="liste-de-cadeaux">
+            <div>
+              <h2 className="flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
+                <Gift className="h-5 w-5 text-camp-ember" /> Ma liste de cadeaux
+              </h2>
+              <p className="mt-1 text-sm text-camp-bark">
+                Seule la personne qui te pige la voit, dans chacune de tes parties. Mets un lien si tu as un modèle précis.
+              </p>
+            </div>
+            <WishlistEditor items={wishlist} onChange={setWishlist} />
+            <button onClick={() => void saveWishlist()} disabled={savingWishlist} className="btn-primary w-full sm:w-auto">
+              {savingWishlist ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Enregistrer ma liste'}
+            </button>
           </div>
         )}
 

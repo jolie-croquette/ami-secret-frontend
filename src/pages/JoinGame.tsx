@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import { KeyRound, Loader2, ArrowLeft } from 'lucide-react';
 import { gamesApi } from '@/api/games';
@@ -11,13 +11,15 @@ const formatCode = (v: string) => v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toU
 export default function JoinGamePage() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
+  // Le code peut venir de ?code=ABC123 (liens d'invitation) ou de /game/join/ABC123.
+  const { code: codeParam } = useParams<{ code?: string }>();
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const c = search.get('code');
+    const c = search.get('code') ?? codeParam;
     if (c) setCode(formatCode(c));
-  }, [search]);
+  }, [search, codeParam]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

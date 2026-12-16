@@ -9,6 +9,8 @@ export interface WishlistItem {
   title: string;
   url?: string;
   price?: string;
+  /** Précision libre (taille, couleur, « pas de pompon »…). */
+  note?: string;
 }
 
 export interface AuthUser {
@@ -29,6 +31,8 @@ export interface AuthUser {
   favoriteAnimal?: string;
   allergies: string[];
   wishlist?: WishlistItem[];
+  /** Adresse (relative à l'API) de la photo de profil, ou null. */
+  avatarUrl?: string | null;
   onBoarded: boolean;
   isOnboarded?: boolean;
   /** Version de la dernière note de mise à jour vue par l'utilisateur. */
@@ -197,6 +201,13 @@ export interface GamePlayer {
   _id: string;
   name: string;
   email?: string;
+  avatarUrl?: string | null;
+}
+
+export interface AssignmentPerson {
+  _id: string;
+  name: string | null;
+  avatarUrl?: string | null;
 }
 
 export interface GameDetails {
@@ -215,8 +226,8 @@ export interface GameDetails {
   isMember: boolean;
   myWeeksReceived: number[];
   players: GamePlayer[];
-  /** Résultat du tirage (qui offre à qui) — fourni uniquement aux admins du site. */
-  assignments?: { from: { _id: string; name: string }; to: { _id: string; name: string | null } }[];
+  /** Qui offrait à qui : aux membres une fois révélé, aux admins du site dès le tirage. */
+  assignments?: { from: AssignmentPerson; to: AssignmentPerson }[];
   preset?: string;
   /** Budget suggéré (texte libre), ou null. */
   budget?: string | null;
@@ -240,6 +251,7 @@ export interface TargetPreferences {
   favoriteAnimal?: string;
   allergies: string[];
   wishlist?: WishlistItem[];
+  avatarUrl?: string | null;
 }
 
 export interface InboxMessage {

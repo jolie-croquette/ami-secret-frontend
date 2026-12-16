@@ -3,6 +3,7 @@ import { AuthContext } from '@/context/AuthContext';
 import { AnimatePresence, motion } from 'motion/react';
 import { toast, ToastContainer } from 'react-toastify';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { peekNext } from '@/lib/next';
 import { Mail, Lock, User, Loader2, Tent } from 'lucide-react';
 import { ApiError } from '@/api/client';
 import { PaperSlip } from '@/components/visuals/CampVisuals';
@@ -53,7 +54,7 @@ export default function AuthPage() {
       } else {
         await auth.login(email, password);
         toast.success('Connexion réussie.');
-        navigate('/dashboard', { replace: true });
+        navigate(peekNext() ?? '/dashboard', { replace: true });
       }
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {

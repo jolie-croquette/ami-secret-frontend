@@ -18,6 +18,8 @@ import {
 import { userApi } from '@/api/user';
 import type { WishlistItem } from '@/api/types';
 import WishlistEditor from '@/components/WishlistEditor';
+import { cleanWishlist, firstBadLink } from '@/lib/wishlist';
+import { peekNext } from '@/lib/next';
 import 'react-toastify/dist/ReactToastify.css';
 
 const COLOR_SUGGESTIONS = ['Bleu', 'Bleu pastel', 'Lavande', 'Vert', 'Jaune', 'Rouge', 'Rose', 'Turquoise', 'Violet'];
@@ -168,6 +170,12 @@ export default function PreferencesPage() {
       return toast.warning('Indique ton animal préféré.');
     }
 
+    const bad = firstBadLink(wishlist);
+    if (bad) {
+      setStep(3);
+      return toast.warning(`Le lien de « ${bad.title.trim()} » doit commencer par https://`);
+    }
+
     setSubmitting(true);
     try {
       await userApi.onboard({
@@ -176,14 +184,12 @@ export default function PreferencesPage() {
         allergies: clean(allergies),
         color: color.trim(),
         animal: animal.trim(),
-        wishlist: wishlist
-          .map((w) => ({ title: w.title.trim(), url: w.url?.trim() || undefined, price: w.price?.trim() || undefined }))
-          .filter((w) => w.title),
+        wishlist: cleanWishlist(wishlist),
       });
       await auth?.refresh();
       localStorage.removeItem('prefs_draft');
       toast.success('Préférences enregistrées.');
-      setTimeout(() => navigate('/dashboard', { replace: true }), 700);
+      setTimeout(() => navigate(peekNext() ?? '/dashboard', { replace: true }), 700);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Une erreur est survenue.');
       setSubmitting(false);
@@ -213,8 +219,8 @@ export default function PreferencesPage() {
       ),
     },
     {
-      title: 'Ta liste de souhaits',
-      subtitle: 'Optionnel. Des idées précises (titre, lien, prix) pour ton ami secret.',
+      title: 'Ta liste de cadeaux',
+      subtitle: 'Optionnel. Des idées précises pour la personne qui va te piger : un lien, un prix, une précision.',
       content: <WishlistEditor items={wishlist} onChange={setWishlist} />,
     },
     {
@@ -268,7 +274,7 @@ export default function PreferencesPage() {
           <Recap label="Je n'aime pas" values={clean(dislikes)} />
           <Recap label="Allergies" values={clean(allergies)} />
           <Recap
-            label="Liste de souhaits"
+            label="Liste de cadeaux"
             values={wishlist
               .filter((w) => w.title.trim())
               .map((w) => w.title.trim() + (w.price?.trim() ? ` (${w.price.trim()})` : ''))}
