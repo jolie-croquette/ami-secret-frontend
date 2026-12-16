@@ -69,7 +69,7 @@ const lobby: Translation<typeof fr> = {
     color: 'Favourite colour',
     animal: 'Favourite animal',
     allergies: 'Allergies',
-    wishlist: 'Their wishlist',
+    wishlist: 'Their gift list',
     unavailable: 'Your secret friend isn’t available yet.',
   },
   weeksReceived: {
