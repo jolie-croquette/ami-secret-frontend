@@ -112,6 +112,10 @@ export default function GameLobby({ admin }: { admin: boolean }) {
 
   const load = useCallback(async () => {
     try {
+      // Écran de chargement seulement à l'arrivée (ou en changeant de partie) :
+      // un simple rafraîchissement garde la page en place, avec ce qu'on venait
+      // de faire (résultat des invitations, paires pas encore enregistrées).
+      setGame((prev) => (prev && prev.code !== code ? null : prev));
       setLoading(true);
       setError(null);
       const g = await gamesApi.byCode(code);
@@ -343,7 +347,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
     }
   };
 
-  if (loading) {
+  if (loading && (!game || game.code !== code)) {
     return (
       <div className="min-h-screen bg-camp-cream bg-topo">
         <div className="grid min-h-[70vh] place-items-center">
