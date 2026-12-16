@@ -129,7 +129,7 @@ export default function CreateGame() {
                 autoFocus
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="Ex : Noël chez grand-maman"
+                placeholder="Ex : Fête de Julie"
                 className="field pl-11"
                 disabled={submitting}
               />

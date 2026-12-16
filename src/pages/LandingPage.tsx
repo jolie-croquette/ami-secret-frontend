@@ -3,19 +3,21 @@ import { Link } from 'react-router-dom';
 import { AuthContext } from '@/context/AuthContext';
 import { PaperSlip, Tuque } from '@/components/visuals/CampVisuals';
 
-/** Un vrai mois de décembre, du début à la fin : c'est plus clair qu'un « comment ça marche ». */
+/** Un vrai échange, du début à la fin : c'est plus clair qu'un « comment ça marche ». */
 const TIMELINE = [
-  { date: '1er décembre', text: 'Tu crées la partie « Noël chez grand-maman » et tu envoies le lien dans le groupe de la famille.' },
-  { date: '3 décembre', text: 'Tout le monde a rempli ce qu’il aime et ce qu’il évite. Tu notes que Marie et Olivier ne doivent pas se piger.' },
-  { date: '5 décembre', text: 'Tu lances le tirage. Chacun reçoit une notification et découvre son nom en ouvrant la partie.' },
-  { date: '24 décembre', text: 'Un rappel le jour prévu, puis l’échange au réveillon. Les photos des cadeaux restent dans la partie.' },
+  { date: '2 février', text: 'Tu crées la partie « Saint-Valentin au bureau » et tu envoies le lien à l’équipe.' },
+  { date: '4 février', text: 'Tout le monde a rempli ce qu’il aime et ce qu’il évite. Tu notes que Julie et Marc ne doivent pas se piger.' },
+  { date: '6 février', text: 'Tu lances le tirage. Chacun reçoit une notification et découvre son nom en ouvrant la partie.' },
+  { date: '14 février', text: 'Un rappel le jour prévu, puis l’échange au dîner d’équipe. Les photos des cadeaux restent dans la partie.' },
 ];
 
+const OCCASIONS = ['Noël', 'une fête', 'la Saint-Valentin', 'un party de bureau', 'un camp d’été', 'une gang qui s’échange des cadeaux toute l’année'];
+
 const FORMULES = [
-  { name: 'Noël en famille', rythme: 'Un cadeau', budget: '50 $', note: 'Les couples ne se pigent pas entre eux.' },
-  { name: 'Camp d’été', rythme: 'Un petit cadeau par semaine, 7 semaines', budget: '5 $', note: 'Pensé pour les moniteurs et les équipes de camp.' },
-  { name: 'Party de bureau', rythme: 'Un cadeau', budget: '25 $', note: 'Tu colles la liste de courriels de l’équipe, c’est réglé.' },
-  { name: 'Groupe permanent', rythme: 'Un nouveau tirage chaque mois', budget: '15 $', note: 'Avec une petite mission différente à chaque mois.' },
+  { name: 'Un échange, une fois', rythme: 'Un cadeau chacun, le jour que tu choisis', note: 'Noël en famille, une fête, la Saint-Valentin, un party de bureau.' },
+  { name: 'Plusieurs semaines', rythme: 'Un petit cadeau par semaine, autant de semaines que tu veux', note: 'Pensé pour les camps d’été et les équipes de moniteurs.' },
+  { name: 'Groupe permanent', rythme: 'Un nouveau tirage chaque mois', note: 'Avec une petite mission différente à chaque mois.' },
+  { name: 'Ta formule', rythme: 'Tu règles la durée, les rappels et le rythme', note: 'Pour tout ce qui ne rentre pas dans les autres.' },
 ];
 
 const FEATURES = [
@@ -49,7 +51,7 @@ export default function LandingPage() {
               Fini les petits papiers dans la tuque.
             </h1>
             <p className="mt-6 max-w-md text-[17px] leading-relaxed text-camp-bark sm:text-[18px]">
-              Ami Secret fait le tirage de ton échange de cadeaux, garde chaque nom secret et envoie les
+              Ami Secret fait le tirage de ton échange de cadeaux, peu importe l’occasion, garde chaque nom secret et envoie les
               rappels jusqu’au jour J. Gratuit, sans pub, en français.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -74,10 +76,10 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
           <div>
             <h2 id="dec-title" className="text-[32px] leading-[1.05] sm:text-[42px]">
-              Ton échange de Noël, de la première invitation au réveillon.
+              Un échange de cadeaux, de l’invitation au jour J.
             </h2>
             <p className="mt-4 max-w-sm text-[16px] leading-relaxed text-camp-bark">
-              Les invités s’inscrivent avec le lien, chacun à son rythme.
+              Ça marche pour {OCCASIONS.slice(0, -1).join(', ')} ou {OCCASIONS[OCCASIONS.length - 1]}.
             </p>
           </div>
           <ol className="divide-y divide-camp-ink/10 border-y border-camp-ink/10">
@@ -114,29 +116,27 @@ export default function LandingPage() {
       <section className="px-5 py-16 sm:px-8 sm:py-24" aria-labelledby="formules-title">
         <div className="mx-auto max-w-6xl">
           <h2 id="formules-title" className="max-w-xl text-[32px] leading-[1.05] sm:text-[42px]">
-            Quatre façons de jouer, déjà réglées.
+            Une formule prête, ou la tienne.
           </h2>
           <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-camp-bark">
-            Tu choisis la formule en créant la partie. La durée, les rappels et le budget suggéré se remplissent tout seuls.
+            Toutes les formules sont gratuites. Le budget des cadeaux, c’est ta gang qui le décide.
           </p>
           <div className="mt-10 overflow-hidden rounded-lg border border-camp-ink/15 bg-white">
             <table className="w-full text-left text-[15px]">
               <thead className="hidden bg-camp-sand/60 text-[14px] text-camp-bark sm:table-header-group">
                 <tr>
                   <th className="px-5 py-3 font-semibold">Formule</th>
-                  <th className="px-5 py-3 font-semibold">Rythme</th>
-                  <th className="px-5 py-3 text-right font-semibold">Budget suggéré</th>
+                  <th className="px-5 py-3 font-semibold">Comment ça se passe</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-camp-ink/10">
                 {FORMULES.map((f) => (
-                  <tr key={f.name} className="grid grid-cols-[1fr_auto] gap-x-4 px-5 py-4 sm:table-row sm:p-0">
-                    <td className="sm:px-5 sm:py-4">
+                  <tr key={f.name} className="block px-5 py-4 sm:table-row sm:p-0">
+                    <td className="block sm:table-cell sm:w-[42%] sm:px-5 sm:py-4">
                       <span className="block font-semibold">{f.name}</span>
                       <span className="block text-[14px] text-camp-bark">{f.note}</span>
                     </td>
-                    <td className="col-span-2 row-start-2 mt-1 text-[14px] sm:px-5 sm:py-4 sm:text-[15px]">{f.rythme}</td>
-                    <td className="text-right font-semibold tabular-nums sm:px-5 sm:py-4">{f.budget}</td>
+                    <td className="mt-1 block text-[14.5px] sm:table-cell sm:px-5 sm:py-4 sm:text-[15px]">{f.rythme}</td>
                   </tr>
                 ))}
               </tbody>
