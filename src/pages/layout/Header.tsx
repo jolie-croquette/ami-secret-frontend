@@ -2,10 +2,12 @@ import { useContext, useRef, useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/context/AuthContext';
 import { motion, AnimatePresence } from 'motion/react';
-import { TreePine, UserRound, LayoutGrid, LogIn, Plus, LogOut, ChevronDown, ShieldCheck, CircleHelp } from 'lucide-react';
+import { UserRound, LayoutGrid, LogIn, Plus, LogOut, ChevronDown, ShieldCheck, CircleHelp } from 'lucide-react';
 import NotificationBell from '@/components/NotificationBell';
 import { OPEN_TUTORIAL_EVENT } from '@/components/MobileTutorial';
 import { isMobileDevice } from '@/lib/pwa';
+import { LogoMark } from '@/components/visuals/CampVisuals';
+import Avatar from '@/components/Avatar';
 
 function capitalizeWords(s?: string) {
   if (!s) return '';
@@ -45,11 +47,6 @@ export default function Header() {
   }, []);
 
   const userName = capitalizeWords(auth?.user?.name) || 'Mon compte';
-  const initials = (auth?.user?.name || 'AS')
-    .split(/\s+/)
-    .map((w) => w.charAt(0).toUpperCase())
-    .slice(0, 2)
-    .join('');
 
   const menuItems = [
     { to: '/profile', icon: UserRound, label: 'Mon profil' },
@@ -60,24 +57,27 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b-2 border-camp-bark/15 bg-camp-cream/85 backdrop-blur-md">
-      <div className="mx-auto flex max-w-screen-xl items-center justify-between px-5 py-3">
-        <Link to={auth?.user ? '/dashboard' : '/'} className="flex items-center gap-2.5 group">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-camp-pine text-camp-cream shadow-sign-sm">
-            <TreePine className="h-5 w-5" />
-          </span>
-          <span className="font-display text-xl font-black tracking-tight text-camp-pine-dark">
-            Ami Secret
+    <header className="sticky top-0 z-50 w-full border-b border-camp-ink/10 bg-white">
+      <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6">
+        <Link to={auth?.user ? '/dashboard' : '/'} className="group flex items-center gap-2.5" aria-label="Kidonne, accueil">
+          <LogoMark className="h-9 w-9 " />
+          <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-tight text-camp-ink sm:text-[21px]">
+            Kidonne
           </span>
         </Link>
 
         {!auth?.user && (
-          <Link
-            to="/login"
-            className="rounded-full border-2 border-camp-pine/30 bg-white/60 px-4 py-1.5 text-sm font-extrabold text-camp-pine transition hover:border-camp-pine"
-          >
-            Se connecter
-          </Link>
+          <nav className="flex items-center gap-1.5 sm:gap-3">
+            <Link
+              to="/login"
+              className="whitespace-nowrap rounded-lg border border-camp-ink/15 px-3 py-2 text-sm font-semibold text-camp-ink/85 transition hover:bg-camp-ink/5 hover:text-camp-ink sm:border-transparent"
+            >
+              Se connecter
+            </Link>
+            <Link to="/login?mode=signup" className="btn-primary hidden !px-4 !py-2.5 !text-sm sm:inline-flex">
+              Commencer
+            </Link>
+          </nav>
         )}
 
         {auth?.user && (
@@ -86,9 +86,9 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event(OPEN_TUTORIAL_EVENT))}
-                aria-label="Aide — revoir le tutoriel"
+                aria-label="Aide : revoir le tutoriel"
                 title="Aide"
-                className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-camp-bark/15 bg-white/60 text-camp-pine transition hover:border-camp-pine/40"
+                className="icon-btn"
               >
                 <CircleHelp className="h-5 w-5" />
               </button>
@@ -99,11 +99,9 @@ export default function Header() {
               onClick={() => setOpen((v) => !v)}
               aria-haspopup="menu"
               aria-expanded={open}
-              className="flex items-center gap-2 rounded-full border-2 border-camp-bark/15 bg-white/60 py-1 pl-1 pr-2.5 font-body font-bold text-camp-pine-dark transition hover:border-camp-pine/40"
+              className="flex h-9 items-center gap-2 rounded-xl border border-camp-ink/10 bg-camp-paper py-1 pl-1 pr-2 font-body font-semibold text-camp-ink transition hover:border-camp-ink/25"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-camp-ember text-sm font-extrabold text-white">
-                {initials}
-              </span>
+              <Avatar name={auth?.user?.name} url={auth?.user?.avatarUrl} size="xs" />
               <span className="hidden sm:inline text-sm">{userName}</span>
               <ChevronDown className={`h-4 w-4 transition-transform ${open ? 'rotate-180' : ''}`} />
             </button>
@@ -116,7 +114,7 @@ export default function Header() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.16 }}
-                  className="card-sign absolute right-0 mt-2 w-56 overflow-hidden p-1.5"
+                  className="card-sign absolute right-0 mt-2 w-60 overflow-hidden p-1.5 shadow-lift"
                 >
                   {menuItems.map(({ to, icon: Icon, label }) => (
                     <Link
@@ -124,17 +122,17 @@ export default function Header() {
                       to={to}
                       onClick={close}
                       role="menuitem"
-                      className="flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-semibold text-camp-ink hover:bg-camp-sand/60"
+                      className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-camp-ink hover:bg-camp-ink/5"
                     >
-                      <Icon className="h-4 w-4 text-camp-pine" />
+                      <Icon className="h-4 w-4 text-camp-bark" />
                       {label}
                     </Link>
                   ))}
-                  <div className="my-1 border-t border-camp-bark/15" />
+                  <div className="my-1 border-t border-camp-ink/10" />
                   <button
                     onClick={handleLogout}
                     role="menuitem"
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-semibold text-camp-berry hover:bg-camp-berry/10"
+                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-camp-berry hover:bg-camp-berry/5"
                   >
                     <LogOut className="h-4 w-4" />
                     Se déconnecter

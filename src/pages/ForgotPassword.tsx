@@ -39,7 +39,7 @@ export default function ForgotPassword() {
             <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-camp-sand text-camp-pine">
               <MailCheck className="h-7 w-7" />
             </span>
-            <h1 className="font-display text-2xl font-black text-camp-pine-dark">Vérifiez vos courriels</h1>
+            <h1 className="font-display text-2xl font-semibold text-camp-ink">Vérifiez vos courriels</h1>
             <p className="mt-2 text-sm text-camp-bark">
               Si un compte existe pour cette adresse, un lien de réinitialisation vient d’être envoyé.
               Le lien expire dans 1 heure.
@@ -50,7 +50,7 @@ export default function ForgotPassword() {
           </div>
         ) : (
           <>
-            <h1 className="font-display text-2xl font-black text-camp-pine-dark">Mot de passe oublié</h1>
+            <h1 className="font-display text-2xl font-semibold text-camp-ink">Mot de passe oublié</h1>
             <p className="mt-1 mb-6 text-sm text-camp-bark">
               Entrez votre courriel : nous vous enverrons un lien pour choisir un nouveau mot de passe.
             </p>

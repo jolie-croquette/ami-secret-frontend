@@ -1,33 +1,27 @@
-import { Heart, TreePine } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { LogoMark } from '@/components/visuals/CampVisuals';
 
 export default function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer
-      role="contentinfo"
-      className="w-full border-t-2 border-camp-bark/15 bg-camp-pine text-camp-cream"
-    >
-      <div className="mx-auto flex max-w-screen-xl flex-col items-center gap-4 px-6 py-7 text-center md:flex-row md:justify-between md:text-left">
-        <div className="flex items-center gap-2">
-          <TreePine className="h-5 w-5 text-camp-sun" />
-          <h2 className="font-display text-lg font-black tracking-tight">Ami Secret</h2>
-        </div>
-        <p className="flex items-center gap-1.5 text-sm text-camp-cream/85">
-          Fait avec <Heart className="h-4 w-4 fill-camp-ember text-camp-ember" /> par Splash (Xavier Samson)
-        </p>
-        <div className="flex flex-col items-center gap-1 md:items-end">
-          <p className="text-xs text-camp-cream/70">© {year} Tous droits réservés</p>
-          <div className="flex gap-3 text-xs text-camp-cream/60">
-            <Link to="/privacy" className="hover:text-camp-cream transition-colors">
-              Confidentialité
-            </Link>
-            <span aria-hidden>·</span>
-            <Link to="/terms" className="hover:text-camp-cream transition-colors">
-              Conditions d'utilisation
+    <footer role="contentinfo" className="w-full border-t border-camp-ink/10 bg-white text-camp-ink">
+      <div className="mx-auto flex max-w-screen-xl flex-col gap-6 px-5 py-10 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2.5">
+          <LogoMark className="h-8 w-8" />
+          <div>
+            <p className="text-[17px] font-semibold">Kidonne</p>
+            <p className="text-[13.5px] text-camp-bark">Fait au Québec, {year}.</p>
+            <Link to="/nouveau-nom" className="text-[13.5px] text-camp-bark underline underline-offset-2 hover:text-camp-ink">
+              Anciennement Ami Secret
             </Link>
           </div>
         </div>
+        <nav aria-label="Liens du pied de page" className="flex flex-wrap gap-x-6 gap-y-2 text-[14.5px] text-camp-bark">
+          <Link to="/game/create" className="hover:text-camp-ink hover:underline">Créer une partie</Link>
+          <Link to="/game/join" className="hover:text-camp-ink hover:underline">Rejoindre</Link>
+          <Link to="/privacy" className="hover:text-camp-ink hover:underline">Confidentialité</Link>
+          <Link to="/terms" className="hover:text-camp-ink hover:underline">Conditions d'utilisation</Link>
+        </nav>
       </div>
     </footer>
   );

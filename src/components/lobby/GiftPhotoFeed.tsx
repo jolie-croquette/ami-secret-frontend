@@ -78,7 +78,7 @@ export default function GiftPhotoFeed({ photos, currentUserId, canDeleteAll, gam
           const isBusy = busy === photo._id;
 
           return (
-            <figure key={photo._id} className="overflow-hidden rounded-2xl border-2 border-camp-bark/15 bg-white/50">
+            <figure key={photo._id} className="overflow-hidden rounded-2xl border border-camp-ink/10 bg-white/50">
               <div className="relative">
                 <img
                   src={photo.imageUrl}
@@ -125,9 +125,9 @@ export default function GiftPhotoFeed({ photos, currentUserId, canDeleteAll, gam
       {/* Modal d'édition — monté dans <body> via portal pour éviter tout overlap */}
       {editing && createPortal(
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={() => setEditing(null)} />
+          <div className="absolute inset-0 bg-camp-ink/40" onClick={() => setEditing(null)} />
           <div className="card-sign relative z-10 w-full max-w-sm overflow-y-auto max-h-[90dvh] p-6">
-            <h2 className="mb-4 font-display text-lg font-black text-camp-pine-dark">Modifier la photo</h2>
+            <h2 className="mb-4 font-display text-lg font-semibold text-camp-ink">Modifier la photo</h2>
 
             {/* Prévisualisation + remplacement */}
             <div className="mb-4 overflow-hidden rounded-xl">

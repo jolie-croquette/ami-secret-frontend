@@ -13,12 +13,13 @@ import {
   Plus,
   X,
   ArrowLeft,
-  ArrowRight,
   Check,
 } from 'lucide-react';
 import { userApi } from '@/api/user';
 import type { WishlistItem } from '@/api/types';
 import WishlistEditor from '@/components/WishlistEditor';
+import { cleanWishlist, firstBadLink } from '@/lib/wishlist';
+import { peekNext } from '@/lib/next';
 import 'react-toastify/dist/ReactToastify.css';
 
 const COLOR_SUGGESTIONS = ['Bleu', 'Bleu pastel', 'Lavande', 'Vert', 'Jaune', 'Rouge', 'Rose', 'Turquoise', 'Violet'];
@@ -169,6 +170,12 @@ export default function PreferencesPage() {
       return toast.warning('Indique ton animal préféré.');
     }
 
+    const bad = firstBadLink(wishlist);
+    if (bad) {
+      setStep(3);
+      return toast.warning(`Le lien de « ${bad.title.trim()} » doit commencer par https://`);
+    }
+
     setSubmitting(true);
     try {
       await userApi.onboard({
@@ -177,14 +184,12 @@ export default function PreferencesPage() {
         allergies: clean(allergies),
         color: color.trim(),
         animal: animal.trim(),
-        wishlist: wishlist
-          .map((w) => ({ title: w.title.trim(), url: w.url?.trim() || undefined, price: w.price?.trim() || undefined }))
-          .filter((w) => w.title),
+        wishlist: cleanWishlist(wishlist),
       });
       await auth?.refresh();
       localStorage.removeItem('prefs_draft');
       toast.success('Préférences enregistrées.');
-      setTimeout(() => navigate('/dashboard', { replace: true }), 700);
+      setTimeout(() => navigate(peekNext() ?? '/dashboard', { replace: true }), 700);
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Une erreur est survenue.');
       setSubmitting(false);
@@ -194,28 +199,28 @@ export default function PreferencesPage() {
   const steps: { title: string; subtitle: string; content: React.ReactNode }[] = [
     {
       title: 'Ce que tu aimes',
-      subtitle: 'Une réponse par champ — ajoute-en autant que tu veux.',
+      subtitle: 'Une réponse par champ. Ajoute-en autant que tu veux.',
       content: (
         <AnswerList values={likes} onChange={setLikes} icon={Heart} placeholder="Ex : chocolat noir" />
       ),
     },
     {
       title: "Ce que tu n'aimes pas",
-      subtitle: 'Optionnel — ça aide ton ami secret à éviter les faux pas.',
+      subtitle: 'Optionnel. Ça aide ton ami secret à éviter les faux pas.',
       content: (
         <AnswerList values={dislikes} onChange={setDislikes} icon={HeartCrack} placeholder="Ex : réglisse" />
       ),
     },
     {
       title: 'Tes allergies',
-      subtitle: 'Optionnel — important pour les cadeaux gourmands.',
+      subtitle: 'Optionnel, mais important pour les cadeaux gourmands.',
       content: (
         <AnswerList values={allergies} onChange={setAllergies} icon={ShieldAlert} placeholder="Ex : arachides" />
       ),
     },
     {
-      title: 'Ta liste de souhaits',
-      subtitle: 'Optionnel — des idées précises (titre, lien, prix) pour ton ami secret.',
+      title: 'Ta liste de cadeaux',
+      subtitle: 'Optionnel. Des idées précises pour la personne qui va te piger : un lien, un prix, une précision.',
       content: <WishlistEditor items={wishlist} onChange={setWishlist} />,
     },
     {
@@ -269,7 +274,7 @@ export default function PreferencesPage() {
           <Recap label="Je n'aime pas" values={clean(dislikes)} />
           <Recap label="Allergies" values={clean(allergies)} />
           <Recap
-            label="Liste de souhaits"
+            label="Liste de cadeaux"
             values={wishlist
               .filter((w) => w.title.trim())
               .map((w) => w.title.trim() + (w.price?.trim() ? ` (${w.price.trim()})` : ''))}
@@ -311,7 +316,7 @@ export default function PreferencesPage() {
               exit={{ opacity: 0, x: -24 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h1 className="font-display text-2xl font-black text-camp-pine-dark sm:text-3xl">
+              <h1 className="font-display text-2xl font-semibold text-camp-ink sm:text-3xl">
                 {current.title}
               </h1>
               <p className="mb-6 mt-1 text-sm text-camp-bark">{current.subtitle}</p>
@@ -339,7 +344,7 @@ export default function PreferencesPage() {
               </button>
             ) : (
               <button type="button" className="btn-primary" onClick={next} disabled={submitting}>
-                Suivant <ArrowRight className="h-4 w-4" />
+                Suivant
               </button>
             )}
           </div>

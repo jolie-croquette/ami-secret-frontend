@@ -10,18 +10,21 @@ export interface UpdateNote {
   date: string;
   title: string;
   items: string[];
+  /** Lien facultatif vers une page qui en dit plus. */
+  moreLink?: { to: string; label: string };
 }
 
 export const UPDATE_NOTE: UpdateNote = {
-  version: '2026-07-08',
-  date: '8 juillet 2026',
-  title: 'Quoi de neuf',
+  version: '2026-12-kidonne',
+  date: 'Décembre 2026',
+  title: 'Ami Secret devient Kidonne',
   items: [
-    'Prénom, nom et nom de camp : ton profil se précise ! Si tu renseignes ton nom de camp, c’est lui qui s’affiche dans les parties (sinon, ton prénom). Une petite fenêtre te demandera de compléter ces infos, une seule fois.',
-    'Messagerie repensée : deux conversations anonymes bien séparées : « J’offre à… » pour envoyer des indices à la personne que tu gâtes, et « Je reçois de… » pour répondre à la personne qui t’offre des cadeaux, sans jamais savoir qui c’est.',
-    'Tutoriel de bienvenue sur mobile : un petit guide de l’app s’affiche à ta première visite, et tu peux le revoir quand tu veux avec le bouton « ? » en haut de l’écran.',
-    'Installation sur ton téléphone : l’app te propose maintenant de s’ajouter à ton écran d’accueil pour l’ouvrir comme une vraie application (voir « Comment l’installer » ci-dessous).',
+    'Nouveau nom, nouveau look, mais c’est encore nous autres. Ton compte, tes parties et tes messages sont tous là, t’as rien à faire.',
+    'Photo de profil : ajoute-la dans ton profil. Elle s’affiche dans tes parties, mais jamais dans les messages anonymes.',
+    'Liste de cadeaux : ajoute des idées avec un lien et une précision, comme la taille ou la couleur.',
+    'Créer une partie, c’est plus simple : choisis une formule ou personnalise. Toutes les règles du tirage sont encore là.',
   ],
+  moreLink: { to: '/nouveau-nom', label: 'Ce qui change avec Kidonne' },
 };
 
 /**
@@ -34,12 +37,12 @@ export const PWA_INSTALL_INSTRUCTIONS = {
     'Ouvre amisecret.xyz dans Safari.',
     'Touche l’icône de partage (carré avec une flèche vers le haut).',
     'Choisis « Sur l’écran d’accueil ».',
-    'Touche « Ajouter » : l’icône Ami Secret apparaît sur ton écran d’accueil.',
+    'Touche « Ajouter » : l’icône Kidonne apparaît sur ton écran d’accueil.',
   ],
   android: [
     'Ouvre amisecret.xyz dans Chrome.',
     'Touche le menu (⋮) en haut à droite.',
     'Choisis « Ajouter à l’écran d’accueil » (ou « Installer l’application »).',
-    'Confirme : l’icône Ami Secret apparaît sur ton écran d’accueil.',
+    'Confirme : l’icône Kidonne apparaît sur ton écran d’accueil.',
   ],
 };

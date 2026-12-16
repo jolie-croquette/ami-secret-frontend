@@ -1,143 +1,141 @@
 /**
- * Illustrations vectorielles du thème « camp d'été ».
- * Tout est dessiné en SVG — aucun emoji, aucune icône générique.
+ * Illustrations de Kidonne, direction « La pige ».
+ * Tout part de l'objet réel : des bouts de papier pliés qu'on pige dans une tuque.
+ * Dessiné à la main en SVG et en CSS : aucune image externe, aucun emoji.
  */
 import type { SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement> & { title?: string };
 
-export function PineTree({ title, ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {title && <title>{title}</title>}
-      <rect x="28" y="58" width="8" height="16" rx="2" fill="#5c4326" />
-      <path d="M32 4 L50 30 H38 L52 50 H12 L26 30 H14 Z" fill="#2f5d50" />
-      <path d="M32 4 L50 30 H38 L52 50 H32 Z" fill="#1e3d34" />
-    </svg>
-  );
-}
+const INK = '#17191d';
+const RED = '#d4202c';
+const RED_DARK = '#a8131e';
+const PAPER = '#ffffff';
+const FOLD = '#e6e8e4';
 
-export function Campfire({ title, className = '', ...props }: IconProps) {
+/** Marque : une tuque rouge avec un papier plié qui dépasse. */
+export function LogoMark({ title, className = '', ...props }: IconProps) {
   return (
-    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
       {title && <title>{title}</title>}
-      {/* bûches */}
-      <rect x="16" y="58" width="48" height="9" rx="4" transform="rotate(-12 16 58)" fill="#5c4326" />
-      <rect x="16" y="58" width="48" height="9" rx="4" transform="rotate(12 64 58)" fill="#6b4e2e" />
-      {/* flamme */}
-      <g className="origin-bottom animate-flicker">
-        <path d="M40 14 C52 28 50 40 40 52 C30 40 28 28 40 14 Z" fill="#e07a3f" />
-        <path d="M40 24 C47 33 46 41 40 50 C34 41 33 33 40 24 Z" fill="#f2c14e" />
+      <rect width="40" height="40" rx="6" fill={INK} />
+      {/* le papier */}
+      <g transform="rotate(-12 25 14)">
+        <path d="M18 6h13l3 3v11H18z" fill={PAPER} />
+        <path d="M31 6v3h3z" fill={FOLD} />
+        <path d="M21 12.5c2-1.6 3.8 1.2 6-.4" stroke="#2541b2" strokeWidth="1.4" strokeLinecap="round" />
       </g>
+      {/* la tuque */}
+      <path d="M8 31c0-8 5.4-13 12-13s12 5 12 13z" fill={RED} />
+      <rect x="6.5" y="28.5" width="27" height="6" rx="1.5" fill={RED_DARK} />
+      <path d="M10 29v5M14 29v5M18 29v5M22 29v5M26 29v5M30 29v5" stroke={RED} strokeWidth="1.2" />
     </svg>
   );
 }
 
-export function Pennants({ title, className = '', ...props }: IconProps) {
-  const flags = [
-    { x: 0, c: '#e07a3f' },
-    { x: 40, c: '#2f5d50' },
-    { x: 80, c: '#3b7a99' },
-    { x: 120, c: '#f2c14e' },
-    { x: 160, c: '#b23a48' },
-  ];
+/** Initiales sur un carré d'encre (profil, admin). */
+export function MeritBadge({
+  label,
+  title,
+  className = '',
+  ...props
+}: IconProps & { label?: string }) {
   return (
-    <svg viewBox="0 0 200 44" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
       {title && <title>{title}</title>}
-      <path d="M0 6 Q100 18 200 6" stroke="#5c4326" strokeWidth="2" fill="none" />
-      {flags.map((f, i) => (
-        <path
-          key={i}
-          d={`M${f.x + 4} 8 L${f.x + 36} 8 L${f.x + 20} 34 Z`}
-          fill={f.c}
-          className="origin-top animate-sway"
-          style={{ animationDelay: `${i * 0.2}s` }}
-        />
+      <rect width="64" height="64" rx="6" fill={INK} />
+      <text
+        x="32"
+        y="33"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily="'Archivo Variable', Archivo, sans-serif"
+        fontWeight={760}
+        fontSize={label && label.length > 1 ? 24 : 30}
+        fill={PAPER}
+      >
+        {label ?? 'AS'}
+      </text>
+    </svg>
+  );
+}
+
+/** Une tuque vue de côté, pompon compris. */
+export function Tuque({ title, className = '', ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
+      {title && <title>{title}</title>}
+      <circle cx="60" cy="14" r="10" fill={PAPER} stroke={INK} strokeWidth="2" />
+      <path d="M18 74c0-28 18.8-50 42-50s42 22 42 50z" fill={RED} stroke={INK} strokeWidth="2" />
+      <path d="M34 40c8 4 44 4 52 0M26 56c12 5 56 5 68 0" stroke={RED_DARK} strokeWidth="3" />
+      <rect x="12" y="70" width="96" height="20" rx="3" fill={RED_DARK} stroke={INK} strokeWidth="2" />
+      {Array.from({ length: 11 }).map((_, i) => (
+        <path key={i} d={`M${20 + i * 8} 72v16`} stroke={RED} strokeWidth="2" />
       ))}
     </svg>
   );
 }
 
-export function MeritBadge({
-  title,
-  label,
-  tone = '#2f5d50',
+/** Un papier plié en deux, fermé : le secret. */
+export function FoldedSlip({ title, className = '', ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
+      {title && <title>{title}</title>}
+      <path d="M8 20l40-12 40 12v44H8z" fill={FOLD} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M8 20h80v44H8z" fill={PAPER} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M8 20l40 22 40-22" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M20 54h22" stroke="#2541b2" strokeWidth="2.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/* Noms d'origine gardés pour les écrans qui les importent encore. */
+export const Campfire = Tuque;
+export const Tent = FoldedSlip;
+export const PineTree = FoldedSlip;
+export const Compass = FoldedSlip;
+export function Pennants(_props: IconProps) {
+  void _props;
+  return null;
+}
+export function CampScene(_props: { className?: string; tone?: string }) {
+  void _props;
+  return null;
+}
+
+/**
+ * Le papier pigé, déplié : un nom écrit au stylo, et ce que la personne aime.
+ * C'est la seule « carte » décorative du site, parce que c'est l'objet du jeu.
+ */
+export function PaperSlip({
+  name = 'Sophie',
+  likes = 'Tricot, thé chai',
+  avoid = 'Le parfum',
+  budget = '50 $',
   className = '',
-  ...props
-}: IconProps & { label?: string; tone?: string }) {
+}: {
+  name?: string;
+  likes?: string;
+  avoid?: string;
+  budget?: string;
+  className?: string;
+}) {
   return (
-    <svg viewBox="0 0 100 100" className={className} xmlns="http://www.w3.org/2000/svg" {...props}>
-      {title && <title>{title}</title>}
-      <path
-        d="M50 4 L61 13 L75 11 L80 24 L93 31 L88 45 L93 59 L80 66 L75 79 L61 77 L50 86 L39 77 L25 79 L20 66 L7 59 L12 45 L7 31 L20 24 L25 11 L39 13 Z"
-        fill={tone}
-      />
-      <circle cx="50" cy="45" r="30" fill="#f7f0df" />
-      <circle cx="50" cy="45" r="30" fill="none" stroke={tone} strokeWidth="2" strokeDasharray="4 4" />
-      {label && (
-        <text
-          x="50"
-          y="52"
-          textAnchor="middle"
-          fontFamily="Fraunces, serif"
-          fontWeight="700"
-          fontSize="26"
-          fill={tone}
-        >
-          {label}
-        </text>
-      )}
-    </svg>
+    <div className={`slip w-[300px] px-6 pb-6 pt-5 text-camp-ink sm:w-[340px] ${className}`}>
+      <p className="text-[14px] text-camp-bark">Tu as pigé</p>
+      <p className="pen mt-1 text-[64px]">{name}</p>
+      <div className="perforation my-4" aria-hidden />
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[14px]">
+        <dt className="text-camp-bark">Aime</dt>
+        <dd className="font-medium">{likes}</dd>
+        <dt className="text-camp-bark">Évite</dt>
+        <dd className="font-medium">{avoid}</dd>
+        <dt className="text-camp-bark">Budget</dt>
+        <dd className="font-medium">{budget}</dd>
+      </dl>
+    </div>
   );
 }
 
-export function Tent({ title, ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {title && <title>{title}</title>}
-      <path d="M40 6 L74 56 H6 Z" fill="#3b7a99" />
-      <path d="M40 6 L74 56 H40 Z" fill="#2c5d76" />
-      <path d="M40 22 L54 56 H26 Z" fill="#f7f0df" />
-      <path d="M40 22 L40 56" stroke="#5c4326" strokeWidth="2" />
-    </svg>
-  );
-}
-
-export function Compass({ title, className = '', ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
-      {title && <title>{title}</title>}
-      <circle cx="32" cy="32" r="28" fill="#f7f0df" stroke="#5c4326" strokeWidth="3" />
-      <circle cx="32" cy="32" r="28" fill="none" stroke="#2f5d50" strokeWidth="1" strokeDasharray="3 5" />
-      <path d="M32 14 L38 32 L32 50 L26 32 Z" fill="#b23a48" />
-      <path d="M32 14 L38 32 L32 32 Z" fill="#e07a3f" />
-      <circle cx="32" cy="32" r="3" fill="#2b2118" />
-    </svg>
-  );
-}
-
-/** Bande décorative pleine largeur : collines + sapins en silhouette. */
-export function CampScene({ className = '' }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 1200 200"
-      preserveAspectRatio="none"
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path d="M0 120 Q300 60 600 110 T1200 100 V200 H0 Z" fill="#6b8f71" fillOpacity="0.5" />
-      <path d="M0 150 Q300 110 600 150 T1200 140 V200 H0 Z" fill="#2f5d50" />
-      {Array.from({ length: 14 }).map((_, i) => {
-        const x = 40 + i * 85;
-        const h = 40 + (i % 3) * 14;
-        return (
-          <g key={i}>
-            <path d={`M${x} ${150 - h} L${x + 22} 156 H${x - 22} Z`} fill="#1e3d34" />
-            <path d={`M${x} ${150 - h + 14} L${x + 28} 162 H${x - 28} Z`} fill="#1e3d34" />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
+/** Ancien nom, gardé pour compatibilité. */
+export const ScratchTicket = PaperSlip;

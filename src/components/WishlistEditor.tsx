@@ -1,7 +1,9 @@
-import { Gift, Link as LinkIcon, Tag, Plus, X } from 'lucide-react';
+import { Gift, Link as LinkIcon, Tag, Plus, X, StickyNote } from 'lucide-react';
 import type { WishlistItem } from '@/api/types';
+import { MAX_WISHLIST_ITEMS, badLink } from '@/lib/wishlist';
 
-/** Éditeur de liste de souhaits : lignes (titre / lien / prix) ajoutables/retirables. */
+/** Éditeur de la liste de cadeaux : idée, lien, prix indicatif et précision. */
+
 export default function WishlistEditor({
   items,
   onChange,
@@ -13,20 +15,22 @@ export default function WishlistEditor({
     onChange(items.map((it, idx) => (idx === i ? { ...it, ...patch } : it)));
   };
   const removeAt = (i: number) => onChange(items.filter((_, idx) => idx !== i));
-  const add = () => onChange([...items, { title: '', url: '', price: '' }]);
+  const add = () => onChange([...items, { title: '', url: '', price: '', note: '' }]);
 
   return (
     <div className="space-y-3">
       {items.map((it, i) => (
         <div
           key={i}
-          className="rounded-2xl border-2 border-camp-bark/20 bg-white/60 p-3"
+          className="rounded-2xl border border-camp-ink/10 bg-camp-paper p-3"
         >
           <div className="mb-2 flex items-center gap-2">
             <Gift className="h-4 w-4 shrink-0 text-camp-pine" />
             <input
               className="field !py-1.5 flex-1"
               placeholder="Idée de cadeau (ex : tasse à café)"
+              aria-label={`Idée ${i + 1}`}
+              maxLength={120}
               value={it.title}
               onChange={(e) => update(i, { title: e.target.value })}
             />
@@ -45,6 +49,10 @@ export default function WishlistEditor({
               <input
                 className="field !py-1.5 pl-9"
                 placeholder="Lien (facultatif)"
+                aria-label={`Lien de l'idée ${i + 1}`}
+                inputMode="url"
+                maxLength={500}
+                aria-invalid={badLink(it.url)}
                 value={it.url ?? ''}
                 onChange={(e) => update(i, { url: e.target.value })}
               />
@@ -54,16 +62,36 @@ export default function WishlistEditor({
               <input
                 className="field !py-1.5 pl-9"
                 placeholder="Prix indicatif (ex : ~25 $)"
+                aria-label={`Prix de l'idée ${i + 1}`}
+                maxLength={50}
                 value={it.price ?? ''}
                 onChange={(e) => update(i, { price: e.target.value })}
               />
             </div>
+            <div className="relative sm:col-span-2">
+              <StickyNote className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-camp-bark/40" />
+              <input
+                className="field !py-1.5 pl-9"
+                placeholder="Précision (taille, couleur, « pas de pompon »…)"
+                aria-label={`Précision de l'idée ${i + 1}`}
+                maxLength={200}
+                value={it.note ?? ''}
+                onChange={(e) => update(i, { note: e.target.value })}
+              />
+            </div>
           </div>
+          {badLink(it.url) && (
+            <p className="mt-1.5 text-xs font-semibold text-camp-berry">
+              Le lien doit commencer par https:// (copie-le depuis la barre d’adresse).
+            </p>
+          )}
         </div>
       ))}
-      <button type="button" className="btn-ghost !px-4 !py-2 text-sm" onClick={add}>
-        <Plus className="h-4 w-4" /> Ajouter une idée
-      </button>
+      {items.length < MAX_WISHLIST_ITEMS && (
+        <button type="button" className="btn-ghost !px-4 !py-2 text-sm" onClick={add}>
+          <Plus className="h-4 w-4" /> Ajouter une idée
+        </button>
+      )}
     </div>
   );
 }

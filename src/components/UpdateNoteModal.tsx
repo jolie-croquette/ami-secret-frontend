@@ -1,5 +1,6 @@
 import { useContext, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { Link } from 'react-router-dom';
 import { Sparkles, Check, X, Smartphone } from 'lucide-react';
 import { AuthContext } from '@/context/AuthContext';
 import { userApi } from '@/api/user';
@@ -44,12 +45,13 @@ export default function UpdateNoteModal() {
           exit={{ opacity: 0 }}
         >
           <div
-            className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-camp-ink/40"
             onClick={dismissing ? undefined : () => void dismiss()}
           />
           <motion.div
             role="dialog"
             aria-modal="true"
+            data-testid="update-note"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
@@ -71,7 +73,7 @@ export default function UpdateNoteModal() {
                 <Sparkles className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-xl font-black text-camp-pine-dark">
+                <h2 className="font-display text-xl font-semibold text-camp-ink">
                   {UPDATE_NOTE.title}
                 </h2>
                 <p className="text-xs font-semibold text-camp-bark/70">{UPDATE_NOTE.date}</p>
@@ -87,13 +89,23 @@ export default function UpdateNoteModal() {
               ))}
             </ul>
 
-            <details className="mb-6 rounded-2xl border-2 border-camp-bark/15 bg-white/50 p-4">
-              <summary className="flex cursor-pointer items-center gap-2 font-display text-sm font-bold text-camp-pine-dark">
+            {UPDATE_NOTE.moreLink && (
+              <Link
+                to={UPDATE_NOTE.moreLink.to}
+                onClick={() => void dismiss()}
+                className="mb-5 inline-block text-sm font-semibold text-camp-pine underline underline-offset-2 hover:text-camp-pine-dark"
+              >
+                {UPDATE_NOTE.moreLink.label}
+              </Link>
+            )}
+
+            <details className="mb-6 rounded-2xl border border-camp-ink/10 bg-white/50 p-4">
+              <summary className="flex cursor-pointer items-center gap-2 font-display text-sm font-semibold text-camp-ink">
                 <Smartphone className="h-4 w-4" /> Comment l’installer sur ton téléphone ?
               </summary>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-camp-bark/70">
+                  <p className="mb-1.5 text-[13px] font-semibold text-camp-bark">
                     iPhone (Safari)
                   </p>
                   <ol className="list-decimal space-y-1 pl-4 text-sm text-camp-ink">
@@ -103,7 +115,7 @@ export default function UpdateNoteModal() {
                   </ol>
                 </div>
                 <div>
-                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-camp-bark/70">
+                  <p className="mb-1.5 text-[13px] font-semibold text-camp-bark">
                     Android (Chrome)
                   </p>
                   <ol className="list-decimal space-y-1 pl-4 text-sm text-camp-ink">

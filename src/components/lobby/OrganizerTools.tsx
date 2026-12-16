@@ -119,7 +119,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
     if (!pickA || !pickB) return toast.warning('Choisis deux personnes.');
     if (pickA === pickB) return toast.warning('Choisis deux personnes différentes.');
     const pair = { a: pickA, b: pickB };
-    if (exclusions.some((e) => pairKey(e) === pairKey(pair))) return toast.info('Cette exclusion existe déjà.');
+    if (exclusions.some((e) => pairKey(e) === pairKey(pair))) return toast.info('Cette paire est déjà là.');
     setExclusions((prev) => [...prev, pair]);
     setPickA('');
     setPickB('');
@@ -131,7 +131,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
       const res = await gamesApi.updateRules(game._id, { exclusions, avoidRepeat });
       setFeasible(res.feasible);
       if (res.feasible) toast.success('Règles du tirage enregistrées.');
-      else toast.warning('Enregistré, mais le tirage est impossible avec ces exclusions.');
+      else toast.warning('Enregistré, mais le tirage est impossible avec ces paires.');
       await onChanged();
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'Enregistrement impossible.');
@@ -211,7 +211,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
       {/* Invitations par courriel */}
       {canInvite && (
         <div className="card-sign p-6">
-          <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+          <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
             <Mail className="h-5 w-5 text-camp-pine" /> Inviter par courriel
           </h2>
           <p className="mb-4 text-sm text-camp-bark">
@@ -253,7 +253,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
             </button>
 
             {inviteResult && (
-              <div className="rounded-2xl border-2 border-dashed border-camp-bark/25 bg-camp-sand/30 p-3 text-sm">
+              <div className="rounded-2xl border border-dashed border-camp-ink/15 bg-camp-sand/30 p-3 text-sm">
                 {inviteResult.sent.length > 0 && (
                   <p className="text-camp-pine-dark">Envoyé à {inviteResult.sent.length} personne{inviteResult.sent.length > 1 ? 's' : ''}.</p>
                 )}
@@ -288,18 +288,23 @@ export default function OrganizerTools({ game, onChanged }: Props) {
 
       {/* Règles du tirage */}
       <div className="card-sign p-6">
-        <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+        <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
           <Ban className="h-5 w-5 text-camp-pine" /> Règles du tirage
         </h2>
         <p className="mb-4 text-sm text-camp-bark">
-          Les personnes d’une même paire ne se pigeront jamais entre elles (couples, colocs, frères et sœurs…).
+          Toujours vrai : chaque personne pige une seule autre personne, jamais elle-même. Tu peux ajouter deux règles.
+        </p>
+
+        <h3 className="mb-1 text-sm font-bold text-camp-ink">1. Qui ne doit pas se piger</h3>
+        <p className="mb-3 text-xs text-camp-bark">
+          Une paire = deux personnes qui ne se pigeront pas entre elles, dans un sens comme dans l’autre (un couple, des colocs).
         </p>
 
         {exclusions.length > 0 ? (
           <ul className="mb-3 flex flex-wrap gap-2">
             {exclusions.map((e) => (
               <li key={pairKey(e)} className="badge-merit bg-camp-sand/60 normal-case tracking-normal text-camp-ink">
-                {nameOf(e.a)} ✕ {nameOf(e.b)}
+                {nameOf(e.a)} et {nameOf(e.b)}
                 {rulesEditable && (
                   <button
                     type="button"
@@ -314,11 +319,14 @@ export default function OrganizerTools({ game, onChanged }: Props) {
             ))}
           </ul>
         ) : (
-          <p className="mb-3 text-xs text-camp-bark/70">Aucune exclusion pour l’instant.</p>
+          <p className="mb-3 text-xs text-camp-bark/70">Aucune paire pour l’instant : tout le monde peut piger tout le monde.</p>
         )}
 
         {rulesEditable ? (
           <div className="space-y-3">
+            {game.players.length < 2 && (
+              <p className="text-xs text-camp-bark">Invite au moins deux personnes pour ajouter une paire.</p>
+            )}
             {game.players.length >= 2 && (
               <div className="flex flex-wrap items-end gap-2">
                 <select className="field !w-auto flex-1" value={pickA} onChange={(e) => setPickA(e.target.value)} aria-label="Première personne">
@@ -336,10 +344,11 @@ export default function OrganizerTools({ game, onChanged }: Props) {
                     ))}
                 </select>
                 <button type="button" onClick={addExclusion} className="btn-ghost !py-2.5 !px-4 text-sm">
-                  <Plus className="h-4 w-4" /> Ajouter
+                  <Plus className="h-4 w-4" /> Ajouter la paire
                 </button>
               </div>
             )}
+            <h3 className="pt-2 text-sm font-bold text-camp-ink">2. D’un tirage à l’autre</h3>
             <label className="flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
@@ -348,16 +357,16 @@ export default function OrganizerTools({ game, onChanged }: Props) {
                 className="mt-1 h-4 w-4 accent-camp-pine"
               />
               <span className="text-sm text-camp-ink">
-                <span className="font-bold">Pas la même personne qu’aux derniers tirages</span>
+                <span className="font-bold">Jamais deux fois la même personne</span>
                 <span className="block text-xs text-camp-bark">
-                  Utile pour un groupe permanent ou une nouvelle édition (Noël l’an prochain).
+                  Quand le groupe refait un tirage (chaque mois, ou l’an prochain), personne ne repige la même personne. Recommandé.
                 </span>
               </span>
             </label>
             {!feasible && (
               <p className="flex items-start gap-2 text-sm text-camp-berry">
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-                Avec ces exclusions, personne ne peut piger tout le monde. Retire une exclusion ou ajoute des participants.
+                Avec ces paires, le tirage est impossible : quelqu’un n’aurait plus personne à piger. Retire une paire ou invite plus de monde.
               </p>
             )}
             <button onClick={() => void saveRules()} disabled={savingRules} className="btn-primary">
@@ -372,7 +381,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
 
       {/* Groupe, budget, nouvelle édition */}
       <div className="card-sign p-6">
-        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
           <Repeat className="h-5 w-5 text-camp-pine" /> Budget et suite du groupe
         </h2>
         <div className="space-y-4">
@@ -413,7 +422,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
           </label>
 
           {recurring && !lobby && (
-            <div className="rounded-2xl border-2 border-dashed border-camp-bark/25 bg-camp-sand/30 p-3 text-sm text-camp-ink">
+            <div className="rounded-2xl border border-dashed border-camp-ink/15 bg-camp-sand/30 p-3 text-sm text-camp-ink">
               <p>
                 Manche {game.recurrence?.round ?? 1}
                 {formatDay(game.recurrence?.nextDrawAt) ? ` · prochain tirage le ${formatDay(game.recurrence?.nextDrawAt)}` : ''}

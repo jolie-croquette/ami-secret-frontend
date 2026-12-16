@@ -3,7 +3,7 @@ import { ArrowLeft, ScrollText } from 'lucide-react';
 
 const LAST_UPDATED = '30 juin 2026';
 const CONTACT_EMAIL = 'no-reply@amisecret.xyz';
-const SITE_NAME = 'Ami Secret';
+const SITE_NAME = 'Kidonne';
 const SITE_URL = 'https://amisecret.xyz';
 
 export default function TermsOfUse() {
@@ -23,7 +23,7 @@ export default function TermsOfUse() {
               <ScrollText className="h-5 w-5" />
             </span>
             <div>
-              <h1 className="font-display text-3xl font-black text-camp-pine-dark">
+              <h1 className="font-display text-3xl font-semibold text-camp-ink">
                 Conditions d'utilisation
               </h1>
               <p className="text-xs text-camp-bark/70">Dernière mise à jour : {LAST_UPDATED}</p>

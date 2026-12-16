@@ -171,11 +171,11 @@ export default function UserPrivacyModal({ user, onClose, onDeleted }: Props) {
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-camp-ink/40" onClick={onClose} />
       <div className="card-sign relative z-10 flex w-full max-w-lg flex-col gap-4 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-black text-camp-pine-dark">Vie privée — {user.name}</h2>
+            <h2 className="font-display text-lg font-semibold text-camp-ink">Vie privée — {user.name}</h2>
             <p className="text-xs text-camp-bark/70">Droits Loi 25 / LPRPSP</p>
           </div>
           <button type="button" onClick={onClose} className="text-camp-bark/50 hover:text-camp-ink">

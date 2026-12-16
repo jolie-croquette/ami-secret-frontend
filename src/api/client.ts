@@ -6,6 +6,17 @@
 
 const API_URL = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://localhost:3000';
 
+/** Adresse absolue d'une ressource servie par l'API (ex. photo de profil). */
+export function apiAsset(path: string | null | undefined): string | null {
+  if (!path) return null;
+  return path.startsWith('/') ? `${API_URL}${path}` : path;
+}
+
+/** true si le lien est une adresse web http(s) — les autres (javascript:…) ne sont jamais rendus cliquables. */
+export function isWebLink(url: string | null | undefined): url is string {
+  return !!url && /^https?:\/\/\S+$/i.test(url.trim());
+}
+
 export interface ApiErrorDetail {
   path: string;
   message: string;
@@ -59,5 +70,6 @@ export const api = {
   delete: <T>(path: string, body?: unknown) =>
     request<T>(path, { method: 'DELETE', body: body ? JSON.stringify(body) : undefined }),
   postForm: <T>(path: string, formData: FormData) => request<T>(path, { method: 'POST', body: formData }),
+  putForm: <T>(path: string, formData: FormData) => request<T>(path, { method: 'PUT', body: formData }),
   patchForm: <T>(path: string, formData: FormData) => request<T>(path, { method: 'PATCH', body: formData }),
 };

@@ -97,11 +97,11 @@ export default function NotificationBell() {
         aria-label="Notifications"
         aria-haspopup="menu"
         aria-expanded={open}
-        className="relative flex h-10 w-10 items-center justify-center rounded-full border-2 border-camp-bark/15 bg-white/60 text-camp-pine-dark transition hover:border-camp-pine/40"
+        className="icon-btn relative"
       >
         <Bell className="h-5 w-5" />
         {unread > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-camp-ember px-1 text-[10px] font-extrabold text-white">
+          <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-camp-ember px-1 text-[10px] font-bold text-white">
             {unread > 9 ? '9+' : unread}
           </span>
         )}
@@ -117,7 +117,7 @@ export default function NotificationBell() {
             transition={{ duration: 0.16 }}
             className="card-sign absolute right-0 mt-2 w-80 max-w-[85vw] overflow-hidden p-1.5"
           >
-            <p className="px-3 py-2 font-display text-sm font-black text-camp-pine-dark">
+            <p className="px-3 py-2 font-display text-sm font-semibold text-camp-ink">
               Notifications
             </p>
             <div className="max-h-96 overflow-auto">

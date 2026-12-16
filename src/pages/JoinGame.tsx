@@ -1,11 +1,9 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'motion/react';
+import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { toast, ToastContainer } from 'react-toastify';
 import { KeyRound, Loader2, ArrowLeft } from 'lucide-react';
 import { gamesApi } from '@/api/games';
 import { ApiError } from '@/api/client';
-import { Compass } from '@/components/visuals/CampVisuals';
 import 'react-toastify/dist/ReactToastify.css';
 
 const formatCode = (v: string) => v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
@@ -13,13 +11,15 @@ const formatCode = (v: string) => v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toU
 export default function JoinGamePage() {
   const navigate = useNavigate();
   const [search] = useSearchParams();
+  // Le code peut venir de ?code=ABC123 (liens d'invitation) ou de /game/join/ABC123.
+  const { code: codeParam } = useParams<{ code?: string }>();
   const [code, setCode] = useState('');
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const c = search.get('code');
+    const c = search.get('code') ?? codeParam;
     if (c) setCode(formatCode(c));
-  }, [search]);
+  }, [search, codeParam]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,27 +50,19 @@ export default function JoinGamePage() {
   };
 
   return (
-    <div className="min-h-screen bg-camp-cream bg-topo px-5 py-12 text-camp-ink">
+    <div className="min-h-[calc(100vh-4rem)] px-5 pb-20 pt-12 text-camp-ink sm:pt-20">
       <div className="mx-auto max-w-md">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="card-sign p-8"
-        >
-          <div className="mb-4 flex flex-col items-center">
-            <Compass className="w-16 animate-float" title="Boussole" />
-            <h1 className="mt-2 font-display text-3xl font-black text-camp-pine-dark">
-              Rejoindre une partie
-            </h1>
-            <p className="label-hand text-xl">entre le code reçu</p>
-          </div>
+        <h1 className="text-[36px] leading-[1.02] sm:text-[44px]">
+          Entre le code qu’on t’a envoyé.
+        </h1>
+        <p className="mb-8 mt-3 text-[15px] text-camp-bark">Six lettres ou chiffres, sur l’invitation ou dans le lien.</p>
+        <div className="card-sign p-6 sm:p-8">
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
               <label htmlFor="code" className="field-label">Code de la partie</label>
               <div className="relative">
-                <KeyRound className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/45" />
+                <KeyRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/40" />
                 <input
                   id="code"
                   type="text"
@@ -83,7 +75,7 @@ export default function JoinGamePage() {
                     setCode(formatCode(e.clipboardData.getData('text')));
                   }}
                   placeholder="ABC123"
-                  className="field pl-11 text-center text-lg font-bold tracking-[0.3em]"
+                  className="field h-16 pl-12 text-center font-mono text-[26px] font-medium uppercase tracking-[0.35em]"
                 />
               </div>
             </div>
@@ -98,16 +90,17 @@ export default function JoinGamePage() {
             </div>
           </form>
 
+          <div className="mt-7 border-t border-camp-ink/10" />
           <p className="mt-5 text-center text-sm text-camp-bark">
             Pas de code ?{' '}
             <button
               onClick={() => navigate('/game/create')}
-              className="font-bold text-camp-ember-dark underline underline-offset-2"
+              className="font-semibold text-camp-ink underline decoration-camp-ember underline-offset-4"
             >
               Crée une partie
             </button>
           </p>
-        </motion.div>
+        </div>
       </div>
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
     </div>

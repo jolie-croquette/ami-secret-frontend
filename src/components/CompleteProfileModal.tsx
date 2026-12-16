@@ -63,7 +63,7 @@ export default function CompleteProfileModal() {
           exit={{ opacity: 0 }}
         >
           {/* Pas de fermeture au clic : la saisie est obligatoire. */}
-          <div className="absolute inset-0 bg-camp-ink/50 backdrop-blur-sm" />
+          <div className="absolute inset-0 bg-camp-ink/50" />
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -78,7 +78,7 @@ export default function CompleteProfileModal() {
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-camp-pine/10 text-camp-pine">
                 <ShieldCheck className="h-5 w-5" />
               </span>
-              <h2 className="font-display text-xl font-black text-camp-pine-dark">
+              <h2 className="font-display text-xl font-semibold text-camp-ink">
                 Complète ton profil
               </h2>
             </div>

@@ -86,7 +86,7 @@ export default function SharePhoto() {
         </button>
 
         <div className="card-sign p-6">
-          <h1 className="mb-4 font-display text-xl font-black text-camp-pine-dark">
+          <h1 className="mb-4 font-display text-xl font-semibold text-camp-ink">
             Partager une photo
           </h1>
 

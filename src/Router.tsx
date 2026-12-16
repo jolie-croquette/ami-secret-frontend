@@ -30,12 +30,13 @@ const AdminPrivacyRequests = lazy(() => import('@/pages/admin/AdminPrivacyReques
 
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 const TermsOfUse = lazy(() => import('@/pages/TermsOfUse'));
+const NewName = lazy(() => import('@/pages/NewName'));
 const SharePhoto = lazy(() => import('@/pages/SharePhoto'));
 
 const NotFound = () => (
   <div className="min-h-screen flex items-center justify-center bg-camp-cream bg-topo text-center p-8">
     <div className="card-sign p-10 max-w-md">
-      <h1 className="font-display text-4xl font-black text-camp-pine-dark mb-2">Page introuvable</h1>
+      <h1 className="font-display text-4xl font-semibold text-camp-ink mb-2">Page introuvable</h1>
       <p className="text-camp-bark mb-6">Le lien est peut-être expiré ou l'adresse incorrecte.</p>
       <a href="/dashboard" className="btn-primary inline-flex">Retour au tableau de bord</a>
     </div>
@@ -151,6 +152,9 @@ export const router = createBrowserRouter([
       // pages légales (publiques)
       { path: '/privacy', element: withSuspense(<PrivacyPolicy />) },
       { path: '/terms', element: withSuspense(<TermsOfUse />) },
+
+      // Ami Secret devient Kidonne (publique)
+      { path: '/nouveau-nom', element: withSuspense(<NewName />) },
 
       // PWA share target
       {

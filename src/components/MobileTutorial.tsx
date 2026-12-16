@@ -56,7 +56,7 @@ const STEPS: Step[] = [
     icon: Smartphone,
     title: 'Installe l’app !',
     body: [
-      'Ajoute Ami Secret à ton écran d’accueil pour l’ouvrir comme une vraie application et recevoir les notifications.',
+      'Ajoute Kidonne à ton écran d’accueil pour l’ouvrir comme une vraie application et recevoir les notifications.',
     ],
   },
 ];
@@ -126,11 +126,11 @@ export default function MobileTutorial() {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
-        <div className="absolute inset-0 bg-camp-ink/50 backdrop-blur-sm" onClick={close} />
+        <div className="absolute inset-0 bg-camp-ink/50" onClick={close} />
         <motion.div
           role="dialog"
           aria-modal="true"
-          aria-label="Tutoriel Ami Secret"
+          aria-label="Tutoriel Kidonne"
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 32 }}
@@ -162,7 +162,7 @@ export default function MobileTutorial() {
             <span className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-camp-pine/10 text-camp-pine">
               <Icon className="h-7 w-7" />
             </span>
-            <h2 className="font-display text-2xl font-black text-camp-pine-dark">{current.title}</h2>
+            <h2 className="font-display text-2xl font-semibold text-camp-ink">{current.title}</h2>
           </div>
 
           <div className="mb-6 space-y-2.5">
@@ -184,7 +184,7 @@ export default function MobileTutorial() {
                   Installer l’application
                 </button>
               ) : (
-                <ol className="!mt-4 list-decimal space-y-1 rounded-2xl border-2 border-camp-bark/15 bg-white/50 p-4 pl-8 text-left text-sm text-camp-ink">
+                <ol className="!mt-4 list-decimal space-y-1 rounded-2xl border border-camp-ink/10 bg-white/50 p-4 pl-8 text-left text-sm text-camp-ink">
                   {(isIos() ? PWA_INSTALL_INSTRUCTIONS.ios : PWA_INSTALL_INSTRUCTIONS.android).map(
                     (line, i) => (
                       <li key={i}>{line}</li>

@@ -1,13 +1,13 @@
 {
-  "name": "Ami Secret : échange de cadeaux anonyme",
-  "short_name": "Ami Secret",
+  "name": "Kidonne : échange de cadeaux anonyme",
+  "short_name": "Kidonne",
   "description": "Organise ton échange de cadeaux anonyme : tirage secret, listes de souhaits, messages anonymes, photos et rappels, entre amis, en famille, au bureau ou à l'école.",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7f0df",
-  "theme_color": "#2f5d50",
+  "background_color": "#f2f3f1",
+  "theme_color": "#17191d",
   "icons": [
     {
       "src": "/favicon.svg",

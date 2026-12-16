@@ -92,7 +92,7 @@ function TagsInput({
       <label className="field-label flex items-center gap-2">
         <Icon className="h-4 w-4 text-camp-pine" /> {label}
       </label>
-      <div className="flex flex-wrap gap-2 rounded-2xl border-2 border-camp-bark/25 bg-white/70 p-2 focus-within:ring-4 focus-within:ring-camp-sun/40">
+      <div className="flex flex-wrap gap-2 rounded-2xl border border-camp-ink/15 bg-camp-paper p-2 focus-within:ring-4 focus-within:ring-camp-sun/40">
         {values.map((t, i) => (
           <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-camp-sand px-3 py-1 text-sm font-semibold text-camp-pine-dark">
             {t}
@@ -123,12 +123,12 @@ function TagsInput({
 
 function StatTile({ icon: Icon, label, value }: { icon: typeof Bell; label: string; value: number }) {
   return (
-    <div className="flex items-center gap-3 rounded-2xl border-2 border-camp-bark/15 bg-white/60 p-3">
+    <div className="flex items-center gap-3 rounded-2xl border border-camp-ink/10 bg-camp-paper p-3">
       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-camp-pine/10 text-camp-pine">
         <Icon className="h-4 w-4" />
       </span>
       <div className="min-w-0">
-        <p className="font-display text-lg font-black leading-tight text-camp-pine-dark">{value}</p>
+        <p className="font-display text-lg font-medium leading-tight text-camp-ink">{value}</p>
         <p className="truncate text-xs text-camp-bark">{label}</p>
       </div>
     </div>
@@ -143,7 +143,7 @@ function Section({ icon: Icon, title, children, badge }: {
 }) {
   return (
     <div className="card-sign p-6">
-      <h2 className="mb-4 flex items-center gap-2 font-display text-lg font-bold text-camp-pine-dark">
+      <h2 className="mb-4 flex items-center gap-2 font-display text-lg font-semibold text-camp-ink">
         <Icon className="h-5 w-5 text-camp-pine" /> {title}
         {badge !== undefined && (
           <span className="badge-merit bg-camp-sand text-camp-pine-dark">{badge}</span>
@@ -383,7 +383,7 @@ export default function AdminUserDetail() {
           <MeritBadge label={initials(u.name)} className="h-16 w-16 shrink-0" />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-display text-2xl font-black text-camp-pine-dark">{u.name}</h1>
+              <h1 className="font-display text-2xl font-semibold text-camp-ink">{u.name}</h1>
               {u.campName && (
                 <span className="badge-merit bg-camp-sun/30 text-camp-pine-dark">
                   <Tent className="h-3 w-3" /> {u.campName}
@@ -483,7 +483,7 @@ export default function AdminUserDetail() {
         ) : (
           <ul className="space-y-2">
             {detail.games.map((g) => (
-              <li key={g._id} className="flex flex-wrap items-center gap-2 rounded-xl border border-camp-bark/15 bg-white/60 p-3">
+              <li key={g._id} className="flex flex-wrap items-center gap-2 rounded-xl border border-camp-ink/10 bg-camp-paper p-3">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="font-semibold text-camp-pine-dark">{g.name}</span>
@@ -515,7 +515,7 @@ export default function AdminUserDetail() {
           <>
             <ul className="max-h-80 space-y-2 overflow-y-auto pr-1">
               {detail.notifications.items.map((n) => (
-                <li key={n._id} className="flex items-start gap-2 rounded-xl border border-camp-bark/15 bg-white/60 p-3">
+                <li key={n._id} className="flex items-start gap-2 rounded-xl border border-camp-ink/10 bg-camp-paper p-3">
                   <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.readAt ? 'bg-camp-bark/25' : 'bg-camp-ember'}`} title={n.readAt ? 'Lue' : 'Non lue'} />
                   <div className="min-w-0 flex-1">
                     <p className="text-sm font-semibold text-camp-ink">{n.title}</p>
@@ -543,7 +543,7 @@ export default function AdminUserDetail() {
         ) : (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {detail.photos.map((p) => (
-              <figure key={p._id} className="overflow-hidden rounded-xl border border-camp-bark/15 bg-white/60">
+              <figure key={p._id} className="overflow-hidden rounded-xl border border-camp-ink/10 bg-camp-paper">
                 <a href={p.imageUrl} target="_blank" rel="noreferrer">
                   <img src={p.imageUrl} alt={p.caption || 'Photo de cadeau'} className="aspect-square w-full object-cover" loading="lazy" />
                 </a>
@@ -577,7 +577,7 @@ export default function AdminUserDetail() {
         ) : (
           <ul className="space-y-2">
             {detail.privacyRequests.map((r) => (
-              <li key={r._id} className="rounded-xl border border-camp-bark/15 bg-white/60 p-3 text-sm">
+              <li key={r._id} className="rounded-xl border border-camp-ink/10 bg-camp-paper p-3 text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-semibold text-camp-pine-dark">
                     {TYPE_LABELS[r.type as keyof typeof TYPE_LABELS] ?? r.type}
