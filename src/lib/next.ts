@@ -3,12 +3,16 @@
  * d'invitation) pendant qu'elle se connecte, crée son compte et remplit
  * son profil, pour l'y ramener à la fin.
  */
+import { stripLang } from '@/i18n/lang';
+
 const KEY = 'kidonne_next';
 
 /** Seulement des chemins internes : jamais « //site.com » ni une adresse complète. */
 export function safeNext(path: string | null | undefined): string | null {
   if (!path || !path.startsWith('/') || path.startsWith('//') || path.startsWith('/\\')) return null;
-  if (path.startsWith('/login')) return null;
+  // `/en/login` compte aussi : la langue est retirée avant la vérification.
+  if (stripLang(path).startsWith('/login')) return null;
+
   return path;
 }
 
