@@ -10,7 +10,7 @@ export default function Footer() {
           <LogoMark className="h-8 w-8" />
           <div>
             <p className="text-[17px] font-semibold">Kidonne</p>
-            <p className="text-[13.5px] text-camp-bark">Fait au Québec par Splash, {year}.</p>
+            <p className="text-[13.5px] text-camp-bark">Fait au Québec, {year}.</p>
             <Link to="/nouveau-nom" className="text-[13.5px] text-camp-bark underline underline-offset-2 hover:text-camp-ink">
               Anciennement Ami Secret
             </Link>
