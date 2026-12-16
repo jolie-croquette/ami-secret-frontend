@@ -14,8 +14,8 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-camp-cream bg-topo px-4 py-10">
       <div className="mx-auto max-w-5xl">
         <header className="mb-6">
-          <p className="label-hand text-xl -rotate-1">poste de commandement</p>
-          <h1 className="font-display text-3xl font-black text-camp-pine-dark">
+          <p className="eyebrow">Poste de commandement</p>
+          <h1 className="font-display text-3xl font-semibold text-camp-ink">
             Espace administrateur
           </h1>
         </header>
@@ -30,7 +30,7 @@ export default function AdminLayout() {
                 `inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-bold transition ${
                   isActive
                     ? 'bg-camp-pine text-camp-cream shadow-sign-sm'
-                    : 'border-2 border-camp-bark/15 bg-white/60 text-camp-pine hover:border-camp-pine/40'
+                    : 'border border-camp-ink/10 bg-camp-paper text-camp-pine hover:border-camp-pine/40'
                 }`
               }
             >

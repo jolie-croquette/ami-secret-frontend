@@ -110,7 +110,7 @@ export default function AdminPrivacyRequests() {
               className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                 statusFilter === s.value
                   ? 'bg-camp-pine text-camp-cream'
-                  : 'border border-camp-bark/20 bg-white/60 text-camp-bark hover:border-camp-pine/40'
+                  : 'border border-camp-ink/10 bg-camp-paper text-camp-bark hover:border-camp-pine/40'
               }`}
             >
               {s.label}
@@ -134,7 +134,7 @@ export default function AdminPrivacyRequests() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-display font-bold text-camp-pine-dark">
+                      <span className="font-display font-semibold text-camp-ink">
                         {TYPE_LABELS[r.type]}
                       </span>
                       <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${STATUS_COLORS[r.status]}`}>
@@ -189,7 +189,7 @@ export default function AdminPrivacyRequests() {
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
           <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={() => setEditing(null)} />
           <div className="card-sign relative z-10 w-full max-w-md space-y-4 p-6">
-            <h2 className="font-display text-lg font-black text-camp-pine-dark">
+            <h2 className="font-display text-lg font-semibold text-camp-ink">
               Traiter — {TYPE_LABELS[editing.type]}
             </h2>
             {editing.user && (

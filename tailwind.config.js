@@ -5,29 +5,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
-        hand: ['Caveat', 'ui-serif', 'cursive'],
-        body: ['"Nunito Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"Nunito Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Fraunces Variable"', 'Fraunces', 'ui-serif', 'Georgia', 'serif'],
+        hand: ['"Fraunces Variable"', 'Fraunces', 'ui-serif', 'Georgia', 'serif'],
+        body: ['"Figtree Variable"', 'Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Figtree Variable"', 'Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        // ── Palette « Camp d'été » ──────────────────────────────
+        // ── Palette « Veillée » : papier, forêt de nuit, braise ──
         camp: {
-          pine: '#2f5d50',
-          'pine-dark': '#1e3d34',
-          'pine-light': '#3f7565',
-          moss: '#6b8f71',
-          cream: '#f7f0df',
-          sand: '#efe2c4',
-          'sand-dark': '#e6d4ab',
-          ember: '#e07a3f',
-          'ember-dark': '#c25e2a',
-          lake: '#3b7a99',
-          'lake-dark': '#2c5d76',
-          bark: '#5c4326',
-          sun: '#f2c14e',
-          berry: '#b23a48',
-          ink: '#2b2118',
+          pine: '#234237',
+          'pine-dark': '#142a23',
+          'pine-light': '#31594b',
+          night: '#0f1f1a',
+          moss: '#8aa68e',
+          cream: '#f3ede1',
+          paper: '#fbf8f2',
+          sand: '#e9e0ce',
+          'sand-dark': '#d9ccb2',
+          ember: '#dd5a2a',
+          'ember-dark': '#b8441a',
+          lake: '#2e6782',
+          'lake-dark': '#214e63',
+          bark: '#5b4e40',
+          sun: '#e9ae3b',
+          berry: '#a1323f',
+          ink: '#1c1a17',
         },
         // ── Tokens sémantiques (conservés pour compat shadcn) ───
         background: 'hsl(var(--background))',
@@ -60,15 +63,25 @@ export default {
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
       },
+      fontWeight: {
+        // Les titres en font-black passent à un demi-gras éditorial.
+        black: '620',
+      },
+      letterSpacing: {
+        eyebrow: '0.14em',
+      },
       borderRadius: {
+        '3xl': '1.25rem',
+        '2xl': '0.95rem',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        badge: '0 10px 25px -8px rgba(43, 33, 24, 0.35)',
-        sign: '4px 6px 0 0 rgba(92, 67, 38, 0.85)',
-        'sign-sm': '3px 4px 0 0 rgba(92, 67, 38, 0.85)',
+        badge: '0 1px 0 rgba(28, 26, 23, 0.04), 0 18px 40px -28px rgba(28, 26, 23, 0.45)',
+        sign: 'inset 0 -2px 0 rgba(0, 0, 0, 0.22), 0 10px 22px -14px rgba(20, 42, 35, 0.7)',
+        'sign-sm': 'inset 0 -1px 0 rgba(0, 0, 0, 0.2)',
+        lift: '0 1px 0 rgba(28, 26, 23, 0.05), 0 30px 60px -30px rgba(15, 31, 26, 0.55)',
       },
       keyframes: {
         sway: {

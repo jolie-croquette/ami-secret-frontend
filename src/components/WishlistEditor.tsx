@@ -20,7 +20,7 @@ export default function WishlistEditor({
       {items.map((it, i) => (
         <div
           key={i}
-          className="rounded-2xl border-2 border-camp-bark/20 bg-white/60 p-3"
+          className="rounded-2xl border border-camp-ink/10 bg-camp-paper p-3"
         >
           <div className="mb-2 flex items-center gap-2">
             <Gift className="h-4 w-4 shrink-0 text-camp-pine" />

@@ -33,11 +33,11 @@ export default function InstallPrompt() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-[140] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border-2 border-camp-pine/20 bg-camp-cream shadow-xl">
+    <div className="fixed bottom-4 left-1/2 z-[140] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-camp-pine/20 bg-camp-cream shadow-xl">
       <div className="flex items-start gap-3 p-4">
         <img src="/icon-192.png" alt="" className="h-12 w-12 flex-shrink-0 rounded-xl" />
         <div className="flex-1 min-w-0">
-          <p className="font-display font-bold text-camp-pine-dark text-sm">Installer l'app</p>
+          <p className="font-display font-semibold text-camp-ink text-sm">Installer l'app</p>
           <p className="text-xs text-camp-bark mt-0.5">
             Accède à Ami Secret directement depuis ton écran d'accueil.
           </p>
@@ -66,7 +66,7 @@ export default function InstallPrompt() {
       </div>
 
       {showSteps && (
-        <ol className="mx-4 mb-4 list-decimal space-y-1 rounded-xl bg-white/60 p-3 pl-8 text-xs text-camp-ink">
+        <ol className="mx-4 mb-4 list-decimal space-y-1 rounded-xl bg-camp-paper p-3 pl-8 text-xs text-camp-ink">
           {(isIos() ? PWA_INSTALL_INSTRUCTIONS.ios : PWA_INSTALL_INSTRUCTIONS.android).map(
             (line, i) => (
               <li key={i}>{line}</li>

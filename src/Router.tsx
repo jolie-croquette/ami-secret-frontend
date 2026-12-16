@@ -35,7 +35,7 @@ const SharePhoto = lazy(() => import('@/pages/SharePhoto'));
 const NotFound = () => (
   <div className="min-h-screen flex items-center justify-center bg-camp-cream bg-topo text-center p-8">
     <div className="card-sign p-10 max-w-md">
-      <h1 className="font-display text-4xl font-black text-camp-pine-dark mb-2">Page introuvable</h1>
+      <h1 className="font-display text-4xl font-semibold text-camp-ink mb-2">Page introuvable</h1>
       <p className="text-camp-bark mb-6">Le lien est peut-être expiré ou l'adresse incorrecte.</p>
       <a href="/dashboard" className="btn-primary inline-flex">Retour au tableau de bord</a>
     </div>

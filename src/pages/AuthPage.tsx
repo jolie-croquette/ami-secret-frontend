@@ -5,7 +5,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Mail, Lock, User, Loader2, Tent } from 'lucide-react';
 import { ApiError } from '@/api/client';
-import { Pennants, MeritBadge, PineTree, CampScene } from '@/components/visuals/CampVisuals';
+import { CampScene, ScratchTicket } from '@/components/visuals/CampVisuals';
 import 'react-toastify/dist/ReactToastify.css';
 
 export default function AuthPage() {
@@ -68,32 +68,40 @@ export default function AuthPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-camp-cream bg-topo flex items-center justify-center px-4 py-16">
-      <Pennants className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(680px,95vw)] h-12" />
+    <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[1.05fr_1fr]">
+      {/* Panneau de veillée (ordi seulement) */}
+      <aside className="relative hidden overflow-hidden bg-camp-night bg-stars text-camp-cream lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-14">
+        <div>
+          <p className="eyebrow !text-camp-sun">Échange de cadeaux anonyme</p>
+          <h2 className="mt-5 max-w-md font-display text-[44px] font-medium leading-[1.04] tracking-tight">
+            Le nom reste caché <em className="text-camp-sun">jusqu’au bout.</em>
+          </h2>
+          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-camp-cream/70">
+            Tirage secret, listes de souhaits, indices anonymes et rappels. Ta gang s’occupe juste des cadeaux.
+          </p>
+        </div>
+        <div className="relative z-10 mt-10 flex justify-center pb-16">
+          <ScratchTicket className="-rotate-3 shadow-lift" />
+        </div>
+        <CampScene tone="night" className="pointer-events-none absolute bottom-0 left-0 h-28 w-full" />
+      </aside>
 
-      <PineTree className="hidden md:block absolute bottom-24 left-10 w-20 opacity-80 animate-sway" />
-      <PineTree className="hidden md:block absolute bottom-32 left-28 w-12 opacity-70 animate-sway" />
-      <PineTree className="hidden md:block absolute bottom-24 right-10 w-24 opacity-80 animate-sway" />
-      <PineTree className="hidden md:block absolute bottom-36 right-32 w-14 opacity-70 animate-sway" />
-
+      <div className="flex items-start justify-center px-5 pb-16 pt-10 sm:items-center sm:pt-12">
       <motion.div
-        initial={{ opacity: 0, y: 28, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="card-sign relative z-10 w-full max-w-md p-8 sm:p-10"
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+        className="w-full max-w-[420px]"
       >
-        <div className="flex flex-col items-center -mt-20 mb-4">
-          <MeritBadge
-            label="AS"
-            tone="#2f5d50"
-            className="w-28 h-28 drop-shadow-md animate-stamp-in"
-            title="Insigne Ami Secret"
-          />
-          <p className="label-hand text-2xl mt-1 -rotate-2">l’échange de cadeaux entre amis</p>
+        <div className="mb-8">
+          <p className="eyebrow">{isLogin ? 'Bon retour' : 'Bienvenue'}</p>
+          <h1 className="mt-3 font-display text-[34px] font-medium leading-[1.08] tracking-tight text-camp-ink sm:text-[40px]">
+            {isLogin ? 'Connecte-toi à ton échange.' : 'Crée ton compte en 30 secondes.'}
+          </h1>
         </div>
 
         {/* Sélecteur connexion / inscription */}
-        <div className="relative grid grid-cols-2 gap-1 rounded-full bg-camp-sand/80 p-1 mb-7">
+        <div className="relative mb-7 grid grid-cols-2 gap-1 rounded-xl border border-camp-ink/10 bg-camp-sand/60 p-1">
           {[
             { login: true, label: 'Connexion' },
             { login: false, label: 'Inscription' },
@@ -104,17 +112,17 @@ export default function AuthPage() {
                 key={label}
                 type="button"
                 onClick={() => switchMode(login)}
-                className="relative z-10 rounded-full py-2 text-sm font-extrabold"
+                className="relative z-10 rounded-lg py-2.5 text-sm font-semibold"
                 disabled={isSubmitting}
               >
                 {active && (
                   <motion.span
                     layoutId="auth-tab"
-                    className="absolute inset-0 -z-10 rounded-full bg-camp-pine shadow-sign-sm"
+                    className="absolute inset-0 -z-10 rounded-lg bg-camp-paper shadow-[0_1px_2px_rgba(28,26,23,0.12)]"
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
-                <span className={active ? 'text-camp-cream' : 'text-camp-pine'}>{label}</span>
+                <span className={active ? 'text-camp-ink' : 'text-camp-bark'}>{label}</span>
               </button>
             );
           })}
@@ -135,7 +143,7 @@ export default function AuthPage() {
                   <div>
                     <label htmlFor="firstName" className="field-label">Prénom</label>
                     <div className="relative">
-                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-camp-bark/45" />
+                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
                       <input
                         id="firstName"
                         type="text"
@@ -151,7 +159,7 @@ export default function AuthPage() {
                   <div>
                     <label htmlFor="lastName" className="field-label">Nom</label>
                     <div className="relative">
-                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-camp-bark/45" />
+                      <User className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
                       <input
                         id="lastName"
                         type="text"
@@ -168,7 +176,7 @@ export default function AuthPage() {
                 <div>
                   <label htmlFor="campName" className="field-label">Nom de camp (optionnel)</label>
                   <div className="relative">
-                    <Tent className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-camp-bark/45" />
+                    <Tent className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
                     <input
                       id="campName"
                       type="text"
@@ -191,7 +199,7 @@ export default function AuthPage() {
           <div>
             <label htmlFor="email" className="field-label">Courriel</label>
             <div className="relative">
-              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-camp-bark/45" />
+              <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
               <input
                 id="email"
                 type="email"
@@ -209,7 +217,7 @@ export default function AuthPage() {
           <div>
             <label htmlFor="password" className="field-label">Mot de passe</label>
             <div className="relative">
-              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-5 w-5 text-camp-bark/45" />
+              <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 h-[18px] w-[18px] text-camp-bark/50" />
               <input
                 id="password"
                 type="password"
@@ -223,7 +231,7 @@ export default function AuthPage() {
             </div>
           </div>
 
-          <button type="submit" className="btn-primary w-full text-lg !mt-6" disabled={isSubmitting}>
+          <button type="submit" className="btn-primary !mt-7 w-full !py-4" disabled={isSubmitting}>
             {isSubmitting ? (
               <>
                 <Loader2 className="h-5 w-5 animate-spin" />
@@ -240,7 +248,7 @@ export default function AuthPage() {
             <p className="text-center">
               <Link
                 to="/forgot-password"
-                className="text-sm font-semibold text-camp-pine hover:underline"
+                className="text-sm font-medium text-camp-bark underline decoration-camp-ink/20 underline-offset-4 hover:text-camp-ink"
               >
                 Mot de passe oublié ?
               </Link>
@@ -248,10 +256,8 @@ export default function AuthPage() {
           )}
         </form>
       </motion.div>
-
-      <CampScene className="absolute bottom-0 left-0 w-full h-32 pointer-events-none" />
-
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
+      </div>
     </div>
   );
 }

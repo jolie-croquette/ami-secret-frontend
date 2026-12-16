@@ -71,7 +71,7 @@ export default function UpdateNoteModal() {
                 <Sparkles className="h-5 w-5" />
               </span>
               <div>
-                <h2 className="font-display text-xl font-black text-camp-pine-dark">
+                <h2 className="font-display text-xl font-semibold text-camp-ink">
                   {UPDATE_NOTE.title}
                 </h2>
                 <p className="text-xs font-semibold text-camp-bark/70">{UPDATE_NOTE.date}</p>
@@ -87,8 +87,8 @@ export default function UpdateNoteModal() {
               ))}
             </ul>
 
-            <details className="mb-6 rounded-2xl border-2 border-camp-bark/15 bg-white/50 p-4">
-              <summary className="flex cursor-pointer items-center gap-2 font-display text-sm font-bold text-camp-pine-dark">
+            <details className="mb-6 rounded-2xl border border-camp-ink/10 bg-white/50 p-4">
+              <summary className="flex cursor-pointer items-center gap-2 font-display text-sm font-semibold text-camp-ink">
                 <Smartphone className="h-4 w-4" /> Comment l’installer sur ton téléphone ?
               </summary>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">

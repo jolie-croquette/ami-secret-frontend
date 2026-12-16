@@ -31,7 +31,7 @@ function StatCard({
         <Icon className="h-6 w-6" />
       </span>
       <div>
-        <p className="font-display text-3xl font-black leading-none text-camp-pine-dark">{value}</p>
+        <p className="font-display text-3xl font-medium leading-none text-camp-ink">{value}</p>
         <p className="mt-1 text-sm font-semibold text-camp-bark">{label}</p>
       </div>
     </div>
@@ -88,7 +88,7 @@ function Donut({ segments, total }: { segments: Segment[]; total: number }) {
           })}
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-3xl font-black leading-none text-camp-pine-dark">{total}</span>
+        <span className="font-display text-3xl font-medium leading-none text-camp-ink">{total}</span>
         <span className="mt-0.5 text-xs font-semibold text-camp-bark">total</span>
       </div>
     </div>
@@ -164,7 +164,7 @@ export default function AdminOverview() {
   return (
     <div className="space-y-8">
       <section>
-        <h2 className="mb-3 font-display text-xl font-black text-camp-pine-dark">Utilisateurs</h2>
+        <h2 className="mb-3 font-display text-xl font-semibold text-camp-ink">Utilisateurs</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard icon={Users} label="Comptes" value={stats.users.total} />
           <StatCard icon={ShieldCheck} label="Administrateurs" value={stats.users.admins} />
@@ -174,7 +174,7 @@ export default function AdminOverview() {
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-xl font-black text-camp-pine-dark">Parties</h2>
+        <h2 className="mb-3 font-display text-xl font-semibold text-camp-ink">Parties</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <StatCard icon={Gamepad2} label="Total" value={stats.games.total} />
           <StatCard icon={Hourglass} label="En attente (lobby)" value={stats.games.lobby} />
@@ -184,7 +184,7 @@ export default function AdminOverview() {
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-xl font-black text-camp-pine-dark">Notifications</h2>
+        <h2 className="mb-3 font-display text-xl font-semibold text-camp-ink">Notifications</h2>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <StatCard icon={Bell} label="Total" value={stats.notifications.total} />
           <StatCard icon={BellRing} label="Non lues" value={stats.notifications.unread} />
@@ -192,11 +192,11 @@ export default function AdminOverview() {
       </section>
 
       <section>
-        <h2 className="mb-3 font-display text-xl font-black text-camp-pine-dark">Répartition</h2>
+        <h2 className="mb-3 font-display text-xl font-semibold text-camp-ink">Répartition</h2>
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
           {/* Parties par statut */}
           <div className="card-sign p-6">
-            <h3 className="mb-4 font-display text-lg font-bold text-camp-pine-dark">Parties par statut</h3>
+            <h3 className="mb-4 font-display text-lg font-semibold text-camp-ink">Parties par statut</h3>
             <div className="flex flex-col items-center gap-5 sm:flex-row">
               <Donut total={stats.games.total} segments={gameSegments} />
               <Legend total={stats.games.total} segments={gameSegments} />
@@ -205,7 +205,7 @@ export default function AdminOverview() {
 
           {/* Composition des comptes */}
           <div className="card-sign p-6">
-            <h3 className="mb-4 font-display text-lg font-bold text-camp-pine-dark">Comptes</h3>
+            <h3 className="mb-4 font-display text-lg font-semibold text-camp-ink">Comptes</h3>
             <div className="space-y-3">
               <Bar
                 label="Profils complétés"

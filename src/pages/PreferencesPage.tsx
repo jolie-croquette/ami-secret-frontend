@@ -311,7 +311,7 @@ export default function PreferencesPage() {
               exit={{ opacity: 0, x: -24 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             >
-              <h1 className="font-display text-2xl font-black text-camp-pine-dark sm:text-3xl">
+              <h1 className="font-display text-2xl font-semibold text-camp-ink sm:text-3xl">
                 {current.title}
               </h1>
               <p className="mb-6 mt-1 text-sm text-camp-bark">{current.subtitle}</p>

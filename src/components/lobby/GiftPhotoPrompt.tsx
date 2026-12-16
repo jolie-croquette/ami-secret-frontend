@@ -67,7 +67,7 @@ export default function GiftPhotoPrompt({
           <span className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-camp-ember/15 text-camp-ember">
             <Camera className="h-6 w-6" />
           </span>
-          <h2 className="mb-2 font-display text-lg font-black text-camp-pine-dark">
+          <h2 className="mb-2 font-display text-lg font-semibold text-camp-ink">
             Prendre un selfie avec ton cadeau ?
           </h2>
           <p className="mb-5 text-sm text-camp-bark">

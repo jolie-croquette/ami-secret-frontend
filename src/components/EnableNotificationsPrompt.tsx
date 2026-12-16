@@ -52,13 +52,13 @@ export default function EnableNotificationsPrompt() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 left-1/2 z-[150] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border-2 border-camp-pine/20 bg-camp-cream shadow-xl">
+    <div className="fixed bottom-4 left-1/2 z-[150] w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 rounded-2xl border border-camp-pine/20 bg-camp-cream shadow-xl">
       <div className="flex items-start gap-3 p-4">
         <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-camp-pine/15 text-camp-pine">
           <Bell className="h-5 w-5" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="font-display font-bold text-camp-pine-dark text-sm">Activer les notifications</p>
+          <p className="font-display font-semibold text-camp-ink text-sm">Activer les notifications</p>
           <p className="text-xs text-camp-bark mt-0.5">
             Reçois une alerte quand quelqu'un t'envoie un message ou que le tirage est fait.
           </p>

@@ -40,7 +40,7 @@ import type {
   InboxThreads,
   GameProgress,
 } from '@/api/types';
-import { MeritBadge, Tent, Campfire, CampScene } from '@/components/visuals/CampVisuals';
+import { Tent, Campfire, CampScene } from '@/components/visuals/CampVisuals';
 import ProgressViz from '@/components/lobby/ProgressViz';
 import GiftPhotoPrompt from '@/components/lobby/GiftPhotoPrompt';
 import GiftPhotoFeed from '@/components/lobby/GiftPhotoFeed';
@@ -48,9 +48,9 @@ import OrganizerTools from '@/components/lobby/OrganizerTools';
 import 'react-toastify/dist/ReactToastify.css';
 
 const STATUS_META: Record<GameStatus, { label: string; classes: string }> = {
-  lobby: { label: 'En attente', classes: 'bg-camp-sun/30 text-camp-bark' },
-  drawn: { label: 'Tirage fait', classes: 'bg-camp-ember/20 text-camp-ember-dark' },
-  revealed: { label: 'Révélé', classes: 'bg-camp-pine/15 text-camp-pine-dark' },
+  lobby: { label: 'En attente', classes: 'bg-camp-sun text-camp-ink' },
+  drawn: { label: 'Tirage fait', classes: 'bg-camp-ember text-white' },
+  revealed: { label: 'Révélé', classes: 'bg-camp-moss text-camp-night' },
 };
 
 const initials = (name = '') =>
@@ -362,7 +362,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
     return (
       <div className="grid min-h-screen place-items-center bg-camp-cream bg-topo p-6 text-center">
         <div className="card-sign max-w-md p-8">
-          <h2 className="mb-2 font-display text-2xl font-black text-camp-berry">Oups</h2>
+          <h2 className="mb-2 font-display text-2xl font-semibold text-camp-berry">Oups</h2>
           <p className="mb-5 text-camp-bark">{error ?? 'Partie introuvable.'}</p>
           <button onClick={() => void load()} className="btn-primary">Réessayer</button>
         </div>
@@ -375,70 +375,75 @@ export default function GameLobby({ admin }: { admin: boolean }) {
   const recurringGroup = game.recurrence?.frequency === 'monthly';
 
   return (
-    <div className="relative min-h-screen bg-camp-cream bg-topo px-4 py-8 pb-40">
+    <div className="relative min-h-screen px-4 py-6 pb-40 sm:py-10">
       <div className="mx-auto max-w-6xl">
         {/* En-tête */}
-        <div className="card-sign mb-6 p-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <MeritBadge label={game.name.charAt(0).toUpperCase()} className="h-16 w-16 shrink-0" />
-              <div>
-                <h1 className="font-display text-3xl font-black text-camp-pine-dark">{game.name}</h1>
-                <div className="mt-1 flex items-center gap-2">
-                  <span className={`badge-merit ${status.classes}`}>{status.label}</span>
-                  {recurringGroup ? (
-                    <span className="badge-merit bg-camp-pine/15 text-camp-pine-dark">
-                      <Repeat className="h-3.5 w-3.5" /> Chaque mois{drawn ? ` · manche ${game.recurrence?.round ?? 1}` : ''}
-                    </span>
-                  ) : (
-                    <span className="text-sm text-camp-bark">
-                      {game.numberOfWeeks > 1 ? `${game.numberOfWeeks} semaines` : '1 cadeau'}
-                    </span>
-                  )}
-                  {game.budget && (
-                    <span className="badge-merit bg-camp-sun/30 text-camp-bark normal-case tracking-normal">
-                      <Wallet className="h-3.5 w-3.5" /> {game.budget}
-                    </span>
-                  )}
-                </div>
-                {recurringGroup && drawn && game.mission && (
-                  <p className="mt-2 flex items-start gap-1.5 text-sm text-camp-bark">
-                    <Target className="mt-0.5 h-4 w-4 shrink-0 text-camp-ember" />
-                    <span><span className="font-bold">Mission du mois :</span> {game.mission}</span>
-                  </p>
-                )}
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
+        <header className="relative mb-6 overflow-hidden rounded-2xl bg-camp-night text-camp-cream shadow-lift">
+          <div className="bg-stars absolute inset-0 opacity-60" aria-hidden />
+          <div className="relative p-5 sm:p-8">
+            <div className="flex items-start justify-between gap-3">
+              <p className="eyebrow !text-camp-sun">
+                {recurringGroup
+                  ? `Groupe permanent${drawn ? ` · manche ${game.recurrence?.round ?? 1}` : ''}`
+                  : game.numberOfWeeks > 1
+                    ? `Échange · ${game.numberOfWeeks} semaines`
+                    : 'Échange · 1 cadeau'}
+              </p>
               {game.isAdmin && !admin && (
-                <button onClick={() => navigate(`/lobby/${code}/admin`)} className="btn-ghost !py-2 !px-4 text-sm">
-                  <ShieldCheck className="h-4 w-4" /> Vue admin
+                <button onClick={() => navigate(`/lobby/${code}/admin`)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-camp-cream/20 px-3 py-1.5 text-sm font-medium text-camp-cream/90 hover:bg-camp-cream/10">
+                  <ShieldCheck className="h-4 w-4" /> Vue organisateur
                 </button>
               )}
               {admin && (
-                <button onClick={() => navigate(`/lobby/${code}`)} className="btn-ghost !py-2 !px-4 text-sm">
+                <button onClick={() => navigate(`/lobby/${code}`)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-camp-cream/20 px-3 py-1.5 text-sm font-medium text-camp-cream/90 hover:bg-camp-cream/10">
                   <ArrowLeft className="h-4 w-4" /> Vue joueur
                 </button>
               )}
             </div>
+            <h1 className="mt-3 font-display text-[34px] font-medium leading-[1.05] tracking-tight text-camp-cream sm:text-5xl">
+              {game.name}
+            </h1>
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <span className={`badge-merit ${status.classes}`}>
+                <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden /> {status.label}
+              </span>
+              {recurringGroup && (
+                <span className="badge-merit bg-camp-cream/10 text-camp-cream/85">
+                  <Repeat className="h-3.5 w-3.5" /> Chaque mois
+                </span>
+              )}
+              {game.budget && (
+                <span className="badge-merit bg-camp-cream/10 text-camp-cream/85">
+                  <Wallet className="h-3.5 w-3.5" /> {game.budget}
+                </span>
+              )}
+            </div>
+            {recurringGroup && drawn && game.mission && (
+              <p className="mt-4 flex max-w-xl items-start gap-2 text-[15px] text-camp-cream/80">
+                <Target className="mt-0.5 h-4 w-4 shrink-0 text-camp-sun" />
+                <span><span className="font-semibold text-camp-cream">Mission du mois :</span> {game.mission}</span>
+              </p>
+            )}
           </div>
 
-          {/* Code + partage */}
-          <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border-2 border-dashed border-camp-bark/30 bg-camp-sand/30 p-4">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wide text-camp-bark/70">Code</p>
-              <p className="font-display text-2xl font-black tracking-[0.25em] text-camp-pine-dark">{game.code}</p>
-            </div>
-            <div className="ml-auto flex gap-2">
-              <button onClick={() => copy(game.code, 'Code')} className="btn-ghost !py-2 !px-4 text-sm">
-                <Copy className="h-4 w-4" /> Copier le code
-              </button>
-              <button onClick={() => copy(joinLink, 'Lien')} className="btn-ember !py-2 !px-4 text-sm">
-                <Share2 className="h-4 w-4" /> Partager le lien
-              </button>
+          {/* Code + partage, en talon de billet */}
+          <div className="relative border-t border-dashed border-camp-cream/20 bg-camp-pine-dark/60 px-5 py-4 sm:px-8">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+              <div>
+                <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-camp-cream/55">Code d’invitation</p>
+                <p className="font-mono text-2xl font-medium tracking-[0.3em] text-camp-cream">{game.code}</p>
+              </div>
+              <div className="flex w-full gap-2 sm:ml-auto sm:w-auto">
+                <button onClick={() => copy(game.code, 'Code')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-camp-cream/25 px-4 py-2.5 text-sm font-semibold text-camp-cream hover:bg-camp-cream/10 sm:flex-none">
+                  <Copy className="h-4 w-4" /> Copier
+                </button>
+                <button onClick={() => copy(joinLink, 'Lien')} className="btn-ember flex-1 !py-2.5 !px-4 text-sm sm:flex-none">
+                  <Share2 className="h-4 w-4" /> Partager le lien
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </header>
 
         <div className="grid gap-6 lg:grid-cols-3">
           {/* Colonne principale */}
@@ -446,7 +451,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
             {/* Gestion des détails (organisateur) */}
             {admin && game.isAdmin && (
               <div className="card-sign p-6">
-                <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                   <Settings className="h-5 w-5 text-camp-pine" /> Détails de la partie
                 </h2>
                 <div className="space-y-3">
@@ -519,7 +524,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
             {!drawn ? (
               <div className="card-sign flex flex-col items-center gap-3 p-8 text-center">
                 <Tent className="w-20" />
-                <h2 className="font-display text-xl font-bold text-camp-pine-dark">En attente du tirage</h2>
+                <h2 className="font-display text-xl font-semibold text-camp-ink">En attente du tirage</h2>
                 <p className="text-sm text-camp-bark">
                   {game.players.length} participant{game.players.length > 1 ? 's' : ''} pour l’instant.
                 </p>
@@ -535,16 +540,16 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 {/* Ma cible */}
                 {game.isMember && (
                   <div className="card-sign p-6">
-                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                       <Gift className="h-5 w-5 text-camp-ember" /> Mon ami secret
                     </h2>
                     {target ? (
                       <div className="space-y-4">
                         <div className="flex items-center gap-3">
-                          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-camp-pine text-camp-cream font-extrabold">
+                          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-camp-pine text-camp-cream font-bold">
                             {initials(target.name)}
                           </span>
-                          <p className="font-display text-lg font-bold text-camp-pine-dark">{target.name}</p>
+                          <p className="font-display text-lg font-semibold text-camp-ink">{target.name}</p>
                         </div>
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <div>
@@ -576,7 +581,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                                 {target.wishlist.map((w, i) => (
                                   <li
                                     key={i}
-                                    className="flex flex-wrap items-center gap-x-2 rounded-xl border-2 border-camp-bark/15 bg-white/60 px-3 py-2 text-sm"
+                                    className="flex flex-wrap items-center gap-x-2 rounded-xl border border-camp-ink/10 bg-camp-paper px-3 py-2 text-sm"
                                   >
                                     {w.url ? (
                                       <a
@@ -611,7 +616,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 {/* Suivi des cadeaux reçus */}
                 {game.isMember && (
                   <div className="card-sign p-6">
-                    <h2 className="mb-3 font-display text-xl font-bold text-camp-pine-dark">Cadeaux reçus</h2>
+                    <h2 className="mb-3 font-display text-xl font-semibold text-camp-ink">Cadeaux reçus</h2>
                     <div className="flex flex-wrap gap-2">
                       {Array.from({ length: game.numberOfWeeks }, (_, i) => i + 1).map((week) => {
                         const done = weeksReceived.includes(week);
@@ -620,10 +625,10 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                             key={week}
                             onClick={() => void toggleWeek(week)}
                             disabled={busyWeek === week}
-                            className={`flex h-12 w-12 items-center justify-center rounded-2xl border-2 font-bold transition ${
+                            className={`flex h-12 w-12 items-center justify-center rounded-2xl border font-bold transition ${
                               done
                                 ? 'border-camp-pine bg-camp-pine text-camp-cream'
-                                : 'border-camp-bark/25 bg-white/60 text-camp-bark hover:border-camp-pine/50'
+                                : 'border-camp-ink/15 bg-camp-paper text-camp-bark hover:border-camp-pine/50'
                             }`}
                             title={`Semaine ${week}`}
                           >
@@ -647,7 +652,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 {/* Fil de photos de la partie */}
                 {game.isMember && (
                   <div className="card-sign p-6">
-                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                       <Gift className="h-5 w-5 text-camp-berry" /> Photos de la partie
                     </h2>
                     <GiftPhotoFeed
@@ -663,10 +668,10 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 {/* Messages anonymes — deux fils : ma personne à gâter et mon bienfaiteur secret */}
                 {game.isMember && CHAT_TEMPORARILY_DISABLED && (
                   <div className="card-sign p-6">
-                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                       <Inbox className="h-5 w-5 text-camp-lake" /> Messages anonymes
                     </h2>
-                    <div className="flex items-start gap-3 rounded-2xl border-2 border-camp-sun/40 bg-camp-sun/10 p-4">
+                    <div className="flex items-start gap-3 rounded-2xl border border-camp-sun/40 bg-camp-sun/10 p-4">
                       <AlertTriangle aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-camp-sun" />
                       <div>
                         <p className="text-sm font-bold text-camp-pine-dark">
@@ -681,7 +686,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 )}
                 {game.isMember && !CHAT_TEMPORARILY_DISABLED && (
                   <div className="card-sign p-6">
-                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                       <Inbox className="h-5 w-5 text-camp-lake" /> Messages anonymes
                     </h2>
 
@@ -696,7 +701,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                           key={tab}
                           type="button"
                           onClick={() => setChatTab(tab)}
-                          className={`rounded-full py-1.5 text-sm font-extrabold transition ${
+                          className={`rounded-full py-1.5 text-sm font-bold transition ${
                             chatTab === tab
                               ? 'bg-camp-pine text-camp-cream shadow-sign-sm'
                               : 'text-camp-pine'
@@ -734,10 +739,10 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                                   : 'La personne qui m’offre'}
                             </span>
                             <div
-                              className={`max-w-[85%] rounded-2xl border-2 p-3 ${
+                              className={`max-w-[85%] rounded-2xl border p-3 ${
                                 m.mine
                                   ? 'border-camp-pine bg-camp-pine text-camp-cream'
-                                  : 'border-camp-bark/15 bg-white/70 text-camp-ink'
+                                  : 'border-camp-ink/10 bg-camp-paper text-camp-ink'
                               }`}
                             >
                               <p className="text-sm">{m.body}</p>
@@ -776,7 +781,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 {/* Admin : révélation + progression */}
                 {admin && game.isAdmin && (
                   <div className="card-sign p-6">
-                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                    <h2 className="mb-3 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                       <Crown className="h-5 w-5 text-camp-sun" /> Organisateur
                     </h2>
                     {game.status === 'drawn' && (
@@ -797,7 +802,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                 {/* Résultat du tirage — réservé à l'admin du site (modération) */}
                 {game.isSiteAdmin && game.assignments && game.assignments.length > 0 && (
                   <div className="card-sign border-camp-ember/40 p-6">
-                    <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+                    <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
                       <Eye className="h-5 w-5 text-camp-ember" /> Résultat du tirage
                     </h2>
                     <p className="mb-3 text-xs text-camp-bark">
@@ -824,7 +829,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
           {/* Colonne participants */}
           <div className="space-y-6">
             <div className="card-sign p-6">
-              <h2 className="mb-4 font-display text-xl font-bold text-camp-pine-dark">
+              <h2 className="mb-4 font-display text-xl font-semibold text-camp-ink">
                 Participants ({game.players.length})
               </h2>
               <ul className="space-y-2">
@@ -835,8 +840,8 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                   const canManage = game.isAdmin && !isMe;
                   const playerBusy = busyPlayer === p._id;
                   return (
-                    <li key={p._id} className="flex items-center gap-2 rounded-2xl border-2 border-camp-bark/15 bg-white/50 p-3">
-                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-camp-moss text-sm font-extrabold text-white">
+                    <li key={p._id} className="flex items-center gap-2 rounded-2xl border border-camp-ink/10 bg-white/50 p-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-camp-moss text-sm font-bold text-white">
                         {initials(p.name)}
                       </span>
                       <span className="flex-1 truncate text-sm font-semibold text-camp-ink">{p.name}</span>
@@ -901,7 +906,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-camp-amber/15 text-camp-amber mx-auto">
               <AlertTriangle className="h-6 w-6" />
             </div>
-            <h2 className="mb-2 text-center font-display text-lg font-black text-camp-pine-dark">
+            <h2 className="mb-2 text-center font-display text-lg font-semibold text-camp-ink">
               Tu as bien reçu ton cadeau ?
             </h2>
             <p className="mb-1 text-center text-sm text-camp-bark">

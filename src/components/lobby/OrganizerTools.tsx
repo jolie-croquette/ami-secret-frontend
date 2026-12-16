@@ -211,7 +211,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
       {/* Invitations par courriel */}
       {canInvite && (
         <div className="card-sign p-6">
-          <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+          <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
             <Mail className="h-5 w-5 text-camp-pine" /> Inviter par courriel
           </h2>
           <p className="mb-4 text-sm text-camp-bark">
@@ -253,7 +253,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
             </button>
 
             {inviteResult && (
-              <div className="rounded-2xl border-2 border-dashed border-camp-bark/25 bg-camp-sand/30 p-3 text-sm">
+              <div className="rounded-2xl border border-dashed border-camp-ink/15 bg-camp-sand/30 p-3 text-sm">
                 {inviteResult.sent.length > 0 && (
                   <p className="text-camp-pine-dark">Envoyé à {inviteResult.sent.length} personne{inviteResult.sent.length > 1 ? 's' : ''}.</p>
                 )}
@@ -288,7 +288,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
 
       {/* Règles du tirage */}
       <div className="card-sign p-6">
-        <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+        <h2 className="mb-1 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
           <Ban className="h-5 w-5 text-camp-pine" /> Règles du tirage
         </h2>
         <p className="mb-4 text-sm text-camp-bark">
@@ -372,7 +372,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
 
       {/* Groupe, budget, nouvelle édition */}
       <div className="card-sign p-6">
-        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-bold text-camp-pine-dark">
+        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-semibold text-camp-ink">
           <Repeat className="h-5 w-5 text-camp-pine" /> Budget et suite du groupe
         </h2>
         <div className="space-y-4">
@@ -413,7 +413,7 @@ export default function OrganizerTools({ game, onChanged }: Props) {
           </label>
 
           {recurring && !lobby && (
-            <div className="rounded-2xl border-2 border-dashed border-camp-bark/25 bg-camp-sand/30 p-3 text-sm text-camp-ink">
+            <div className="rounded-2xl border border-dashed border-camp-ink/15 bg-camp-sand/30 p-3 text-sm text-camp-ink">
               <p>
                 Manche {game.recurrence?.round ?? 1}
                 {formatDay(game.recurrence?.nextDrawAt) ? ` · prochain tirage le ${formatDay(game.recurrence?.nextDrawAt)}` : ''}

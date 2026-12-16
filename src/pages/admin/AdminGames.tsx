@@ -244,7 +244,7 @@ export default function AdminGames() {
               <li key={g._id} className="card-sign flex flex-wrap items-center gap-3 p-4">
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-lg font-bold text-camp-pine-dark">
+                    <span className="font-display text-lg font-semibold text-camp-ink">
                       {g.name}
                     </span>
                     <StatusBadge status={g.status} />
@@ -411,7 +411,7 @@ export default function AdminGames() {
           <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={() => setPhotosGame(null)} />
           <div className="card-sign relative z-10 flex w-full max-w-2xl flex-col gap-4 p-6">
             <div className="flex items-center justify-between">
-              <h2 className="font-display text-lg font-black text-camp-pine-dark">
+              <h2 className="font-display text-lg font-semibold text-camp-ink">
                 Photos : {photosGame.name}
               </h2>
               <button type="button" onClick={() => setPhotosGame(null)} className="text-camp-bark/50 hover:text-camp-ink">
@@ -427,7 +427,7 @@ export default function AdminGames() {
                 {photos.map((photo) => {
                   const name = typeof photo.user === 'string' ? '' : photo.user.name;
                   return (
-                    <figure key={photo._id} className="overflow-hidden rounded-xl border border-camp-bark/15 bg-white/50">
+                    <figure key={photo._id} className="overflow-hidden rounded-xl border border-camp-ink/10 bg-white/50">
                       <div className="relative">
                         <img
                           src={photo.imageUrl}

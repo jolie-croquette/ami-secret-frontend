@@ -36,7 +36,7 @@ function CompletionRing({ pct }: { pct: number }) {
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-3xl font-black leading-none text-camp-pine-dark">
+        <span className="font-display text-3xl font-medium leading-none text-camp-ink">
           {Math.round(clamped)}%
         </span>
         <span className="mt-0.5 text-xs font-semibold text-camp-bark">reçus</span>

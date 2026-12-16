@@ -261,7 +261,7 @@ export default function AdminUsers() {
                   <div className="flex flex-wrap items-center gap-2">
                     <Link
                       to={`/admin/users/${u._id}`}
-                      className="font-display text-lg font-bold text-camp-pine-dark hover:underline"
+                      className="font-display text-lg font-semibold text-camp-ink hover:underline"
                       title="Consulter la fiche complète"
                     >
                       {u.name}

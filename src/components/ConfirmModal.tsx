@@ -69,7 +69,7 @@ export default function ConfirmModal({
               >
                 <AlertTriangle className="h-5 w-5" />
               </span>
-              <h2 className="font-display text-xl font-black text-camp-pine-dark">{title}</h2>
+              <h2 className="font-display text-xl font-semibold text-camp-ink">{title}</h2>
             </div>
 
             {message && <div className="mb-4 text-sm text-camp-bark">{message}</div>}

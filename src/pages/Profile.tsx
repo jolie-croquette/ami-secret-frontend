@@ -65,7 +65,7 @@ function TagInput({
       <label className="field-label flex items-center gap-2">
         <Icon className="h-4 w-4 text-camp-pine" /> {label}
       </label>
-      <div className="flex flex-wrap gap-2 rounded-2xl border-2 border-camp-bark/25 bg-white/70 p-2 focus-within:ring-4 focus-within:ring-camp-sun/40">
+      <div className="flex flex-wrap gap-2 rounded-2xl border border-camp-ink/15 bg-camp-paper p-2 focus-within:ring-4 focus-within:ring-camp-sun/40">
         {values.map((t, i) => (
           <span key={i} className="inline-flex items-center gap-1.5 rounded-full bg-camp-sand px-3 py-1 text-sm font-semibold text-camp-pine-dark">
             {t}
@@ -188,7 +188,7 @@ function NotificationSection() {
       >
         <div className="flex items-center gap-3">
           <Bell className="h-5 w-5 text-camp-pine" />
-          <span className="font-display text-lg font-bold text-camp-pine-dark">Notifications</span>
+          <span className="font-display text-lg font-semibold text-camp-ink">Notifications</span>
         </div>
         <ChevronDown className={`h-5 w-5 text-camp-bark transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
@@ -399,7 +399,7 @@ export default function PlayerProfilePage() {
         >
           <MeritBadge label={initials(user?.name)} className="h-16 w-16" />
           <div className="min-w-0">
-            <h1 className="font-display text-2xl font-black text-camp-pine-dark">{user?.name}</h1>
+            <h1 className="font-display text-2xl font-semibold text-camp-ink">{user?.name}</h1>
             <p className="flex items-center gap-1.5 truncate text-sm text-camp-bark">
               <Mail className="h-4 w-4" /> {user?.email}
             </p>
@@ -407,7 +407,7 @@ export default function PlayerProfilePage() {
         </motion.div>
 
         <div className="card-sign mb-6 space-y-5 p-6 sm:p-8">
-          <h2 className="font-display text-xl font-bold text-camp-pine-dark">Mon identité</h2>
+          <h2 className="font-display text-xl font-semibold text-camp-ink">Mon identité</h2>
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
               <label className="field-label flex items-center gap-2">
@@ -457,7 +457,7 @@ export default function PlayerProfilePage() {
           </div>
         ) : (
           <div className="card-sign space-y-5 p-6 sm:p-8">
-            <h2 className="font-display text-xl font-bold text-camp-pine-dark">Préférences cadeaux</h2>
+            <h2 className="font-display text-xl font-semibold text-camp-ink">Préférences cadeaux</h2>
             <TagInput label="J'aime" icon={Heart} values={likes} onChange={setLikes} placeholder="Ex : chocolat noir, plein air…" />
             <TagInput label="Je n'aime pas" icon={HeartCrack} values={dislikes} onChange={setDislikes} placeholder="Ex : réglisse…" />
             <TagInput label="Allergies" icon={ShieldAlert} values={allergies} onChange={setAllergies} placeholder="Ex : arachides…" />
@@ -512,7 +512,7 @@ export default function PlayerProfilePage() {
           >
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-5 w-5 text-camp-pine" />
-              <span className="font-display text-lg font-bold text-camp-pine-dark">Mes droits vie privée</span>
+              <span className="font-display text-lg font-semibold text-camp-ink">Mes droits vie privée</span>
             </div>
             <ChevronDown className={`h-5 w-5 text-camp-bark transition-transform ${privacyOpen ? 'rotate-180' : ''}`} />
           </button>
@@ -557,7 +557,7 @@ export default function PlayerProfilePage() {
                   <h3 className="mb-2 text-sm font-bold text-camp-pine-dark">Mes demandes</h3>
                   <ul className="space-y-2">
                     {myRequests.map((r) => (
-                      <li key={r._id} className="rounded-xl border border-camp-bark/15 bg-white/60 p-3 text-sm">
+                      <li key={r._id} className="rounded-xl border border-camp-ink/10 bg-camp-paper p-3 text-sm">
                         <div className="flex items-center justify-between gap-2">
                           <span className="font-semibold text-camp-pine-dark">{TYPE_LABELS[r.type]}</span>
                           <StatusBadge status={r.status} />

@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
               <ShieldCheck className="h-5 w-5" />
             </span>
             <div>
-              <h1 className="font-display text-3xl font-black text-camp-pine-dark">
+              <h1 className="font-display text-3xl font-semibold text-camp-ink">
                 Politique de confidentialité
               </h1>
               <p className="text-xs text-camp-bark/70">Dernière mise à jour : {LAST_UPDATED}</p>

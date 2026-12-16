@@ -3,125 +3,197 @@
 @tailwind utilities;
 
 /* ============================================================
-   Ami Secret — Thème « Carnet de Camp »
-   Palette parchemin / sapin / feu de camp, sans emoji.
+   Ami Secret — Direction « Veillée »
+   Papier chaud, forêt de nuit, braise. Typo éditoriale (Fraunces),
+   texte net (Figtree), étiquettes en mono (JetBrains Mono).
+   Motifs maison : billet perforé (codes) et bande à gratter (secret).
    ============================================================ */
 
 @layer base {
   :root {
-    --radius: 1rem;
+    --radius: 0.9rem;
 
-    /* Tokens sémantiques (mappés sur la palette camp, en HSL) */
-    --background: 44 60% 92%;        /* crème parchemin */
-    --foreground: 32 29% 13%;        /* encre chaude     */
-    --card: 44 55% 96%;
-    --card-foreground: 32 29% 13%;
-    --primary: 164 33% 27%;          /* sapin            */
-    --primary-foreground: 44 60% 95%;
-    --secondary: 200 45% 42%;        /* lac              */
-    --secondary-foreground: 44 60% 95%;
-    --muted: 41 45% 85%;
-    --muted-foreground: 30 18% 38%;
-    --accent: 24 73% 56%;            /* feu de camp      */
-    --accent-foreground: 44 60% 96%;
-    --destructive: 353 51% 46%;      /* baie             */
-    --destructive-foreground: 44 60% 96%;
-    --border: 41 45% 74%;
-    --input: 41 45% 74%;
-    --ring: 42 86% 63%;              /* soleil           */
+    /* Tokens sémantiques (HSL) */
+    --background: 40 42% 92%;        /* papier          */
+    --foreground: 36 10% 10%;        /* encre           */
+    --card: 40 55% 97%;
+    --card-foreground: 36 10% 10%;
+    --primary: 158 31% 20%;          /* forêt           */
+    --primary-foreground: 40 42% 95%;
+    --secondary: 199 48% 35%;        /* lac             */
+    --secondary-foreground: 40 42% 95%;
+    --muted: 40 33% 86%;
+    --muted-foreground: 31 16% 30%;
+    --accent: 16 72% 52%;            /* braise          */
+    --accent-foreground: 40 55% 97%;
+    --destructive: 353 52% 41%;      /* baie            */
+    --destructive-foreground: 40 55% 97%;
+    --border: 36 18% 82%;
+    --input: 36 18% 82%;
+    --ring: 158 31% 20%;
   }
 
   * {
     border-color: hsl(var(--border));
   }
 
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
   body {
     @apply bg-camp-cream text-camp-ink font-body antialiased;
-    background-image:
-      radial-gradient(1200px 600px at 50% -10%, rgba(242, 193, 78, 0.18), transparent 60%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    background-attachment: fixed;
+    /* Grain de papier très léger, pas de dégradé */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 
   h1, h2, h3, h4 {
     @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgba(221, 90, 42, 0.22);
   }
 }
 
 @layer components {
-  /* ── Étiquette manuscrite (annotations, sous-titres) ──────── */
-  .label-hand {
-    @apply font-hand text-camp-ember-dark;
+  /* ── Sur-titre : petite étiquette en mono majuscule ───────── */
+  .label-hand,
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-eyebrow text-camp-ember-dark;
   }
 
-  /* ── Bouton « bois » ──────────────────────────────────────── */
+  /* ── Boutons ─────────────────────────────────────────────── */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full font-body font-extrabold
-           px-6 py-3 transition-all duration-150 select-none
-           disabled:opacity-60 disabled:cursor-not-allowed focus:outline-none
-           focus-visible:ring-4 focus-visible:ring-camp-sun/60;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl font-body font-semibold
+           text-[15px] leading-none px-5 py-3.5 transition duration-150 select-none
+           disabled:opacity-55 disabled:cursor-not-allowed focus:outline-none
+           focus-visible:ring-4 focus-visible:ring-camp-pine/20 active:translate-y-px;
   }
   .btn-primary {
-    @apply btn bg-camp-pine text-camp-cream shadow-sign
-           hover:bg-camp-pine-dark hover:-translate-y-0.5 active:translate-y-0 active:shadow-sign-sm;
+    @apply btn bg-camp-pine text-camp-paper shadow-sign hover:bg-camp-pine-dark;
   }
   .btn-ember {
-    @apply btn bg-camp-ember text-white shadow-sign
-           hover:bg-camp-ember-dark hover:-translate-y-0.5 active:translate-y-0 active:shadow-sign-sm;
+    @apply btn bg-camp-ember text-white shadow-sign hover:bg-camp-ember-dark
+           focus-visible:ring-camp-ember/25;
   }
   .btn-ghost {
-    @apply btn bg-transparent text-camp-pine border-2 border-camp-pine/30
-           hover:bg-camp-pine/10;
+    @apply btn bg-camp-paper/60 text-camp-ink border border-camp-ink/15
+           hover:border-camp-ink/30 hover:bg-camp-paper;
   }
   .btn-danger {
-    @apply btn bg-camp-berry text-white shadow-sign
-           hover:bg-camp-berry/90 hover:-translate-y-0.5 active:translate-y-0 active:shadow-sign-sm;
+    @apply btn bg-camp-berry text-white shadow-sign hover:bg-camp-berry/90
+           focus-visible:ring-camp-berry/25;
   }
 
-  /* ── Carte « pancarte de bois » avec couture en pointillé ─── */
+  /* ── Cartes ──────────────────────────────────────────────── */
   .card-sign {
-    @apply relative rounded-3xl bg-camp-cream/95 border-2 border-camp-bark/30 shadow-badge
-           backdrop-blur-sm;
+    @apply relative rounded-2xl bg-camp-paper border border-camp-ink/10 shadow-badge;
   }
   .card-stitch {
-    @apply relative rounded-3xl bg-camp-cream border-2 border-dashed border-camp-bark/40 p-6;
+    @apply relative rounded-2xl bg-camp-sand/35 border border-dashed border-camp-ink/20 p-6;
   }
 
-  /* ── Champ de formulaire ──────────────────────────────────── */
+  /* ── Champs ──────────────────────────────────────────────── */
   .field {
-    @apply w-full rounded-2xl border-2 border-camp-bark/25 bg-white/70 px-4 py-3
-           font-body text-camp-ink placeholder:text-camp-bark/40
-           focus:outline-none focus:border-camp-pine focus:ring-4 focus:ring-camp-sun/40
+    @apply w-full rounded-xl border border-camp-ink/15 bg-white px-4 py-3
+           font-body text-[15px] text-camp-ink placeholder:text-camp-bark/45
+           focus:outline-none focus:border-camp-pine focus:ring-4 focus:ring-camp-pine/10
            transition;
   }
   .field-label {
-    @apply block mb-1 font-body font-bold text-sm text-camp-pine-dark;
+    @apply block mb-1.5 font-body font-semibold text-[13px] text-camp-ink/80;
   }
 
-  /* ── Badge cousu (statuts, compteurs) ─────────────────────── */
+  /* ── Badges (statuts, compteurs) ─────────────────────────── */
   .badge-merit {
-    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold
-           uppercase tracking-wide;
+    @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1
+           font-mono text-[10.5px] font-medium uppercase leading-none tracking-[0.08em];
   }
 
-  /* ── Bouton d'action rond (icône) ─────────────────────────── */
+  /* ── Bouton icône ────────────────────────────────────────── */
   .icon-btn {
-    @apply inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-camp-bark/15
-           bg-white/60 text-camp-pine transition hover:border-camp-pine/40 hover:bg-camp-sand/50
-           focus:outline-none focus-visible:ring-4 focus-visible:ring-camp-sun/50
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-xl border border-camp-ink/10
+           bg-camp-paper text-camp-ink/80 transition hover:border-camp-ink/25 hover:text-camp-ink
+           focus:outline-none focus-visible:ring-4 focus-visible:ring-camp-pine/15
            disabled:cursor-not-allowed disabled:opacity-40;
   }
   .icon-btn-danger {
-    @apply text-camp-berry hover:border-camp-berry/40 hover:bg-camp-berry/10;
+    @apply text-camp-berry hover:border-camp-berry/40 hover:bg-camp-berry/5;
+  }
+
+  /* ── Billet perforé (codes de partie, formules) ──────────── */
+  .ticket {
+    @apply relative rounded-2xl bg-camp-paper;
+    -webkit-mask:
+      radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle 10px at 0 50%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle 10px at 100% 50%, #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+  .perforation {
+    @apply border-t-2 border-dotted border-camp-ink/15;
+  }
+
+  /* ── Bande à gratter : le nom caché ───────────────────────── */
+  .scratch {
+    @apply relative inline-block overflow-hidden rounded-md align-middle;
+    background:
+      repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 6px),
+      linear-gradient(180deg, #c9c2b4, #a8a091);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), inset 0 -1px 0 rgba(0, 0, 0, 0.12);
   }
 }
 
 @layer utilities {
-  /* Lignes topographiques décoratives en arrière-plan */
+  /* Ancienne texture topographique : remplacée par le papier uni. */
   .bg-topo {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' viewBox='0 0 600 600'%3E%3Cg fill='none' stroke='%232f5d50' stroke-opacity='0.06' stroke-width='2'%3E%3Ccircle cx='300' cy='300' r='60'/%3E%3Ccircle cx='300' cy='300' r='120'/%3E%3Ccircle cx='300' cy='300' r='180'/%3E%3Ccircle cx='300' cy='300' r='240'/%3E%3Ccircle cx='300' cy='300' r='300'/%3E%3C/g%3E%3C/svg%3E");
+    background-image: none;
   }
   .text-shadow-soft {
-    text-shadow: 0 2px 0 rgba(92, 67, 38, 0.15);
+    text-shadow: none;
   }
+  /* Ciel de veillée : quelques étoiles discrètes */
+  .bg-stars {
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(243, 237, 225, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 28% 72%, rgba(243, 237, 225, 0.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 46% 34%, rgba(243, 237, 225, 0.5), transparent 60%),
+      radial-gradient(1px 1px at 63% 12%, rgba(243, 237, 225, 0.4), transparent 60%),
+      radial-gradient(1px 1px at 78% 58%, rgba(243, 237, 225, 0.45), transparent 60%),
+      radial-gradient(1.5px 1.5px at 90% 26%, rgba(243, 237, 225, 0.55), transparent 60%),
+      radial-gradient(1px 1px at 8% 88%, rgba(243, 237, 225, 0.3), transparent 60%),
+      radial-gradient(1px 1px at 55% 86%, rgba(243, 237, 225, 0.3), transparent 60%);
+  }
+  .font-soft {
+    font-variation-settings: 'SOFT' 100;
+  }
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* react-toastify aux couleurs du site */
+:root {
+  --toastify-font-family: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --toastify-color-success: #234237;
+  --toastify-color-error: #a1323f;
+  --toastify-color-warning: #b8441a;
+  --toastify-color-info: #2e6782;
+}
+.Toastify__toast {
+  border-radius: 0.9rem;
+  font-weight: 600;
 }

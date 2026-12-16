@@ -21,7 +21,6 @@ import {
 } from 'lucide-react';
 import { gamesApi } from '@/api/games';
 import type { GamePreset } from '@/api/types';
-import { Pennants } from '@/components/visuals/CampVisuals';
 import 'react-toastify/dist/ReactToastify.css';
 
 const CUSTOM = 'custom';
@@ -115,28 +114,29 @@ export default function CreateGame() {
   };
 
   const optionClass = (active: boolean) =>
-    `flex h-full w-full items-start gap-3 rounded-2xl border-2 p-3 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-camp-sun/50 ${
+    `flex h-full w-full items-start gap-3 rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-camp-sun/50 ${
       active
-        ? 'border-camp-pine bg-camp-pine/10'
-        : 'border-camp-bark/20 bg-white/60 hover:border-camp-pine/40'
+        ? 'border-camp-pine bg-camp-pine/[0.07] ring-1 ring-camp-pine'
+        : 'border-camp-ink/10 bg-camp-paper hover:border-camp-pine/40'
     }`;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-camp-cream bg-topo px-4 py-12">
-      <Pennants className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(680px,95vw)] h-12" />
+    <div className="min-h-[calc(100vh-4rem)] px-4 pb-20 pt-10 sm:pt-16">
+      <div className="mx-auto mb-8 max-w-2xl px-1">
+        <p className="eyebrow">Nouvelle partie</p>
+        <h1 className="mt-3 font-display text-[38px] font-medium leading-[1.04] tracking-tight text-camp-ink sm:text-[48px]">
+          Prépare ton <em className="italic text-camp-ember-dark">échange</em>.
+        </h1>
+        <p className="mt-3 text-[15px] text-camp-bark">Un nom, une formule, un budget. Tu invites ta gang juste après.</p>
+      </div>
       <motion.form
         onSubmit={handleSubmit}
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45 }}
-        className="card-sign mx-auto w-full max-w-2xl p-8 sm:p-10"
+        className="card-sign mx-auto w-full max-w-2xl p-5 sm:p-9"
         noValidate
       >
-        <h1 className="mb-1 text-center font-display text-3xl font-black text-camp-pine-dark">
-          Créer une partie
-        </h1>
-        <p className="label-hand mb-7 text-center text-2xl">prépare ton échange de cadeaux</p>
-
         <div className="space-y-6">
           <div>
             <label htmlFor="name" className="field-label">Nom de la partie</label>
@@ -171,14 +171,14 @@ export default function CreateGame() {
                     className={optionClass(active)}
                     disabled={submitting}
                   >
-                    <Icon className="mt-0.5 h-6 w-6 shrink-0 text-camp-ember-dark" />
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-camp-ember-dark" strokeWidth={1.75} />
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center gap-1.5 font-extrabold text-camp-pine-dark">
+                      <span className="flex items-center gap-1.5 font-semibold text-camp-ink">
                         {p.label}
                         {active && <Check className="h-4 w-4 text-camp-pine" />}
                       </span>
                       <span className="block text-xs text-camp-bark">{p.description}</span>
-                      <span className="mt-1 block text-[11px] font-bold uppercase tracking-wide text-camp-bark/70">
+                      <span className="mt-1.5 block font-mono text-[10.5px] uppercase tracking-[0.08em] text-camp-bark/80">
                         {p.recurrence === 'monthly' ? 'Nouveau tirage chaque mois' : weeksLabel(p.numberOfWeeks)}
                         {p.budgetHint ? ` · ${p.budgetHint}` : ''}
                       </span>
@@ -194,9 +194,9 @@ export default function CreateGame() {
                 className={optionClass(isCustom)}
                 disabled={submitting}
               >
-                <SlidersHorizontal className="mt-0.5 h-6 w-6 shrink-0 text-camp-ember-dark" />
+                <SlidersHorizontal className="mt-0.5 h-5 w-5 shrink-0 text-camp-ember-dark" strokeWidth={1.75} />
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5 font-extrabold text-camp-pine-dark">
+                  <span className="flex items-center gap-1.5 font-semibold text-camp-ink">
                     Personnaliser
                     {isCustom && <Check className="h-4 w-4 text-camp-pine" />}
                   </span>
@@ -208,7 +208,7 @@ export default function CreateGame() {
           </fieldset>
 
           {isCustom && (
-            <div className="space-y-5 rounded-2xl border-2 border-dashed border-camp-bark/25 p-4">
+            <div className="space-y-5 rounded-2xl border border-dashed border-camp-ink/15 p-4">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="weeks" className="field-label">Durée (semaines)</label>

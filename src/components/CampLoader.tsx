@@ -1,11 +1,11 @@
-import { Campfire } from '@/components/visuals/CampVisuals';
+import { LogoMark } from '@/components/visuals/CampVisuals';
 
-/** Écran de chargement plein écran, thématisé feu de camp. */
+/** Écran de chargement plein écran. */
 export function CampLoader({ label = 'Chargement…' }: { label?: string }) {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center gap-5 bg-camp-cream bg-topo">
-      <Campfire className="w-24 h-24" title="Chargement" />
-      <p className="font-hand text-2xl text-camp-ember-dark animate-float">{label}</p>
+    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4" role="status" aria-live="polite">
+      <LogoMark className="h-12 w-12 animate-pulse" />
+      <p className="font-mono text-[11px] uppercase tracking-eyebrow text-camp-bark">{label}</p>
     </div>
   );
 }
