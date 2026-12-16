@@ -760,8 +760,9 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                             : 'Un mot pour la personne qui t’offre des cadeaux…'
                         }
                         className="field flex-1"
+                        aria-label="Ton message anonyme"
                       />
-                      <button type="submit" disabled={sending} className="btn-primary !px-4">
+                      <button type="submit" disabled={sending} className="btn-primary !px-4" aria-label="Envoyer le message">
                         {sending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
                       </button>
                     </form>

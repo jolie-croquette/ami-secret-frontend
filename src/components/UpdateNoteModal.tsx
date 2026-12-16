@@ -50,6 +50,7 @@ export default function UpdateNoteModal() {
           <motion.div
             role="dialog"
             aria-modal="true"
+            data-testid="update-note"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.97 }}
