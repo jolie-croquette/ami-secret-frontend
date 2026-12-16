@@ -63,7 +63,7 @@ export default function CompleteProfileModal() {
           exit={{ opacity: 0 }}
         >
           {/* Pas de fermeture au clic : la saisie est obligatoire. */}
-          <div className="absolute inset-0 bg-camp-ink/50 backdrop-blur-sm" />
+          <div className="absolute inset-0 bg-camp-ink/50" />
           <motion.div
             role="dialog"
             aria-modal="true"

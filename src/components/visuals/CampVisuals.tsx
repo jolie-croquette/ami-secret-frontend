@@ -1,196 +1,141 @@
 /**
- * Illustrations vectorielles d'Ami Secret, direction « Veillée ».
- * Tout est dessiné à la main en SVG : aucune image externe, aucun emoji.
- * Les noms d'export sont conservés pour ne pas toucher aux pages.
+ * Illustrations d'Ami Secret, direction « La pige ».
+ * Tout part de l'objet réel : des bouts de papier pliés qu'on pige dans une tuque.
+ * Dessiné à la main en SVG et en CSS : aucune image externe, aucun emoji.
  */
 import type { SVGProps } from 'react';
 
 type IconProps = SVGProps<SVGSVGElement> & { title?: string };
 
-const INK = '#1c1a17';
-const FOREST = '#234237';
-const FOREST_DARK = '#142a23';
-const PAPER = '#fbf8f2';
-const EMBER = '#dd5a2a';
-const SUN = '#e9ae3b';
+const INK = '#17191d';
+const RED = '#d4202c';
+const RED_DARK = '#a8131e';
+const PAPER = '#ffffff';
+const FOLD = '#e6e8e4';
 
-/** Marque : une étiquette-cadeau avec sa bande à gratter. */
+/** Marque : une tuque rouge avec un papier plié qui dépasse. */
 export function LogoMark({ title, className = '', ...props }: IconProps) {
   return (
     <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
       {title && <title>{title}</title>}
-      <rect width="40" height="40" rx="11" fill={FOREST} />
-      <g transform="rotate(-14 20 20)">
-        <path d="M10.5 14.5 L15 10 H30 a1.5 1.5 0 0 1 1.5 1.5 V28.5 A1.5 1.5 0 0 1 30 30 H15 L10.5 25.5 Z" fill={PAPER} />
-        <circle cx="14.8" cy="20" r="1.7" fill={FOREST} />
-        <rect x="18.8" y="17.4" width="9.6" height="5.2" rx="1.2" fill={EMBER} />
+      <rect width="40" height="40" rx="6" fill={INK} />
+      {/* le papier */}
+      <g transform="rotate(-12 25 14)">
+        <path d="M18 6h13l3 3v11H18z" fill={PAPER} />
+        <path d="M31 6v3h3z" fill={FOLD} />
+        <path d="M21 12.5c2-1.6 3.8 1.2 6-.4" stroke="#2541b2" strokeWidth="1.4" strokeLinecap="round" />
       </g>
+      {/* la tuque */}
+      <path d="M8 31c0-8 5.4-13 12-13s12 5 12 13z" fill={RED} />
+      <rect x="6.5" y="28.5" width="27" height="6" rx="1.5" fill={RED_DARK} />
+      <path d="M10 29v5M14 29v5M18 29v5M22 29v5M26 29v5M30 29v5" stroke={RED} strokeWidth="1.2" />
     </svg>
   );
 }
 
-/** Sceau-monogramme : remplace l'ancien insigne festonné. */
+/** Initiales sur un carré d'encre (profil, admin). */
 export function MeritBadge({
-  title,
   label,
-  tone = FOREST,
+  title,
   className = '',
   ...props
-}: IconProps & { label?: string; tone?: string }) {
+}: IconProps & { label?: string }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
       {title && <title>{title}</title>}
-      <rect x="1" y="1" width="62" height="62" rx="16" fill={tone} />
-      <rect x="6" y="6" width="52" height="52" rx="12" fill="none" stroke={PAPER} strokeOpacity="0.28" strokeWidth="1" />
-      {label && (
-        <text
-          x="32"
-          y={label.length > 1 ? 40 : 42}
-          textAnchor="middle"
-          fontFamily="'Fraunces Variable', Fraunces, Georgia, serif"
-          fontWeight="560"
-          fontSize={label.length > 1 ? 22 : 29}
-          fill={PAPER}
-          letterSpacing="-0.5"
-        >
-          {label}
-        </text>
-      )}
+      <rect width="64" height="64" rx="6" fill={INK} />
+      <text
+        x="32"
+        y="33"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontFamily="'Archivo Variable', Archivo, sans-serif"
+        fontWeight={760}
+        fontSize={label && label.length > 1 ? 24 : 30}
+        fill={PAPER}
+      >
+        {label ?? 'AS'}
+      </text>
     </svg>
   );
 }
 
-/** Sapin en aplat. */
-export function PineTree({ title, ...props }: IconProps) {
+/** Une tuque vue de côté, pompon compris. */
+export function Tuque({ title, className = '', ...props }: IconProps) {
   return (
-    <svg viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+    <svg viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
       {title && <title>{title}</title>}
-      <path d="M32 6 L46 28 H38 L50 46 H40 L54 66 H10 L24 46 H14 L26 28 H18 Z" fill={FOREST} />
-      <rect x="30" y="66" width="4" height="9" fill={FOREST_DARK} />
+      <circle cx="60" cy="14" r="10" fill={PAPER} stroke={INK} strokeWidth="2" />
+      <path d="M18 74c0-28 18.8-50 42-50s42 22 42 50z" fill={RED} stroke={INK} strokeWidth="2" />
+      <path d="M34 40c8 4 44 4 52 0M26 56c12 5 56 5 68 0" stroke={RED_DARK} strokeWidth="3" />
+      <rect x="12" y="70" width="96" height="20" rx="3" fill={RED_DARK} stroke={INK} strokeWidth="2" />
+      {Array.from({ length: 11 }).map((_, i) => (
+        <path key={i} d={`M${20 + i * 8} 72v16`} stroke={RED} strokeWidth="2" />
+      ))}
     </svg>
   );
 }
 
-/** Feu de camp minimal (chargement). */
-export function Campfire({ title, className = '', ...props }: IconProps) {
+/** Un papier plié en deux, fermé : le secret. */
+export function FoldedSlip({ title, className = '', ...props }: IconProps) {
   return (
-    <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
+    <svg viewBox="0 0 96 72" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
       {title && <title>{title}</title>}
-      <path d="M18 66 L62 58" stroke={INK} strokeOpacity="0.7" strokeWidth="5" strokeLinecap="round" />
-      <path d="M18 58 L62 66" stroke={INK} strokeOpacity="0.5" strokeWidth="5" strokeLinecap="round" />
-      <g className="origin-bottom animate-flicker">
-        <path d="M40 12 C54 28 52 42 40 54 C28 42 26 28 40 12 Z" fill={EMBER} />
-        <path d="M40 26 C47 34 46 43 40 51 C34 43 33 34 40 26 Z" fill={SUN} />
-      </g>
+      <path d="M8 20l40-12 40 12v44H8z" fill={FOLD} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M8 20h80v44H8z" fill={PAPER} stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M8 20l40 22 40-22" stroke={INK} strokeWidth="2" strokeLinejoin="round" />
+      <path d="M20 54h22" stroke="#2541b2" strokeWidth="2.5" strokeLinecap="round" />
     </svg>
   );
 }
 
-/** Les fanions ont pris leur retraite : composant gardé pour la compatibilité. */
+/* Noms d'origine gardés pour les écrans qui les importent encore. */
+export const Campfire = Tuque;
+export const Tent = FoldedSlip;
+export const PineTree = FoldedSlip;
+export const Compass = FoldedSlip;
 export function Pennants(_props: IconProps) {
   void _props;
   return null;
 }
-
-/** Tente en aplat. */
-export function Tent({ title, ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-      {title && <title>{title}</title>}
-      <path d="M40 8 L72 56 H8 Z" fill={FOREST} />
-      <path d="M40 8 L72 56 H40 Z" fill={FOREST_DARK} />
-      <path d="M40 26 L52 56 H28 Z" fill={SUN} fillOpacity="0.9" />
-      <path d="M4 56 H76" stroke={INK} strokeOpacity="0.25" strokeWidth="2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-/** Boussole au trait. */
-export function Compass({ title, className = '', ...props }: IconProps) {
-  return (
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} {...props}>
-      {title && <title>{title}</title>}
-      <circle cx="32" cy="32" r="27" fill={PAPER} stroke={INK} strokeOpacity="0.8" strokeWidth="2" />
-      {[0, 90, 180, 270].map((a) => (
-        <path key={a} d="M32 8 V13" stroke={INK} strokeOpacity="0.5" strokeWidth="2" transform={`rotate(${a} 32 32)`} />
-      ))}
-      <path d="M32 15 L37 32 L32 49 L27 32 Z" fill={FOREST} />
-      <path d="M32 15 L37 32 H27 Z" fill={EMBER} />
-      <circle cx="32" cy="32" r="2.5" fill={PAPER} stroke={INK} strokeWidth="1.5" />
-    </svg>
-  );
-}
-
-/** Ligne d'horizon : crêtes et sapins, en aplats de forêt. */
-export function CampScene({ className = '', tone = 'forest' }: { className?: string; tone?: 'forest' | 'night' }) {
-  const back = tone === 'night' ? '#1b3a30' : '#31594b';
-  const front = tone === 'night' ? '#0f1f1a' : FOREST_DARK;
-  return (
-    <svg
-      viewBox="0 0 1200 160"
-      preserveAspectRatio="none"
-      className={className}
-      xmlns="http://www.w3.org/2000/svg"
-      aria-hidden="true"
-    >
-      <path d="M0 96 L90 70 L180 88 L300 52 L420 84 L520 66 L640 90 L760 48 L880 80 L1000 62 L1110 86 L1200 70 V160 H0 Z" fill={back} />
-      <path d="M0 122 L140 104 L260 118 L400 98 L560 120 L700 102 L860 122 L1000 104 L1200 118 V160 H0 Z" fill={front} />
-      {Array.from({ length: 34 }).map((_, i) => {
-        // Sapins irréguliers mais stables (pas de hasard au rendu).
-        const x = 12 + i * 35.5 + ((i * 37) % 13) - 6;
-        const h = 18 + ((i * 53) % 5) * 7;
-        const w = h * 0.34;
-        const base = 124 - ((i * 29) % 4) * 3;
-        return (
-          <path
-            key={i}
-            d={`M${x} ${base - h} L${x + w * 0.6} ${base - h * 0.55} L${x + w * 0.35} ${base - h * 0.55} L${x + w} ${base + 2} H${x - w} L${x - w * 0.35} ${base - h * 0.55} L${x - w * 0.6} ${base - h * 0.55} Z`}
-            fill={front}
-          />
-        );
-      })}
-    </svg>
-  );
+export function CampScene(_props: { className?: string; tone?: string }) {
+  void _props;
+  return null;
 }
 
 /**
- * Billet à gratter : l'objet-signature d'Ami Secret.
- * Montre qui on gâte, avec le nom à moitié gratté.
+ * Le papier pigé, déplié : un nom écrit au stylo, et ce que la personne aime.
+ * C'est la seule « carte » décorative du site, parce que c'est l'objet du jeu.
  */
-export function ScratchTicket({ className = '' }: { className?: string }) {
+export function PaperSlip({
+  name = 'Sophie',
+  likes = 'Tricot, thé chai',
+  avoid = 'Le parfum',
+  budget = '50 $',
+  className = '',
+}: {
+  name?: string;
+  likes?: string;
+  avoid?: string;
+  budget?: string;
+  className?: string;
+}) {
   return (
-    <div className={`ticket w-full max-w-[340px] text-camp-ink ${className}`} aria-hidden="true">
-      <div className="px-6 pb-5 pt-6">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10.5px] uppercase tracking-eyebrow text-camp-bark">N° 03 / 07</span>
-          <span className="font-mono text-[10.5px] uppercase tracking-eyebrow text-camp-ember-dark">Tirage fait</span>
-        </div>
-        <p className="mt-5 font-display text-[15px] italic text-camp-bark">Cette année, tu gâtes…</p>
-        <div className="relative mt-1.5 h-12">
-          <span className="absolute inset-y-0 left-0 flex items-center font-display text-[40px] font-semibold leading-none tracking-tight">
-            Sophie
-          </span>
-          <span
-            className="scratch absolute inset-y-0 left-[46%] right-0"
-            style={{ clipPath: 'polygon(7% 0, 100% 0, 100% 100%, 0 100%, 5% 74%, 1% 46%, 8% 20%)' }}
-          />
-        </div>
-      </div>
-      <div className="perforation mx-5" />
-      <div className="grid grid-cols-2 gap-4 px-6 pb-6 pt-5 text-[13px]">
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-eyebrow text-camp-bark">Aime</p>
-          <p className="mt-1 font-medium">Tricot, thé chai</p>
-        </div>
-        <div>
-          <p className="font-mono text-[10px] uppercase tracking-eyebrow text-camp-bark">Budget</p>
-          <p className="mt-1 font-medium">50 $</p>
-        </div>
-        <div className="col-span-2">
-          <p className="font-mono text-[10px] uppercase tracking-eyebrow text-camp-bark">Évite</p>
-          <p className="mt-1 font-medium">Le parfum, sans exception</p>
-        </div>
-      </div>
+    <div className={`slip w-[300px] px-6 pb-6 pt-5 text-camp-ink sm:w-[340px] ${className}`}>
+      <p className="text-[14px] text-camp-bark">Tu as pigé</p>
+      <p className="pen mt-1 text-[64px]">{name}</p>
+      <div className="perforation my-4" aria-hidden />
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[14px]">
+        <dt className="text-camp-bark">Aime</dt>
+        <dd className="font-medium">{likes}</dd>
+        <dt className="text-camp-bark">Évite</dt>
+        <dd className="font-medium">{avoid}</dd>
+        <dt className="text-camp-bark">Budget</dt>
+        <dd className="font-medium">{budget}</dd>
+      </dl>
     </div>
   );
 }
+
+/** Ancien nom, gardé pour compatibilité. */
+export const ScratchTicket = PaperSlip;

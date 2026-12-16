@@ -61,10 +61,10 @@ export default function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-camp-ink/10 bg-camp-cream/95 supports-[backdrop-filter]:bg-camp-cream/80 supports-[backdrop-filter]:backdrop-blur">
+    <header className="sticky top-0 z-50 w-full border-b border-camp-ink/10 bg-white">
       <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6">
         <Link to={auth?.user ? '/dashboard' : '/'} className="group flex items-center gap-2.5" aria-label="Ami Secret, accueil">
-          <LogoMark className="h-9 w-9 transition-transform duration-300 group-hover:-rotate-6" />
+          <LogoMark className="h-9 w-9 " />
           <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-tight text-camp-ink sm:text-[21px]">
             Ami Secret
           </span>
@@ -90,7 +90,7 @@ export default function Header() {
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event(OPEN_TUTORIAL_EVENT))}
-                aria-label="Aide — revoir le tutoriel"
+                aria-label="Aide : revoir le tutoriel"
                 title="Aide"
                 className="icon-btn"
               >

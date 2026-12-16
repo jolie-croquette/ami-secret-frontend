@@ -25,7 +25,6 @@ import {
   ArrowRight,
   AlertTriangle,
   Trash2,
-  Wallet,
   Repeat,
   Target,
 } from 'lucide-react';
@@ -40,7 +39,7 @@ import type {
   InboxThreads,
   GameProgress,
 } from '@/api/types';
-import { Tent, Campfire, CampScene } from '@/components/visuals/CampVisuals';
+import { Tent, Campfire } from '@/components/visuals/CampVisuals';
 import ProgressViz from '@/components/lobby/ProgressViz';
 import GiftPhotoPrompt from '@/components/lobby/GiftPhotoPrompt';
 import GiftPhotoFeed from '@/components/lobby/GiftPhotoFeed';
@@ -48,9 +47,9 @@ import OrganizerTools from '@/components/lobby/OrganizerTools';
 import 'react-toastify/dist/ReactToastify.css';
 
 const STATUS_META: Record<GameStatus, { label: string; classes: string }> = {
-  lobby: { label: 'En attente', classes: 'bg-camp-sun text-camp-ink' },
-  drawn: { label: 'Tirage fait', classes: 'bg-camp-ember text-white' },
-  revealed: { label: 'Révélé', classes: 'bg-camp-moss text-camp-night' },
+  lobby: { label: 'Tirage pas encore fait', classes: 'bg-camp-sun text-camp-ink' },
+  drawn: { label: 'Tirage fait', classes: 'bg-camp-ink text-white' },
+  revealed: { label: 'Noms révélés', classes: 'bg-camp-sand text-camp-ink' },
 };
 
 const initials = (name = '') =>
@@ -375,66 +374,59 @@ export default function GameLobby({ admin }: { admin: boolean }) {
   const recurringGroup = game.recurrence?.frequency === 'monthly';
 
   return (
-    <div className="relative min-h-screen px-4 py-6 pb-40 sm:py-10">
+    <div className="relative min-h-screen px-4 py-6 pb-24 sm:py-10">
       <div className="mx-auto max-w-6xl">
         {/* En-tête */}
-        <header className="relative mb-6 overflow-hidden rounded-2xl bg-camp-night text-camp-cream shadow-lift">
-          <div className="bg-stars absolute inset-0 opacity-60" aria-hidden />
-          <div className="relative p-5 sm:p-8">
+        <header className="mb-6 overflow-hidden rounded-lg border border-camp-ink/10 bg-white">
+          <div className="p-5 sm:p-8">
             <div className="flex items-start justify-between gap-3">
-              <p className="eyebrow !text-camp-sun">
+              <p className="text-[14.5px] text-camp-bark">
                 {recurringGroup
-                  ? `Groupe permanent${drawn ? ` · manche ${game.recurrence?.round ?? 1}` : ''}`
+                  ? `Groupe permanent${drawn ? `, manche ${game.recurrence?.round ?? 1}` : ''}`
                   : game.numberOfWeeks > 1
-                    ? `Échange · ${game.numberOfWeeks} semaines`
-                    : 'Échange · 1 cadeau'}
+                    ? `Échange sur ${game.numberOfWeeks} semaines`
+                    : 'Échange d’un cadeau'}
+                {game.budget ? `, budget ${game.budget}` : ''}
               </p>
               {game.isAdmin && !admin && (
-                <button onClick={() => navigate(`/lobby/${code}/admin`)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-camp-cream/20 px-3 py-1.5 text-sm font-medium text-camp-cream/90 hover:bg-camp-cream/10">
+                <button onClick={() => navigate(`/lobby/${code}/admin`)} className="btn-ghost shrink-0 !px-3 !py-1.5 text-sm">
                   <ShieldCheck className="h-4 w-4" /> Vue organisateur
                 </button>
               )}
               {admin && (
-                <button onClick={() => navigate(`/lobby/${code}`)} className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-camp-cream/20 px-3 py-1.5 text-sm font-medium text-camp-cream/90 hover:bg-camp-cream/10">
+                <button onClick={() => navigate(`/lobby/${code}`)} className="btn-ghost shrink-0 !px-3 !py-1.5 text-sm">
                   <ArrowLeft className="h-4 w-4" /> Vue joueur
                 </button>
               )}
             </div>
-            <h1 className="mt-3 font-display text-[34px] font-medium leading-[1.05] tracking-tight text-camp-cream sm:text-5xl">
+            <h1 className="wide mt-2 text-[34px] leading-[1] text-camp-ink sm:text-[48px]">
               {game.name}
             </h1>
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              <span className={`badge-merit ${status.classes}`}>
-                <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden /> {status.label}
-              </span>
+            <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-[15px]">
+              <span className={`badge-merit ${status.classes}`}>{status.label}</span>
               {recurringGroup && (
-                <span className="badge-merit bg-camp-cream/10 text-camp-cream/85">
-                  <Repeat className="h-3.5 w-3.5" /> Chaque mois
+                <span className="inline-flex items-center gap-1.5 text-camp-bark">
+                  <Repeat className="h-3.5 w-3.5" /> Nouveau tirage chaque mois
                 </span>
               )}
-              {game.budget && (
-                <span className="badge-merit bg-camp-cream/10 text-camp-cream/85">
-                  <Wallet className="h-3.5 w-3.5" /> {game.budget}
-                </span>
-              )}
-            </div>
+            </p>
             {recurringGroup && drawn && game.mission && (
-              <p className="mt-4 flex max-w-xl items-start gap-2 text-[15px] text-camp-cream/80">
-                <Target className="mt-0.5 h-4 w-4 shrink-0 text-camp-sun" />
-                <span><span className="font-semibold text-camp-cream">Mission du mois :</span> {game.mission}</span>
+              <p className="mt-4 flex max-w-xl items-start gap-2 text-[15px] text-camp-ink">
+                <Target className="mt-0.5 h-4 w-4 shrink-0 text-camp-ember" />
+                <span><span className="font-semibold">Mission du mois :</span> {game.mission}</span>
               </p>
             )}
           </div>
 
-          {/* Code + partage, en talon de billet */}
-          <div className="relative border-t border-dashed border-camp-cream/20 bg-camp-pine-dark/60 px-5 py-4 sm:px-8">
+          {/* Code + partage */}
+          <div className="border-t border-camp-ink/10 bg-camp-cream px-5 py-4 sm:px-8">
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <div>
-                <p className="font-mono text-[10.5px] uppercase tracking-eyebrow text-camp-cream/55">Code d’invitation</p>
-                <p className="font-mono text-2xl font-medium tracking-[0.3em] text-camp-cream">{game.code}</p>
+                <p className="text-[13px] font-medium text-camp-bark">Code d’invitation</p>
+                <p className="font-mono text-2xl font-medium tracking-[0.25em] text-camp-ink">{game.code}</p>
               </div>
               <div className="flex w-full gap-2 sm:ml-auto sm:w-auto">
-                <button onClick={() => copy(game.code, 'Code')} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-camp-cream/25 px-4 py-2.5 text-sm font-semibold text-camp-cream hover:bg-camp-cream/10 sm:flex-none">
+                <button onClick={() => copy(game.code, 'Code')} className="btn-ghost flex-1 !py-2.5 !px-4 text-sm sm:flex-none">
                   <Copy className="h-4 w-4" /> Copier
                 </button>
                 <button onClick={() => copy(joinLink, 'Lien')} className="btn-ember flex-1 !py-2.5 !px-4 text-sm sm:flex-none">
@@ -806,7 +798,7 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                       <Eye className="h-5 w-5 text-camp-ember" /> Résultat du tirage
                     </h2>
                     <p className="mb-3 text-xs text-camp-bark">
-                      Visible uniquement par l’administration du site — qui offre à qui.
+                      Visible seulement par l’administration du site : qui offre à qui.
                     </p>
                     <ul className="space-y-1.5">
                       {game.assignments.map((a) => (
@@ -895,13 +887,12 @@ export default function GameLobby({ admin }: { admin: boolean }) {
         </div>
       </div>
 
-      <CampScene className="pointer-events-none absolute bottom-0 left-0 h-28 w-full" />
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
 
       {/* Popup de confirmation — cadeau reçu */}
       {receivedConfirmWeek !== null && createPortal(
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={() => setReceivedConfirmWeek(null)} />
+          <div className="absolute inset-0 bg-camp-ink/40" onClick={() => setReceivedConfirmWeek(null)} />
           <div className="card-sign relative z-10 w-full max-w-sm p-6">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-camp-amber/15 text-camp-amber mx-auto">
               <AlertTriangle className="h-6 w-6" />

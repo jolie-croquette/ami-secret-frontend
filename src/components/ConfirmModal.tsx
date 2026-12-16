@@ -39,7 +39,7 @@ export default function ConfirmModal({
           exit={{ opacity: 0 }}
         >
           <div
-            className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-camp-ink/40"
             onClick={loading ? undefined : onCancel}
           />
           <motion.div

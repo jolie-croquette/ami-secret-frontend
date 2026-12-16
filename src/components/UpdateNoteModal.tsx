@@ -44,7 +44,7 @@ export default function UpdateNoteModal() {
           exit={{ opacity: 0 }}
         >
           <div
-            className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm"
+            className="absolute inset-0 bg-camp-ink/40"
             onClick={dismissing ? undefined : () => void dismiss()}
           />
           <motion.div
@@ -93,7 +93,7 @@ export default function UpdateNoteModal() {
               </summary>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <div>
-                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-camp-bark/70">
+                  <p className="mb-1.5 text-[13px] font-semibold text-camp-bark">
                     iPhone (Safari)
                   </p>
                   <ol className="list-decimal space-y-1 pl-4 text-sm text-camp-ink">
@@ -103,7 +103,7 @@ export default function UpdateNoteModal() {
                   </ol>
                 </div>
                 <div>
-                  <p className="mb-1.5 text-xs font-bold uppercase tracking-wide text-camp-bark/70">
+                  <p className="mb-1.5 text-[13px] font-semibold text-camp-bark">
                     Android (Chrome)
                   </p>
                   <ol className="list-decimal space-y-1 pl-4 text-sm text-camp-ink">

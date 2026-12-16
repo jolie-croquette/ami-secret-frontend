@@ -171,7 +171,7 @@ export default function UserPrivacyModal({ user, onClose, onDeleted }: Props) {
 
   return (
     <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-camp-ink/40" onClick={onClose} />
       <div className="card-sign relative z-10 flex w-full max-w-lg flex-col gap-4 p-6">
         <div className="flex items-start justify-between gap-3">
           <div>

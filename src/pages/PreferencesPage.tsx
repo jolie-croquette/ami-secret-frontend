@@ -13,7 +13,6 @@ import {
   Plus,
   X,
   ArrowLeft,
-  ArrowRight,
   Check,
 } from 'lucide-react';
 import { userApi } from '@/api/user';
@@ -194,28 +193,28 @@ export default function PreferencesPage() {
   const steps: { title: string; subtitle: string; content: React.ReactNode }[] = [
     {
       title: 'Ce que tu aimes',
-      subtitle: 'Une réponse par champ — ajoute-en autant que tu veux.',
+      subtitle: 'Une réponse par champ. Ajoute-en autant que tu veux.',
       content: (
         <AnswerList values={likes} onChange={setLikes} icon={Heart} placeholder="Ex : chocolat noir" />
       ),
     },
     {
       title: "Ce que tu n'aimes pas",
-      subtitle: 'Optionnel — ça aide ton ami secret à éviter les faux pas.',
+      subtitle: 'Optionnel. Ça aide ton ami secret à éviter les faux pas.',
       content: (
         <AnswerList values={dislikes} onChange={setDislikes} icon={HeartCrack} placeholder="Ex : réglisse" />
       ),
     },
     {
       title: 'Tes allergies',
-      subtitle: 'Optionnel — important pour les cadeaux gourmands.',
+      subtitle: 'Optionnel, mais important pour les cadeaux gourmands.',
       content: (
         <AnswerList values={allergies} onChange={setAllergies} icon={ShieldAlert} placeholder="Ex : arachides" />
       ),
     },
     {
       title: 'Ta liste de souhaits',
-      subtitle: 'Optionnel — des idées précises (titre, lien, prix) pour ton ami secret.',
+      subtitle: 'Optionnel. Des idées précises (titre, lien, prix) pour ton ami secret.',
       content: <WishlistEditor items={wishlist} onChange={setWishlist} />,
     },
     {
@@ -339,7 +338,7 @@ export default function PreferencesPage() {
               </button>
             ) : (
               <button type="button" className="btn-primary" onClick={next} disabled={submitting}>
-                Suivant <ArrowRight className="h-4 w-4" />
+                Suivant
               </button>
             )}
           </div>

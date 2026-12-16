@@ -187,7 +187,7 @@ export default function AdminPrivacyRequests() {
       {/* Modal traitement */}
       {editing && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={() => setEditing(null)} />
+          <div className="absolute inset-0 bg-camp-ink/40" onClick={() => setEditing(null)} />
           <div className="card-sign relative z-10 w-full max-w-md space-y-4 p-6">
             <h2 className="font-display text-lg font-semibold text-camp-ink">
               Traiter — {TYPE_LABELS[editing.type]}

@@ -14,7 +14,7 @@ export default function AdminLayout() {
     <div className="min-h-screen bg-camp-cream bg-topo px-4 py-10">
       <div className="mx-auto max-w-5xl">
         <header className="mb-6">
-          <p className="eyebrow">Poste de commandement</p>
+          <p className="text-[14px] font-medium text-camp-bark">Administration</p>
           <h1 className="font-display text-3xl font-semibold text-camp-ink">
             Espace administrateur
           </h1>

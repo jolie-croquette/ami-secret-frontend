@@ -408,7 +408,7 @@ export default function AdminGames() {
       {/* Modal photos */}
       {photosGame && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center p-4">
-          <div className="absolute inset-0 bg-camp-ink/40 backdrop-blur-sm" onClick={() => setPhotosGame(null)} />
+          <div className="absolute inset-0 bg-camp-ink/40" onClick={() => setPhotosGame(null)} />
           <div className="card-sign relative z-10 flex w-full max-w-2xl flex-col gap-4 p-6">
             <div className="flex items-center justify-between">
               <h2 className="font-display text-lg font-semibold text-camp-ink">

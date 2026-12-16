@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { toast, ToastContainer } from 'react-toastify';
 import { KeyRound, Loader2, ArrowLeft } from 'lucide-react';
 import { gamesApi } from '@/api/games';
@@ -51,17 +50,11 @@ export default function JoinGamePage() {
   return (
     <div className="min-h-[calc(100vh-4rem)] px-5 pb-20 pt-12 text-camp-ink sm:pt-20">
       <div className="mx-auto max-w-md">
-        <p className="eyebrow">Rejoindre une partie</p>
-        <h1 className="mt-3 font-display text-[38px] font-medium leading-[1.04] tracking-tight sm:text-[46px]">
+        <h1 className="text-[36px] leading-[1.02] sm:text-[44px]">
           Entre le code qu’on t’a envoyé.
         </h1>
         <p className="mb-8 mt-3 text-[15px] text-camp-bark">Six lettres ou chiffres, sur l’invitation ou dans le lien.</p>
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4 }}
-          className="ticket p-6 shadow-badge sm:p-8"
-        >
+        <div className="card-sign p-6 sm:p-8">
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
@@ -95,7 +88,7 @@ export default function JoinGamePage() {
             </div>
           </form>
 
-          <div className="perforation -mx-2 mt-7" />
+          <div className="mt-7 border-t border-camp-ink/10" />
           <p className="mt-5 text-center text-sm text-camp-bark">
             Pas de code ?{' '}
             <button
@@ -105,7 +98,7 @@ export default function JoinGamePage() {
               Crée une partie
             </button>
           </p>
-        </motion.div>
+        </div>
       </div>
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
     </div>

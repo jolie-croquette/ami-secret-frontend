@@ -1,6 +1,5 @@
 import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion } from 'motion/react';
 import { AuthContext } from '@/context/AuthContext';
 import { toast, ToastContainer } from 'react-toastify';
 import {
@@ -9,15 +8,8 @@ import {
   BellRing,
   Loader2,
   ArrowLeft,
-  Gift,
-  TreePine,
-  Tent,
-  Briefcase,
-  Repeat,
-  SlidersHorizontal,
   Wallet,
   Check,
-  type LucideIcon,
 } from 'lucide-react';
 import { gamesApi } from '@/api/games';
 import type { GamePreset } from '@/api/types';
@@ -28,13 +20,6 @@ const CUSTOM = 'custom';
 const clampInt = (v: string, min: number, fallback: number) => {
   const n = Number.parseInt(v, 10);
   return Number.isNaN(n) ? fallback : Math.max(min, n);
-};
-
-const PRESET_ICONS: Record<string, LucideIcon> = {
-  'noel-famille': TreePine,
-  'camp-7-semaines': Tent,
-  'party-bureau': Briefcase,
-  'groupe-mensuel': Repeat,
 };
 
 const weeksLabel = (n: number) => (n > 1 ? `${n} semaines` : '1 cadeau');
@@ -114,7 +99,7 @@ export default function CreateGame() {
   };
 
   const optionClass = (active: boolean) =>
-    `flex h-full w-full items-start gap-3 rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-camp-sun/50 ${
+    `flex h-full w-full items-start gap-3 rounded-md border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-camp-sun/50 ${
       active
         ? 'border-camp-pine bg-camp-pine/[0.07] ring-1 ring-camp-pine'
         : 'border-camp-ink/10 bg-camp-paper hover:border-camp-pine/40'
@@ -123,17 +108,13 @@ export default function CreateGame() {
   return (
     <div className="min-h-[calc(100vh-4rem)] px-4 pb-20 pt-10 sm:pt-16">
       <div className="mx-auto mb-8 max-w-2xl px-1">
-        <p className="eyebrow">Nouvelle partie</p>
-        <h1 className="mt-3 font-display text-[38px] font-medium leading-[1.04] tracking-tight text-camp-ink sm:text-[48px]">
-          Prépare ton <em className="italic text-camp-ember-dark">échange</em>.
+        <h1 className="text-[36px] leading-[1.02] text-camp-ink sm:text-[44px]">
+          Nouvelle partie
         </h1>
         <p className="mt-3 text-[15px] text-camp-bark">Un nom, une formule, un budget. Tu invites ta gang juste après.</p>
       </div>
-      <motion.form
+      <form
         onSubmit={handleSubmit}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
         className="card-sign mx-auto w-full max-w-2xl p-5 sm:p-9"
         noValidate
       >
@@ -159,7 +140,6 @@ export default function CreateGame() {
             <legend className="field-label">Type d’échange</legend>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2" role="radiogroup">
               {presets.map((p) => {
-                const Icon = PRESET_ICONS[p.key] ?? Gift;
                 const active = preset === p.key;
                 return (
                   <button
@@ -171,16 +151,15 @@ export default function CreateGame() {
                     className={optionClass(active)}
                     disabled={submitting}
                   >
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-camp-ember-dark" strokeWidth={1.75} />
                     <span className="min-w-0 flex-1">
                       <span className="flex items-center gap-1.5 font-semibold text-camp-ink">
                         {p.label}
                         {active && <Check className="h-4 w-4 text-camp-pine" />}
                       </span>
                       <span className="block text-xs text-camp-bark">{p.description}</span>
-                      <span className="mt-1.5 block font-mono text-[10.5px] uppercase tracking-[0.08em] text-camp-bark/80">
+                      <span className="mt-1.5 block text-[12.5px] font-medium text-camp-ink/80">
                         {p.recurrence === 'monthly' ? 'Nouveau tirage chaque mois' : weeksLabel(p.numberOfWeeks)}
-                        {p.budgetHint ? ` · ${p.budgetHint}` : ''}
+                        {p.budgetHint ? `, budget ${p.budgetHint}` : ''}
                       </span>
                     </span>
                   </button>
@@ -194,7 +173,6 @@ export default function CreateGame() {
                 className={optionClass(isCustom)}
                 disabled={submitting}
               >
-                <SlidersHorizontal className="mt-0.5 h-5 w-5 shrink-0 text-camp-ember-dark" strokeWidth={1.75} />
                 <span className="min-w-0 flex-1">
                   <span className="flex items-center gap-1.5 font-semibold text-camp-ink">
                     Personnaliser
@@ -208,7 +186,7 @@ export default function CreateGame() {
           </fieldset>
 
           {isCustom && (
-            <div className="space-y-5 rounded-2xl border border-dashed border-camp-ink/15 p-4">
+            <div className="space-y-5 rounded-md border border-dashed border-camp-ink/15 p-4">
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label htmlFor="weeks" className="field-label">Durée (semaines)</label>
@@ -294,7 +272,7 @@ export default function CreateGame() {
             {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Créer la partie'}
           </button>
         </div>
-      </motion.form>
+      </form>
 
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
     </div>

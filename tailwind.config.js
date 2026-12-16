@@ -5,32 +5,34 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        display: ['"Fraunces Variable"', 'Fraunces', 'ui-serif', 'Georgia', 'serif'],
-        hand: ['"Fraunces Variable"', 'Fraunces', 'ui-serif', 'Georgia', 'serif'],
-        body: ['"Figtree Variable"', 'Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        sans: ['"Figtree Variable"', 'Figtree', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        // Archivo partout (largeur variable pour les titres), écriture au stylo pour les noms pigés.
+        display: ['"Archivo Variable"', 'Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['"Archivo Variable"', 'Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        sans: ['"Archivo Variable"', 'Archivo', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        hand: ['"Reenie Beanie"', 'cursive'],
         mono: ['"JetBrains Mono Variable"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
-        // ── Palette « Veillée » : papier, forêt de nuit, braise ──
+        // ── Palette « La pige » : papier blanc, encre, tuque rouge, ruban jaune ──
+        // (noms de classes camp-* gardés pour ne pas toucher toutes les pages)
         camp: {
-          pine: '#234237',
-          'pine-dark': '#142a23',
-          'pine-light': '#31594b',
-          night: '#0f1f1a',
-          moss: '#8aa68e',
-          cream: '#f3ede1',
-          paper: '#fbf8f2',
-          sand: '#e9e0ce',
-          'sand-dark': '#d9ccb2',
-          ember: '#dd5a2a',
-          'ember-dark': '#b8441a',
-          lake: '#2e6782',
-          'lake-dark': '#214e63',
-          bark: '#5b4e40',
-          sun: '#e9ae3b',
-          berry: '#a1323f',
-          ink: '#1c1a17',
+          pine: '#17191d',
+          'pine-dark': '#0e0f12',
+          'pine-light': '#3b3f46',
+          night: '#121418',
+          moss: '#9aa09b',
+          cream: '#f2f3f1',
+          paper: '#ffffff',
+          sand: '#e6e8e4',
+          'sand-dark': '#d3d6d1',
+          ember: '#d4202c',
+          'ember-dark': '#a8131e',
+          lake: '#2541b2',
+          'lake-dark': '#1a2f85',
+          bark: '#575b62',
+          sun: '#f6c624',
+          berry: '#a3122a',
+          ink: '#17191d',
         },
         // ── Tokens sémantiques (conservés pour compat shadcn) ───
         background: 'hsl(var(--background))',
@@ -65,23 +67,25 @@ export default {
       },
       fontWeight: {
         // Les titres en font-black passent à un demi-gras éditorial.
-        black: '620',
+        black: '800',
       },
       letterSpacing: {
-        eyebrow: '0.14em',
+        eyebrow: '0.02em',
       },
       borderRadius: {
-        '3xl': '1.25rem',
-        '2xl': '0.95rem',
+        '3xl': '0.75rem',
+        '2xl': '0.5rem',
+        xl: '0.375rem',
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        badge: '0 1px 0 rgba(28, 26, 23, 0.04), 0 18px 40px -28px rgba(28, 26, 23, 0.45)',
-        sign: 'inset 0 -2px 0 rgba(0, 0, 0, 0.22), 0 10px 22px -14px rgba(20, 42, 35, 0.7)',
-        'sign-sm': 'inset 0 -1px 0 rgba(0, 0, 0, 0.2)',
-        lift: '0 1px 0 rgba(28, 26, 23, 0.05), 0 30px 60px -30px rgba(15, 31, 26, 0.55)',
+        badge: '0 1px 0 rgba(23, 25, 29, 0.06)',
+        sign: 'none',
+        'sign-sm': 'none',
+        lift: '0 2px 0 rgba(23, 25, 29, 0.9)',
+        slip: '0 1px 1px rgba(23, 25, 29, 0.08), 0 6px 14px -8px rgba(23, 25, 29, 0.35)',
       },
       keyframes: {
         sway: {

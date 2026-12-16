@@ -5,7 +5,7 @@ import { toast, ToastContainer } from 'react-toastify';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Mail, Lock, User, Loader2, Tent } from 'lucide-react';
 import { ApiError } from '@/api/client';
-import { CampScene, ScratchTicket } from '@/components/visuals/CampVisuals';
+import { PaperSlip } from '@/components/visuals/CampVisuals';
 import 'react-toastify/dist/ReactToastify.css';
 
 export default function AuthPage() {
@@ -69,33 +69,25 @@ export default function AuthPage() {
 
   return (
     <div className="grid min-h-[calc(100vh-4rem)] lg:grid-cols-[1.05fr_1fr]">
-      {/* Panneau de veillée (ordi seulement) */}
-      <aside className="relative hidden overflow-hidden bg-camp-night bg-stars text-camp-cream lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-14">
+      {/* Panneau de la pige (ordi seulement) */}
+      <aside className="relative hidden overflow-hidden bg-camp-ember text-white lg:flex lg:flex-col lg:justify-between lg:px-14 lg:py-14">
         <div>
-          <p className="eyebrow !text-camp-sun">Échange de cadeaux anonyme</p>
-          <h2 className="mt-5 max-w-md font-display text-[44px] font-medium leading-[1.04] tracking-tight">
-            Le nom reste caché <em className="text-camp-sun">jusqu’au bout.</em>
+          <h2 className="wide max-w-md text-[46px] leading-[1]">
+            Personne ne voit le nom que tu as pigé.
           </h2>
-          <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-camp-cream/70">
-            Tirage secret, listes de souhaits, indices anonymes et rappels. Ta gang s’occupe juste des cadeaux.
+          <p className="mt-5 max-w-sm text-[16px] leading-relaxed text-white/85">
+            Le tirage, les listes de souhaits, les indices et les rappels sont dans l’app. Ta gang s’occupe juste des cadeaux.
           </p>
         </div>
-        <div className="relative z-10 mt-10 flex justify-center pb-16">
-          <ScratchTicket className="-rotate-3 shadow-lift" />
+        <div className="relative mt-10 flex justify-center">
+          <PaperSlip className="-rotate-3" name="Mathieu" likes="Café, BD, plantes" avoid="Chandelles" budget="40 $" />
         </div>
-        <CampScene tone="night" className="pointer-events-none absolute bottom-0 left-0 h-28 w-full" />
       </aside>
 
       <div className="flex items-start justify-center px-5 pb-16 pt-10 sm:items-center sm:pt-12">
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-        className="w-full max-w-[420px]"
-      >
+      <div className="w-full max-w-[420px]">
         <div className="mb-8">
-          <p className="eyebrow">{isLogin ? 'Bon retour' : 'Bienvenue'}</p>
-          <h1 className="mt-3 font-display text-[34px] font-medium leading-[1.08] tracking-tight text-camp-ink sm:text-[40px]">
+          <h1 className="text-[32px] leading-[1.05] text-camp-ink sm:text-[38px]">
             {isLogin ? 'Connecte-toi à ton échange.' : 'Crée ton compte en 30 secondes.'}
           </h1>
         </div>
@@ -255,7 +247,7 @@ export default function AuthPage() {
             </p>
           )}
         </form>
-      </motion.div>
+      </div>
       <ToastContainer position="top-center" autoClose={3500} theme="colored" />
       </div>
     </div>
