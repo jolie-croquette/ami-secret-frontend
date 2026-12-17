@@ -3,41 +3,41 @@ import type fr from '../fr/landing';
 
 const landing: Translation<typeof fr> = {
   hero: {
-    title: 'Organize your gift exchange online, for free.',
-    body: 'Draw names online, set exclusions and let everyone fill in a wish list. Participants join with a link and their first name, no account needed. Free, with no ads.',
+    title: 'Draw names online. Your guests don’t need an account.',
+    body: 'Send the link to your group. Everyone enters their first name and fills in a wish list, then you start the draw, which follows your exclusions. Kidonne is free, with no ads.',
     ctaSignup: 'Start an exchange',
     ctaGames: 'Open my games',
     ctaCode: 'I got a code',
   },
   timeline: {
-    title: 'How it works',
+    title: 'From invite to gift day',
     occasions:
       'For a family Christmas, an office party, Valentine’s Day, a camp or a group of friends.',
     steps: {
       create: {
-        date: '1. Create the exchange',
+        date: 'Create the exchange',
         text: 'Name your exchange, pick the date and budget, then share the invite link.',
       },
       fill: {
-        date: '2. Everyone joins',
+        date: 'Everyone joins',
         text: 'Participants enter their first name, fill in their wish list and note what they don’t like. You add exclusions, such as couples.',
       },
       draw: {
-        date: '3. Draw names',
+        date: 'Draw names',
         text: 'Everyone privately sees who they’re giving a gift to, and can message that person anonymously.',
       },
       day: {
-        date: '4. Gift day',
+        date: 'Gift day',
         text: 'A reminder goes out on the day. After the reveal, everyone can share an image of their Secret Santa match.',
       },
     },
   },
   tour: {
-    title: 'No app to download. It all works from a link.',
+    title: 'It all happens in the browser, with no app to download.',
     shots: {
       dashboard: {
         alt: 'The list of your current games',
-        caption: 'All your exchanges in one place: family, friends, work.',
+        caption: 'The list of exchanges you’re part of.',
       },
       lobby: {
         alt: 'The person you’re spoiling and what they like',
@@ -50,7 +50,7 @@ const landing: Translation<typeof fr> = {
     },
   },
   formulas: {
-    title: 'A format for every occasion',
+    title: 'Choose how often names are drawn',
     body: 'Every format is free. Your group sets the gift budget.',
     colName: 'Format',
     colHow: 'How it works',
@@ -63,7 +63,7 @@ const landing: Translation<typeof fr> = {
       weeks: {
         name: 'Several weeks',
         rythme: 'A small gift every week, for as long as you want',
-        note: 'Ideal for camps: kids draw with a printed ticket and its QR code, no email needed.',
+        note: 'For camps: kids draw with a printed ticket and its QR code, no email needed.',
       },
       monthly: {
         name: 'Ongoing group',
@@ -73,12 +73,12 @@ const landing: Translation<typeof fr> = {
       custom: {
         name: 'Your format',
         rythme: 'You pick how long it runs and when reminders go out',
-        note: 'For exchanges that don’t fit the usual mold.',
+        note: 'When none of the other formats fits.',
       },
     },
   },
   features: {
-    title: 'Everything you need for a successful exchange',
+    title: 'Included in every exchange',
     items: {
       rules: {
         title: 'Exclusions',
@@ -101,7 +101,7 @@ const landing: Translation<typeof fr> = {
       'Your data stays private. It’s never sold, and you can ask us to delete it at any time, as Québec’s Law 25 provides.',
   },
   finalCta: {
-    title: 'Set up your gift exchange in minutes.',
+    title: 'Create your exchange and send the link to your group.',
   },
   newName: {
     back: 'Back',

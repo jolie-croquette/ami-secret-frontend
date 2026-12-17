@@ -1,41 +1,41 @@
 /** Page d'accueil publique (promotion de l'app). */
 const landing = {
   hero: {
-    title: 'Organise ton échange de cadeaux en ligne, gratuitement.',
-    body: 'Fais la pige en ligne, ajoute tes exclusions et laisse chacun remplir sa liste de souhaits. Tes participants se joignent avec un lien et leur prénom, sans créer de compte. Gratuit et sans publicité.',
+    title: 'Fais ta pige en ligne. Tes invités n’ont pas besoin de compte.',
+    body: 'Envoie le lien à ton groupe. Chacun entre son prénom et remplit sa liste de souhaits, puis tu lances le tirage, qui respecte tes exclusions. L’app est gratuite et sans publicité.',
     ctaSignup: 'Créer un échange',
     ctaGames: 'Ouvrir mes parties',
     ctaCode: 'J’ai reçu un code',
   },
   timeline: {
-    title: 'Comment ça marche',
+    title: 'De l’invitation au jour de l’échange',
     occasions:
       'Pour Noël en famille, un party de bureau, la Saint-Valentin, un camp ou un groupe d’amis.',
     steps: {
       create: {
-        date: '1. Crée l’échange',
+        date: 'Crée l’échange',
         text: 'Donne un nom à ton échange, choisis la date et le budget, puis partage le lien d’invitation.',
       },
       fill: {
-        date: '2. Chacun s’inscrit',
+        date: 'Chacun s’inscrit',
         text: 'Les participants entrent leur prénom, remplissent leur liste de souhaits et indiquent ce qu’ils n’aiment pas. Tu ajoutes les exclusions, comme les couples.',
       },
       draw: {
-        date: '3. Lance la pige',
+        date: 'Lance la pige',
         text: 'Chacun découvre en privé la personne à qui il offre un cadeau et peut lui écrire de façon anonyme.',
       },
       day: {
-        date: '4. Le jour de l’échange',
+        date: 'Le jour de l’échange',
         text: 'Un rappel est envoyé le jour même. Après la révélation, chacun peut partager une image de son ami secret.',
       },
     },
   },
   tour: {
-    title: 'Aucune application à télécharger. Tout fonctionne avec un lien.',
+    title: 'Tout se fait dans le navigateur, sans app à télécharger.',
     shots: {
       dashboard: {
         alt: 'La liste de tes parties en cours',
-        caption: 'Toutes tes parties au même endroit : famille, amis, bureau.',
+        caption: 'La liste des échanges auxquels tu participes.',
       },
       lobby: {
         alt: 'La personne que tu gâtes et ses goûts',
@@ -48,7 +48,7 @@ const landing = {
     },
   },
   formulas: {
-    title: 'Une formule pour chaque occasion',
+    title: 'Choisis le rythme de ta pige',
     body: 'Toutes les formules sont gratuites. Le budget des cadeaux, c’est ton groupe qui le fixe.',
     colName: 'Formule',
     colHow: 'Fonctionnement',
@@ -61,7 +61,7 @@ const landing = {
       weeks: {
         name: 'Plusieurs semaines',
         rythme: 'Un petit cadeau par semaine, aussi longtemps que tu veux',
-        note: 'Idéal pour les camps : les jeunes pigent avec un billet imprimé et son code QR, sans courriel.',
+        note: 'Pour les camps : les jeunes pigent avec un billet imprimé et son code QR, sans courriel.',
       },
       monthly: {
         name: 'Groupe permanent',
@@ -71,12 +71,12 @@ const landing = {
       custom: {
         name: 'Ta formule',
         rythme: 'Tu choisis la durée et le moment des rappels',
-        note: 'Pour les échanges qui sortent de l’ordinaire.',
+        note: 'Quand aucune des autres formules ne convient.',
       },
     },
   },
   features: {
-    title: 'Tout ce qu’il faut pour un échange réussi',
+    title: 'Inclus dans chaque échange',
     items: {
       rules: {
         title: 'Exclusions',
@@ -99,7 +99,7 @@ const landing = {
       'Tes données restent privées. Elles ne sont jamais vendues et tu peux demander leur suppression en tout temps, conformément à la Loi 25.',
   },
   finalCta: {
-    title: 'Crée ton échange de cadeaux en quelques minutes.',
+    title: 'Crée ton échange et envoie le lien à ton groupe.',
   },
   newName: {
     back: 'Retour',
