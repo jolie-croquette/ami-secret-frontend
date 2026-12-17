@@ -291,7 +291,7 @@ const lobby: Translation<typeof fr> = {
     hint: 'Scratch here',
     reveal: 'Reveal',
   },
-  share: {
+  shareReveal: {
     button: 'Share my reveal',
     title: 'It was me, your Secret Santa!',
     forLine: 'For {{name}}',

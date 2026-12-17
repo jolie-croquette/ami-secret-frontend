@@ -123,7 +123,7 @@ async function drawStory(opts: { title: string; forLine: string; footer: string;
  * avec la photo du cadeau, à partager ou à télécharger après la révélation.
  */
 export default function ShareReveal({ targetName, photoUrl, gameName }: Props) {
-  const { t } = useTranslation('lobby', { keyPrefix: 'share' });
+  const { t } = useTranslation('lobby', { keyPrefix: 'shareReveal' });
   const [busy, setBusy] = useState(false);
 
   const share = async () => {

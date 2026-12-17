@@ -291,7 +291,7 @@ const lobby = {
     hint: 'Gratte ici',
     reveal: 'Révéler',
   },
-  share: {
+  shareReveal: {
     button: 'Partager ma révélation',
     title: 'C’était moi ton ami secret !',
     forLine: 'Pour {{name}}',
