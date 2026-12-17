@@ -107,7 +107,7 @@ export default function DirectionA() {
     : 'Date à choisir';
 
   return (
-    <div style={{ fontFamily: FONT, background: current.bg, color: current.ink, transition: 'background-color .45s ease' }} className="min-h-screen">
+    <div style={{ fontFamily: FONT, background: current.bg, color: current.ink, transition: 'background-color .45s ease' }} className="design-root min-h-screen">
       {/* barre */}
       <header className="flex items-center justify-between px-5 md:px-12 py-5">
         <span className="text-[26px] font-extrabold tracking-[-0.03em]">kidonne</span>
@@ -129,7 +129,7 @@ export default function DirectionA() {
               onChange={(e) => setName(e.target.value)}
               placeholder={current.placeholder}
               maxLength={40}
-              className="w-full bg-transparent outline-none font-extrabold tracking-[-0.045em] leading-[0.95] text-[54px] md:text-[104px] placeholder:opacity-40"
+              className="w-full bg-transparent outline-none font-extrabold tracking-[-0.045em] leading-[0.95] text-[54px] md:text-[104px] placeholder:opacity-60"
               style={{ color: current.ink, caretColor: current.ink }}
             />
           </label>
@@ -216,7 +216,7 @@ export default function DirectionA() {
             <div className="mt-6 grid grid-cols-2 gap-3 text-[15px]">
               <div className="rounded-2xl px-4 py-3" style={{ background: 'rgba(255,255,255,.12)' }}>
                 <div className="opacity-70">Quand</div>
-                <div className="font-semibold capitalize">{dateLabel}</div>
+                <div className="font-semibold first-letter:uppercase">{dateLabel}</div>
               </div>
               <div className="rounded-2xl px-4 py-3" style={{ background: 'rgba(255,255,255,.12)' }}>
                 <div className="opacity-70">Budget</div>

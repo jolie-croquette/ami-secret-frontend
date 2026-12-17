@@ -59,6 +59,13 @@
     text-wrap: pretty;
   }
 
+  /* Revue design v3 : chaque direction choisit sa propre police de titres. */
+  .design-root :where(h1, h2, h3, h4) {
+    font-family: inherit;
+    font-variation-settings: normal;
+    letter-spacing: normal;
+  }
+
   ::selection {
     background: rgba(246, 198, 36, 0.55);
   }

@@ -108,7 +108,7 @@ export default function DirectionC() {
   useThemeColor(BG);
 
   return (
-    <div style={{ fontFamily: SANS, background: BG, color: INK }} className="min-h-screen">
+    <div style={{ fontFamily: SANS, background: BG, color: INK }} className="design-root min-h-screen">
       {/* barre */}
       <header className="flex items-baseline justify-between px-5 md:px-10 pt-6 pb-4 border-b" style={{ borderColor: '#bdbcb7' }}>
         <span className="text-[28px] md:text-[32px] font-light tracking-[-0.02em]">kidonne</span>

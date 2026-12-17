@@ -57,7 +57,7 @@ export default function DirectionB() {
   };
 
   return (
-    <div style={{ fontFamily: HELV, background: '#000', color: '#fff' }} className="min-h-screen overflow-x-hidden">
+    <div style={{ fontFamily: HELV, background: '#000', color: '#fff' }} className="design-root min-h-screen overflow-x-hidden">
       {/* barre */}
       <header className="flex items-center justify-between px-5 md:px-10 py-5 text-[15px] font-bold">
         <span className="text-2xl tracking-tight">Kidonne.</span>
