@@ -60,6 +60,8 @@ const games = {
     recapTitle: 'Comment ça va se passer',
     steps: {
       invite: 'Tu invites ta gang par courriel ou avec un lien. Chacun peut remplir sa liste de cadeaux.',
+      inviteCamp: 'Tu entres les prénoms des jeunes et tu imprimes un billet par jeune, avec un code QR.',
+      exclusionsCamp: 'Avant le tirage, tu peux dire qui ne doit pas se piger entre eux (frères et sœurs, meilleurs amis).',
       exclusions: 'Avant le tirage, tu peux dire qui ne doit pas se piger entre eux (un couple, des colocs).',
       draw: 'Tu lances le tirage : chaque personne pige quelqu’un d’autre, en secret.',
       noRepeat: ' Personne ne retombe sur la même personne qu’aux tirages d’avant.',
