@@ -5,10 +5,10 @@ const seo = {
   home: {
     title: 'Kidonne : échange de cadeaux anonyme entre amis, en famille ou au travail',
     description:
-      "Kidonne, anciennement Ami Secret. Organise ton échange de cadeaux anonyme en 2 minutes : tirage au sort secret, listes de souhaits, messages anonymes, photos et rappels. Gratuit, en français, entre amis, en famille, au bureau ou à l'école.",
-    ogTitle: 'Kidonne : échange de cadeaux anonyme, sans casse-tête',
+      'Kidonne (anciennement Ami Secret) : fais la pige de ton échange de cadeaux en ligne. Exclusions, listes de souhaits, messages anonymes et rappels. Gratuit, sans publicité et sans compte obligatoire.',
+    ogTitle: 'Kidonne : organise ton échange de cadeaux en ligne',
     ogDescription:
-      'Tirage secret, listes de souhaits, messages anonymes, photos et rappels : tout pour un échange de cadeaux mémorable. Gratuit et en français.',
+      'Fais la pige en ligne, avec exclusions, listes de souhaits et messages anonymes. Gratuit et sans publicité.',
   },
   login: {
     title: 'Connexion ou inscription | Kidonne',
