@@ -62,6 +62,8 @@ const games: Translation<typeof fr> = {
     recapTitle: 'How it’s going to work',
     steps: {
       invite: 'You invite your crew by email or with a link. Everyone can fill in their wishlist.',
+      inviteCamp: 'You enter the kids’ first names and print one ticket per kid, with a QR code.',
+      exclusionsCamp: 'Before the draw, you can say who shouldn’t draw each other (siblings, best friends).',
       exclusions: 'Before the draw, you can say who shouldn’t draw each other (a couple, roommates).',
       draw: 'You run the draw: everyone secretly gets someone else.',
       noRepeat: ' Nobody gets the same person as in previous draws.',

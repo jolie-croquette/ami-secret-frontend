@@ -151,8 +151,8 @@ export default function CreateGame() {
 
   // Les règles du jeu en mots simples, d'après les réglages actuels.
   const steps: string[] = [
-    t('steps.invite'),
-    t('steps.exclusions'),
+    preset === CAMP_PRESET ? t('steps.inviteCamp') : t('steps.invite'),
+    preset === CAMP_PRESET ? t('steps.exclusionsCamp') : t('steps.exclusions'),
     `${t('steps.draw')}${avoidRepeat ? t('steps.noRepeat') : ''}`,
     monthly
       ? `${t('steps.monthly')}${reminderText}`
