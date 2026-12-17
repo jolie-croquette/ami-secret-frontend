@@ -23,7 +23,8 @@ export default function CompleteProfileModal() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
-  const open = Boolean(user) && !hasCompleteIdentity(user);
+  // Un joueur sans compte (juste un prénom) n'a pas de nom de famille à donner.
+  const open = Boolean(user) && !user?.isGuest && !hasCompleteIdentity(user);
 
   useEffect(() => {
     if (!open || !user) return;

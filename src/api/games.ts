@@ -10,6 +10,7 @@ import type {
   InviteResult,
   DrawResult,
   RecurrenceFrequency,
+  GameTickets,
 } from './types';
 
 export interface CreateGamePayload {
@@ -24,6 +25,10 @@ export interface CreateGamePayload {
   recurrence?: RecurrenceFrequency;
   /** Ignoré par le serveur : les autres rejoignent avec le code ou le lien. */
   players?: string[];
+  /** Mode camp : l'animateur pige-t-il aussi ? */
+  organizerPlays?: boolean;
+  /** Accepte qu'on rejoigne avec juste un prénom. */
+  allowGuests?: boolean;
 }
 
 export interface UpdateGameBody {
@@ -56,6 +61,32 @@ export const gamesApi = {
 
   removeAdmin: (gameId: string, userId: string) =>
     api.post<{ adminIds: string[] }>(`/game/${gameId}/admin/remove/${userId}`),
+
+  /** Rejoindre avec juste un prénom (sans compte). */
+  guestJoin: (code: string, firstName: string, locale?: 'fr' | 'en') =>
+    api.post<{ _id: string; code: string; guest: true; accessLink: string }>(`/game/${code}/guest-join`, {
+      firstName,
+      locale,
+    }),
+
+  /** Mode camp : l'animateur ajoute des jeunes par leur prénom. */
+  addRoster: (gameId: string, names: string[]) =>
+    api.post<{ added: { _id: string; name: string }[]; count: number }>(`/game/${gameId}/roster`, { names }),
+
+  /** Billets à imprimer (avec la personne pigée si `withTargets`). */
+  tickets: (gameId: string, withTargets = false) =>
+    api.get<GameTickets>(`/game/${gameId}/tickets${withTargets ? '?withTargets=1' : ''}`),
+
+  /** Annule tous les billets imprimés (nouveaux liens). */
+  resetTickets: (gameId: string) => api.post<{ reset: number }>(`/game/${gameId}/tickets/reset`),
+
+  /** L'organisateur pige aussi, ou anime seulement (avant le tirage). */
+  setOrganizerPlays: (gameId: string, plays: boolean) =>
+    api.put<{ plays: boolean; count: number }>(`/game/${gameId}/organizer`, { plays }),
+
+  /** Accepter ou non les joueurs sans compte. */
+  setAllowGuests: (gameId: string, allowGuests: boolean) =>
+    api.put<{ allowGuests: boolean }>(`/game/${gameId}/guests`, { allowGuests }),
 
   join: (code: string) => api.post<{ _id: string; code: string }>('/game/join', { code }),
 

@@ -5,7 +5,11 @@ import { Navigate } from '@/i18n/router';
 import { stripLang } from '@/i18n/lang';
 import { clearNext, peekNext, rememberNext } from '@/lib/next';
 
-export default function RequireAuth({ children }: { children: React.ReactElement }) {
+/**
+ * `optional` : page ouverte sans compte (ex. rejoindre avec juste un prénom). Un compte
+ * connecté suit quand même les règles habituelles (profil à compléter).
+ */
+export default function RequireAuth({ children, optional = false }: { children: React.ReactElement; optional?: boolean }) {
   const auth = useContext(AuthContext);
   const location = useLocation();
   const here = `${location.pathname}${location.search}`;
@@ -17,6 +21,7 @@ export default function RequireAuth({ children }: { children: React.ReactElement
   }, [user?.onBoarded, here]);
 
   if (!user) {
+    if (optional) return children;
     // On garde la page demandée (ex. /game/join?code=…) pour y revenir après la connexion.
     rememberNext(here);
     return <Navigate to="/login" replace />;

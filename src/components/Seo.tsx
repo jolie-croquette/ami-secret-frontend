@@ -12,6 +12,7 @@ const PUBLIC_PAGES = {
   '/terms': 'terms',
   '/privacy': 'privacy',
   '/nouveau-nom': 'newName',
+  '/saint-valentin': 'valentine',
 } as const;
 type PublicPath = keyof typeof PUBLIC_PAGES;
 
