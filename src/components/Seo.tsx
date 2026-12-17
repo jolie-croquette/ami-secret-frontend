@@ -2,19 +2,8 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { localizePath, stripLang } from '@/i18n/lang';
-
-const SITE = 'https://amisecret.xyz';
-
-/** Pages publiques indexables : elles ont leur propre titre et leurs alternatives FR/EN. */
-const PUBLIC_PAGES = {
-  '/': 'home',
-  '/login': 'login',
-  '/terms': 'terms',
-  '/privacy': 'privacy',
-  '/nouveau-nom': 'newName',
-  '/saint-valentin': 'valentine',
-} as const;
-type PublicPath = keyof typeof PUBLIC_PAGES;
+import { SITE_URL as SITE } from '@/lib/site';
+import { PUBLIC_PAGES, isPublicPath } from '@/seo/pages';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -44,12 +33,15 @@ export default function Seo() {
   const { t, i18n } = useTranslation('seo');
   const { pathname } = useLocation();
   const bare = stripLang(pathname);
-  const page = bare in PUBLIC_PAGES ? PUBLIC_PAGES[bare as PublicPath] : null;
+  const page = isPublicPath(bare) ? PUBLIC_PAGES[bare] : null;
   const lang = i18n.language === 'en' ? 'en' : 'fr';
 
   useEffect(() => {
     if (!page) {
+      // Pages privées, liens perso et 404 : le serveur répond 200 à toutes les
+      // URL (app à page unique), donc on dit à Google de ne pas les garder.
       document.title = t('app.title');
+      setMeta('name', 'robots', 'noindex, follow');
       return;
     }
 
@@ -60,6 +52,7 @@ export default function Seo() {
     const url = `${SITE}${localizePath(bare, lang)}`;
 
     document.title = title;
+    setMeta('name', 'robots', 'index, follow');
     setMeta('name', 'description', description);
     setMeta('property', 'og:title', ogTitle);
     setMeta('property', 'og:description', ogDescription);
