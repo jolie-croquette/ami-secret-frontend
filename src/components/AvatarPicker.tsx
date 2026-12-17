@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Camera, Loader2, Minus, Plus, Trash2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 /** Côté de la zone de cadrage à l'écran (px) et de l'image envoyée (px). */
 const VIEW = 256;
@@ -47,6 +48,7 @@ export default function AvatarPicker({
   onSave: (image: Blob) => Promise<void>;
   onRemove: () => Promise<void>;
 }) {
+  const { t } = useTranslation('components', { keyPrefix: 'avatar' });
   const inputRef = useRef<HTMLInputElement>(null);
   const [img, setImg] = useState<HTMLImageElement | null>(null);
   const [frame, setFrame] = useState<Frame>({ zoom: 1, left: 0, top: 0 });
@@ -71,11 +73,11 @@ export default function AvatarPicker({
     setError(null);
     if (!file) return;
     if (!ACCEPTED.includes(file.type)) {
-      setError('Choisis une photo en JPEG, PNG ou WebP.');
+      setError(t('badType'));
       return;
     }
     if (file.size > MAX_SOURCE_BYTES) {
-      setError('Cette photo est trop lourde (15 Mo max.).');
+      setError(t('tooBig'));
       return;
     }
     const url = URL.createObjectURL(file);
@@ -90,7 +92,7 @@ export default function AvatarPicker({
     };
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      setError('Impossible de lire cette image.');
+      setError(t('unreadable'));
     };
     image.src = url;
   };
@@ -116,7 +118,7 @@ export default function AvatarPicker({
       canvas.width = OUTPUT;
       canvas.height = OUTPUT;
       const ctx = canvas.getContext('2d');
-      if (!ctx) throw new Error('Recadrage impossible sur ce navigateur.');
+      if (!ctx) throw new Error(t('cropUnsupported'));
       const k = OUTPUT / VIEW;
       const w = img.naturalWidth * baseScale(img) * frame.zoom;
       const h = img.naturalHeight * baseScale(img) * frame.zoom;
@@ -125,11 +127,11 @@ export default function AvatarPicker({
       ctx.imageSmoothingQuality = 'high';
       ctx.drawImage(img, frame.left * k, frame.top * k, w * k, h * k);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/jpeg', 0.86));
-      if (!blob) throw new Error('Recadrage impossible sur ce navigateur.');
+      if (!blob) throw new Error(t('cropUnsupported'));
       await onSave(blob);
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Envoi impossible.');
+      setError(err instanceof Error ? err.message : t('saveError'));
     } finally {
       setBusy(null);
     }
@@ -141,7 +143,7 @@ export default function AvatarPicker({
       await onRemove();
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Suppression impossible.');
+      setError(err instanceof Error ? err.message : t('removeError'));
     } finally {
       setBusy(null);
     }
@@ -174,16 +176,16 @@ export default function AvatarPicker({
               type="button"
               onClick={onClose}
               disabled={!!busy}
-              aria-label="Fermer"
+              aria-label={t('close')}
               className="absolute right-4 top-4 text-camp-bark/50 transition hover:text-camp-ink"
             >
               <X className="h-5 w-5" />
             </button>
             <h2 id="avatar-picker-title" className="mb-1 font-display text-xl font-semibold text-camp-ink">
-              Ma photo de profil
+              {t('title')}
             </h2>
             <p className="mb-4 text-sm text-camp-bark">
-              Elle s’affiche à côté de ton nom dans tes parties. Jamais dans les messages anonymes.
+              {t('intro')}
             </p>
 
             <input
@@ -205,7 +207,7 @@ export default function AvatarPicker({
                   style={{ width: VIEW, height: VIEW }}
                   tabIndex={0}
                   role="img"
-                  aria-label="Aperçu : glisse pour placer la photo, ou utilise les flèches du clavier"
+                  aria-label={t('previewLabel')}
                   onPointerDown={(e) => {
                     (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
                     drag.current = { x: e.clientX, y: e.clientY, left: frame.left, top: frame.top };
@@ -241,7 +243,7 @@ export default function AvatarPicker({
                   />
                 </div>
                 <div className="flex w-full items-center gap-3">
-                  <button type="button" className="icon-btn !h-8 !w-8" aria-label="Dézoomer" onClick={() => setZoom(Math.max(1, frame.zoom - 0.25))}>
+                  <button type="button" className="icon-btn !h-8 !w-8" aria-label={t('zoomOut')} onClick={() => setZoom(Math.max(1, frame.zoom - 0.25))}>
                     <Minus className="h-4 w-4" />
                   </button>
                   <input
@@ -251,20 +253,20 @@ export default function AvatarPicker({
                     step={0.01}
                     value={frame.zoom}
                     onChange={(e) => setZoom(Number(e.target.value))}
-                    aria-label="Zoom"
+                    aria-label={t('zoom')}
                     className="flex-1 accent-camp-ember"
                   />
-                  <button type="button" className="icon-btn !h-8 !w-8" aria-label="Zoomer" onClick={() => setZoom(Math.min(3, frame.zoom + 0.25))}>
+                  <button type="button" className="icon-btn !h-8 !w-8" aria-label={t('zoomIn')} onClick={() => setZoom(Math.min(3, frame.zoom + 0.25))}>
                     <Plus className="h-4 w-4" />
                   </button>
                 </div>
-                <p className="text-xs text-camp-bark">Glisse la photo pour la placer dans le cercle.</p>
+                <p className="text-xs text-camp-bark">{t('dragHint')}</p>
                 <div className="flex w-full flex-col-reverse gap-2 sm:flex-row">
                   <button type="button" className="btn-ghost flex-1" onClick={() => inputRef.current?.click()} disabled={!!busy}>
-                    Autre photo
+                    {t('other')}
                   </button>
                   <button type="button" className="btn-primary flex-1" onClick={() => void save()} disabled={!!busy}>
-                    {busy === 'save' ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Enregistrer'}
+                    {busy === 'save' ? <Loader2 className="h-5 w-5 animate-spin" /> : t('save')}
                   </button>
                 </div>
               </div>
@@ -276,13 +278,13 @@ export default function AvatarPicker({
                   onClick={() => inputRef.current?.click()}
                 >
                   <Camera className="h-8 w-8" />
-                  <span className="font-semibold">Choisir une photo</span>
-                  <span className="text-xs">JPEG, PNG ou WebP</span>
+                  <span className="font-semibold">{t('choose')}</span>
+                  <span className="text-xs">{t('formats')}</span>
                 </button>
                 {hasPhoto && (
                   <button type="button" className="btn-ghost text-camp-berry" onClick={() => void remove()} disabled={!!busy}>
                     {busy === 'remove' ? <Loader2 className="h-5 w-5 animate-spin" /> : <Trash2 className="h-4 w-4" />}
-                    Retirer ma photo
+                    {t('remove')}
                   </button>
                 )}
               </div>

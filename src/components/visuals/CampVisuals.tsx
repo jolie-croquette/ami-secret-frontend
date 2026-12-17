@@ -4,6 +4,7 @@
  * Dessiné à la main en SVG et en CSS : aucune image externe, aucun emoji.
  */
 import type { SVGProps } from 'react';
+import { useTranslation } from 'react-i18next';
 
 type IconProps = SVGProps<SVGSVGElement> & { title?: string };
 
@@ -109,9 +110,9 @@ export function CampScene(_props: { className?: string; tone?: string }) {
  */
 export function PaperSlip({
   name = 'Sophie',
-  likes = 'Tricot, thé chai',
-  avoid = 'Le parfum',
-  budget = '50 $',
+  likes,
+  avoid,
+  budget,
   className = '',
 }: {
   name?: string;
@@ -120,18 +121,20 @@ export function PaperSlip({
   budget?: string;
   className?: string;
 }) {
+  const { t } = useTranslation('components', { keyPrefix: 'slip' });
   return (
     <div className={`slip w-[300px] px-6 pb-6 pt-5 text-camp-ink sm:w-[340px] ${className}`}>
-      <p className="text-[14px] text-camp-bark">Tu as pigé</p>
+      <p className="text-[14px] text-camp-bark">{t('drew')}</p>
       <p className="pen mt-1 text-[64px]">{name}</p>
       <div className="perforation my-4" aria-hidden />
       <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-[14px]">
-        <dt className="text-camp-bark">Aime</dt>
-        <dd className="font-medium">{likes}</dd>
-        <dt className="text-camp-bark">Évite</dt>
-        <dd className="font-medium">{avoid}</dd>
-        <dt className="text-camp-bark">Budget</dt>
-        <dd className="font-medium">{budget}</dd>
+        <dt className="text-camp-bark">{t('likes')}</dt>
+        <dd className="font-medium">{likes ?? t('sampleLikes')}</dd>
+        <dt className="text-camp-bark">{t('avoid')}</dt>
+        <dd className="font-medium">{avoid ?? t('sampleAvoid')}</dd>
+        <dt className="text-camp-bark">{t('budget')}</dt>
+        <dd className="font-medium">{budget ?? t('sampleBudget')}</dd>
+
       </dl>
     </div>
   );

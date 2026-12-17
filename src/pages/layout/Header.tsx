@@ -1,5 +1,8 @@
 import { useContext, useRef, useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { Link } from '@/i18n/router';
+import { useNavigate } from '@/i18n/navigation';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { AuthContext } from '@/context/AuthContext';
 import { motion, AnimatePresence } from 'motion/react';
 import { UserRound, LayoutGrid, LogIn, Plus, LogOut, ChevronDown, ShieldCheck, CircleHelp } from 'lucide-react';
@@ -19,6 +22,7 @@ function capitalizeWords(s?: string) {
 }
 
 export default function Header() {
+  const { t } = useTranslation();
   const auth = useContext(AuthContext);
   const navigate = useNavigate();
 
@@ -46,48 +50,50 @@ export default function Header() {
     };
   }, []);
 
-  const userName = capitalizeWords(auth?.user?.name) || 'Mon compte';
+  const userName = capitalizeWords(auth?.user?.name) || t('nav.myAccount');
 
   const menuItems = [
-    { to: '/profile', icon: UserRound, label: 'Mon profil' },
-    { to: '/dashboard', icon: LayoutGrid, label: 'Mes parties' },
-    { to: '/game/join', icon: LogIn, label: 'Rejoindre une partie' },
-    { to: '/game/create', icon: Plus, label: 'Créer une partie' },
-    ...(auth?.isAdmin ? [{ to: '/admin', icon: ShieldCheck, label: 'Espace admin' }] : []),
+    { to: '/profile', icon: UserRound, label: t('nav.profile') },
+    { to: '/dashboard', icon: LayoutGrid, label: t('nav.games') },
+    { to: '/game/join', icon: LogIn, label: t('nav.joinGame') },
+    { to: '/game/create', icon: Plus, label: t('nav.createGame') },
+    ...(auth?.isAdmin ? [{ to: '/admin', icon: ShieldCheck, label: t('nav.admin') }] : []),
   ];
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-camp-ink/10 bg-white">
       <div className="mx-auto flex h-16 max-w-screen-xl items-center justify-between px-4 sm:px-6">
-        <Link to={auth?.user ? '/dashboard' : '/'} className="group flex items-center gap-2.5" aria-label="Kidonne, accueil">
+        <Link to={auth?.user ? '/dashboard' : '/'} className="group flex items-center gap-2.5" aria-label={t('nav.homeLabel')}>
           <LogoMark className="h-9 w-9 " />
           <span className="whitespace-nowrap font-display text-[19px] font-semibold tracking-tight text-camp-ink sm:text-[21px]">
-            Kidonne
+            {t('brand')}
           </span>
         </Link>
 
         {!auth?.user && (
           <nav className="flex items-center gap-1.5 sm:gap-3">
+            <LanguageSwitcher />
             <Link
               to="/login"
               className="whitespace-nowrap rounded-lg border border-camp-ink/15 px-3 py-2 text-sm font-semibold text-camp-ink/85 transition hover:bg-camp-ink/5 hover:text-camp-ink sm:border-transparent"
             >
-              Se connecter
+              {t('nav.login')}
             </Link>
             <Link to="/login?mode=signup" className="btn-primary hidden !px-4 !py-2.5 !text-sm sm:inline-flex">
-              Commencer
+              {t('nav.getStarted')}
             </Link>
           </nav>
         )}
 
         {auth?.user && (
           <div className="flex items-center gap-2">
+            <LanguageSwitcher className="hidden sm:inline-flex" />
             {isMobileDevice() && (
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event(OPEN_TUTORIAL_EVENT))}
-                aria-label="Aide : revoir le tutoriel"
-                title="Aide"
+                aria-label={t('nav.helpLabel')}
+                title={t('nav.help')}
                 className="icon-btn"
               >
                 <CircleHelp className="h-5 w-5" />
@@ -135,7 +141,8 @@ export default function Header() {
                     className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-camp-berry hover:bg-camp-berry/5"
                   >
                     <LogOut className="h-4 w-4" />
-                    Se déconnecter
+                    {t('nav.logout')}
+
                   </button>
                 </motion.div>
               )}

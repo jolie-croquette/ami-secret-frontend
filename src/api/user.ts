@@ -1,5 +1,6 @@
 import { api } from './client';
 import type { AuthUser, TargetPreferences, WishlistItem } from './types';
+import type { Lang } from '@/i18n/lang';
 
 export interface UpdateProfilePayload {
   firstName: string;
@@ -29,6 +30,8 @@ export const userApi = {
     return api.putForm<{ avatarUrl: string }>('/user/avatar', fd);
   },
   deleteAvatar: () => api.del<{ avatarUrl: null }>('/user/avatar'),
+  /** Langue préférée : courriels, notifications push et rappels. */
+  setLocale: (locale: Lang) => api.patch<{ locale: Lang }>('/user/locale', { locale }),
   seenUpdate: (version: string) =>
     api.patch<{ lastSeenUpdate: string }>('/user/seen-update', { version }),
 };

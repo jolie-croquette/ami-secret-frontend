@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { useNavigate } from '@/i18n/navigation';
 import { toast, ToastContainer } from 'react-toastify';
 import { KeyRound, Loader2, ArrowLeft } from 'lucide-react';
 import { gamesApi } from '@/api/games';
@@ -9,6 +11,7 @@ import 'react-toastify/dist/ReactToastify.css';
 const formatCode = (v: string) => v.replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
 
 export default function JoinGamePage() {
+  const { t } = useTranslation('games', { keyPrefix: 'join' });
   const navigate = useNavigate();
   const [search] = useSearchParams();
   // Le code peut venir de ?code=ABC123 (liens d'invitation) ou de /game/join/ABC123.
@@ -25,25 +28,25 @@ export default function JoinGamePage() {
     e.preventDefault();
     const cleaned = formatCode(code);
     if (cleaned.length < 4) {
-      toast.error('Le code doit contenir au moins 4 caractères.');
+      toast.error(t('tooShort'));
       return;
     }
 
     setLoading(true);
     try {
       await gamesApi.join(cleaned);
-      toast.success('Tu as rejoint la partie.');
+      toast.success(t('joined'));
       navigate(`/lobby/${cleaned}`);
     } catch (err) {
       if (err instanceof ApiError && err.status === 409) {
-        toast.info('Tu es déjà dans cette partie.');
+        toast.info(t('alreadyIn'));
         navigate(`/lobby/${cleaned}`);
         return;
       }
       if (err instanceof ApiError && err.status === 404) {
-        toast.error('Code invalide ou partie introuvable.');
+        toast.error(t('notFound'));
       } else {
-        toast.error(err instanceof Error ? err.message : 'Impossible de rejoindre la partie.');
+        toast.error(err instanceof Error ? err.message : t('error'));
       }
       setLoading(false);
     }
@@ -53,14 +56,14 @@ export default function JoinGamePage() {
     <div className="min-h-[calc(100vh-4rem)] px-5 pb-20 pt-12 text-camp-ink sm:pt-20">
       <div className="mx-auto max-w-md">
         <h1 className="text-[36px] leading-[1.02] sm:text-[44px]">
-          Entre le code qu’on t’a envoyé.
+          {t('title')}
         </h1>
-        <p className="mb-8 mt-3 text-[15px] text-camp-bark">Six lettres ou chiffres, sur l’invitation ou dans le lien.</p>
+        <p className="mb-8 mt-3 text-[15px] text-camp-bark">{t('subtitle')}</p>
         <div className="card-sign p-6 sm:p-8">
 
           <form onSubmit={onSubmit} className="space-y-5">
             <div>
-              <label htmlFor="code" className="field-label">Code de la partie</label>
+              <label htmlFor="code" className="field-label">{t('code')}</label>
               <div className="relative">
                 <KeyRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-camp-bark/40" />
                 <input
@@ -82,22 +85,22 @@ export default function JoinGamePage() {
 
             <div className="flex items-center justify-between gap-3">
               <button type="button" onClick={() => navigate(-1)} className="btn-ghost">
-                <ArrowLeft className="h-4 w-4" /> Retour
+                <ArrowLeft className="h-4 w-4" /> {t('back')}
               </button>
               <button type="submit" disabled={loading} className="btn-primary flex-1">
-                {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Rejoindre'}
+                {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : t('submit')}
               </button>
             </div>
           </form>
 
           <div className="mt-7 border-t border-camp-ink/10" />
           <p className="mt-5 text-center text-sm text-camp-bark">
-            Pas de code ?{' '}
+            {t('noCode')}{' '}
             <button
               onClick={() => navigate('/game/create')}
               className="font-semibold text-camp-ink underline decoration-camp-ember underline-offset-4"
             >
-              Crée une partie
+              {t('createInstead')}
             </button>
           </p>
         </div>
