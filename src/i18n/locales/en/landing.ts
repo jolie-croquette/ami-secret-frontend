@@ -3,96 +3,105 @@ import type fr from '../fr/landing';
 
 const landing: Translation<typeof fr> = {
   hero: {
-    title: 'No more drawing names from a toque.',
-    body: 'Kidonne runs the draw for your gift exchange, whatever the occasion, keeps every name secret and sends reminders right up to the big day. Free, ad-free, in English and French.',
+    title: 'Nobody draws their own husband.',
+    body: 'Or the same person as last time. Kidonne runs your gift exchange draw by your rules, and everyone joins with a link and a first name. Nobody has to make an account. It’s free, and there are no ads.',
     ctaSignup: 'Start an exchange',
     ctaGames: 'Open my games',
     ctaCode: 'I got a code',
   },
   timeline: {
-    title: 'A gift exchange, from the invite to the big day.',
+    title: 'Twelve days. Zero reply-all.',
     occasions:
-      'It works for Christmas, a birthday, Valentine’s Day, an office party, a summer camp or a crew that swaps gifts all year long.',
+      'The example is an office Valentine’s. It works the same for Christmas Eve at your grandmother’s, a weekend at the cottage or a summer camp of 80 kids.',
     steps: {
       create: {
         date: 'February 2',
-        text: 'You create the game “Office Valentine’s” and send the link to the team.',
+        text: 'You create “Office Valentine’s” and drop the link in the team channel. A first name is all anyone needs to join.',
       },
       fill: {
         date: 'February 4',
-        text: 'Everyone has filled in what they like and what to avoid. You note that Julie and Marc shouldn’t draw each other.',
+        text: 'Everyone has written what they like and what they can’t stand. You mark that Julie and Marc can’t draw each other. They’ve been dating since summer.',
       },
       draw: {
         date: 'February 6',
-        text: 'You run the draw. Everyone gets a notification and finds out their name when they open the game.',
+        text: 'You run the draw. Everyone opens the game to see their name, and can message the person they’re spoiling without signing it.',
       },
       day: {
         date: 'February 14',
-        text: 'A reminder on the day, then the exchange at the team lunch. The gift photos stay in the game.',
+        text: 'A reminder on the day. At lunch you reveal who had who, and anyone who wants to posts their “it was me” to their story.',
       },
     },
   },
   tour: {
-    title: 'Works on any phone, nothing to download.',
+    title: 'There’s no app to install. It’s a link.',
     shots: {
-      dashboard: { alt: 'The list of your current games', caption: 'All your games in one place.' },
-      lobby: { alt: 'The person you’re spoiling and what they like', caption: 'The name you drew, with what they like.' },
-      chat: { alt: 'Anonymous messages between players', caption: 'Hints, without saying who you are.' },
+      dashboard: {
+        alt: 'The list of your current games',
+        caption: 'One game per crew. Work stays out of the family one.',
+      },
+      lobby: {
+        alt: 'The person you’re spoiling and what they like',
+        caption: 'Sophie doesn’t want perfume. It’s right there. No excuses.',
+      },
+      chat: {
+        alt: 'Anonymous messages between players',
+        caption: 'Ask for their shoe size without blowing your cover.',
+      },
     },
   },
   formulas: {
-    title: 'A ready-made formula, or your own.',
-    body: 'Every formula is free. Your crew decides the gift budget.',
+    title: 'One Christmas Eve or seven weeks of camp.',
+    body: 'Every formula is free. Your crew sets the gift budget, not us.',
     colName: 'Formula',
     colHow: 'How it works',
     items: {
       once: {
         name: 'One exchange, one time',
-        rythme: 'One gift each, on the day you choose',
-        note: 'Family Christmas, a birthday, Valentine’s Day, an office party.',
+        rythme: 'One gift each, on the day you pick',
+        note: 'Christmas Eve, the office party, a friend’s birthday.',
       },
       weeks: {
         name: 'Several weeks',
-        rythme: 'A small gift every week, for as many weeks as you like',
-        note: 'Made for summer camps and counsellor teams.',
+        rythme: 'A small gift every week, for as long as you want',
+        note: 'Built for camps. Kids don’t need an email: they draw with a printed ticket and its QR code.',
       },
       monthly: {
         name: 'Ongoing group',
-        rythme: 'A new draw every month',
-        note: 'With a different little mission each month.',
+        rythme: 'A new draw every month, on its own',
+        note: 'With a small mission each month. New people can join along the way.',
       },
       custom: {
         name: 'Your formula',
-        rythme: 'You set the length, the reminders and the pace',
-        note: 'For everything that doesn’t fit the others.',
+        rythme: 'You pick how long it runs and when reminders go out',
+        note: 'For the crew that does nothing like everyone else.',
       },
     },
   },
   features: {
-    title: 'What the hat couldn’t do.',
+    title: 'Every way a gift exchange goes wrong.',
     items: {
       rules: {
-        title: 'The draw follows your rules',
-        text: 'Couples and roommates don’t draw each other, and nobody gets the same person as last time.',
+        title: 'The roommates who drew each other',
+        text: 'You say who can’t draw who, and when you redraw, nobody lands on the same person twice.',
       },
       wishes: {
-        title: 'Everyone writes what they want',
-        text: 'What they like, what to avoid, allergies and a wishlist with links.',
+        title: 'The third scarf this year',
+        text: 'Everyone notes what they like, what they don’t want and any allergies, plus a wishlist with links.',
       },
       hints: {
-        title: 'Hints without giving yourself away',
-        text: 'You write to the person you’re spoiling, they write back, and your name never shows up.',
+        title: 'The “what’s your shoe size?” that gives it away',
+        text: 'You message the person you’re spoiling, they write back, and your name never shows up.',
       },
       reminders: {
-        title: 'Reminders take care of themselves',
-        text: 'The draw, new messages and gift day, right on your phone.',
+        title: 'The one who shows up empty-handed',
+        text: 'The draw, new messages and gift day come in as notifications on their phone.',
       },
     },
     privacy:
-      'We don’t sell your personal information. You can ask for it to be deleted at any time, as Québec’s Law 25 provides.',
+      'Your info stays yours. We don’t sell it, and you can ask us to delete it anytime, as Québec’s Law 25 provides.',
   },
   finalCta: {
-    title: 'Is your crew ready for the draw?',
+    title: 'Your crew just types a first name.',
   },
   newName: {
     back: 'Back',

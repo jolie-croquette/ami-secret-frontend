@@ -7,10 +7,10 @@ const seo: Translation<typeof fr> = {
   home: {
     title: 'Kidonne: Free Secret Santa Generator for Friends, Family & Work',
     description:
-      'Set up your gift exchange in 2 minutes with Kidonne: secret name draw, wishlists, anonymous messages, photos and reminders. Free and ad-free, for friends, family, the office or school.',
-    ogTitle: 'Kidonne: your gift exchange, minus the hassle',
+      'Kidonne runs your Secret Santa draw by your rules. Everyone joins with a link and a first name, no account needed. Anonymous messages, wishlists and reminders. Free, no ads.',
+    ogTitle: 'Kidonne: nobody draws their own husband',
     ogDescription:
-      'Secret draw, wishlists, anonymous messages, photos and reminders: everything you need for a gift exchange to remember. Free and ad-free.',
+      'Your gift exchange draw, by your rules. Everyone joins with a link and a first name. Free, no ads.',
   },
   login: {
     title: 'Log in or sign up | Kidonne',
