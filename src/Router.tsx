@@ -38,6 +38,12 @@ const PrintTickets = lazy(() => import('@/pages/PrintTickets'));
 const ValentinePage = lazy(() => import('@/pages/ValentinePage'));
 const SharePhoto = lazy(() => import('@/pages/SharePhoto'));
 
+// Revue design v3 (temporaire) : trois directions d'accueil, hors du Layout.
+const DesignIndex = lazy(() => import('@/pages/design/DesignIndex'));
+const DirectionA = lazy(() => import('@/pages/design/DirectionA'));
+const DirectionB = lazy(() => import('@/pages/design/DirectionB'));
+const DirectionC = lazy(() => import('@/pages/design/DirectionC'));
+
 const NotFound = () => {
   const { t } = useTranslation();
   return (
@@ -197,6 +203,11 @@ const appRoutes: RouteObject[] = [
 ];
 
 export const router = createBrowserRouter([
+  // Revue design v3 (temporaire, non indexée : servie par app.html)
+  { path: '/design', element: withSuspense(<DesignIndex />) },
+  { path: '/design/a', element: withSuspense(<DirectionA />) },
+  { path: '/design/b', element: withSuspense(<DirectionB />) },
+  { path: '/design/c', element: withSuspense(<DirectionC />) },
   {
     // Un SEUL Layout pour toute l'app
     element: <Layout />,
