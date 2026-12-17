@@ -123,6 +123,7 @@ const landing = {
     cta: 'Créer l’échange de mon bureau',
     ctaCode: 'J’ai un code',
     free: 'Gratuit. Tes collègues peuvent jouer avec juste leur prénom.',
+    slip: { name: 'Mathieu', likes: 'Café noir, plantes', avoid: 'Chocolat', budget: '10 $' },
     how: {
       title: 'Comment ça marche',
       create: { title: 'Tu crées la partie', text: 'Choisis « Saint-Valentin au bureau » : budget de 10 $ suggéré et rappel deux jours avant.' },

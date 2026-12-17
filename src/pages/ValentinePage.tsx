@@ -39,7 +39,13 @@ export default function ValentinePage() {
             <p className="mt-3 text-sm text-camp-bark">{t('free')}</p>
           </div>
           <div className="relative mx-auto h-[300px] w-full max-w-[380px]" aria-hidden>
-            <PaperSlip className="absolute left-1/2 top-6 -translate-x-1/2 rotate-[4deg]" />
+            <PaperSlip
+              name={t('slip.name')}
+              likes={t('slip.likes')}
+              avoid={t('slip.avoid')}
+              budget={t('slip.budget')}
+              className="absolute left-1/2 top-6 -translate-x-1/2 rotate-[4deg]"
+            />
           </div>
         </div>
       </section>
