@@ -1,105 +1,105 @@
 /** Page d'accueil publique (promotion de l'app). */
 const landing = {
   hero: {
-    title: 'Personne pige son chum.',
-    body: 'Ni la même personne que la dernière fois. Kidonne fait le tirage de ton échange de cadeaux selon tes règles, et ta gang embarque avec un lien et son prénom, sans se créer de compte. C’est gratuit et y’a pas de pub.',
+    title: 'Organise ton échange de cadeaux en ligne, gratuitement.',
+    body: 'Fais la pige en ligne, ajoute tes exclusions et laisse chacun remplir sa liste de souhaits. Tes participants se joignent avec un lien et leur prénom, sans créer de compte. Gratuit et sans publicité.',
     ctaSignup: 'Créer un échange',
     ctaGames: 'Ouvrir mes parties',
     ctaCode: 'J’ai reçu un code',
   },
   timeline: {
-    title: 'Douze jours. Pas un seul « Répondre à tous ».',
+    title: 'Comment ça marche',
     occasions:
-      'L’exemple, c’est la Saint-Valentin au bureau. Ça marche pareil pour le réveillon chez ta grand-mère, le chalet entre chums ou un camp de 80 jeunes.',
+      'Pour Noël en famille, un party de bureau, la Saint-Valentin, un camp ou un groupe d’amis.',
     steps: {
       create: {
-        date: '2 février',
-        text: 'Tu crées « Saint-Valentin au bureau » et tu colles le lien dans le canal de l’équipe. Un prénom suffit pour embarquer.',
+        date: '1. Crée l’échange',
+        text: 'Donne un nom à ton échange, choisis la date et le budget, puis partage le lien d’invitation.',
       },
       fill: {
-        date: '4 février',
-        text: 'Chacun a écrit ce qu’il aime et ce qu’il endure pas. Tu indiques que Julie et Marc se pigent pas : ils sortent ensemble depuis l’été.',
+        date: '2. Chacun s’inscrit',
+        text: 'Les participants entrent leur prénom, remplissent leur liste de souhaits et indiquent ce qu’ils n’aiment pas. Tu ajoutes les exclusions, comme les couples.',
       },
       draw: {
-        date: '6 février',
-        text: 'Tu lances le tirage. Chacun découvre son nom en ouvrant la partie et peut écrire à la personne qu’il gâte, sans signer.',
+        date: '3. Lance la pige',
+        text: 'Chacun découvre en privé la personne à qui il offre un cadeau et peut lui écrire de façon anonyme.',
       },
       day: {
-        date: '14 février',
-        text: 'Rappel le jour même. Au dîner, tu révèles qui gâtait qui, et ceux qui veulent publient leur « c’était moi » en story.',
+        date: '4. Le jour de l’échange',
+        text: 'Un rappel est envoyé le jour même. Après la révélation, chacun peut partager une image de son ami secret.',
       },
     },
   },
   tour: {
-    title: 'Pas d’app à installer. C’est un lien.',
+    title: 'Aucune application à télécharger. Tout fonctionne avec un lien.',
     shots: {
       dashboard: {
         alt: 'La liste de tes parties en cours',
-        caption: 'Une partie par gang. Le bureau se mêle pas à la famille.',
+        caption: 'Toutes tes parties au même endroit : famille, amis, bureau.',
       },
       lobby: {
         alt: 'La personne que tu gâtes et ses goûts',
-        caption: 'Sophie veut pas de parfum. C’est écrit, t’as pas d’excuse.',
+        caption: 'Les goûts et la liste de souhaits de la personne que tu as pigée.',
       },
       chat: {
         alt: 'Messages anonymes entre participants',
-        caption: 'Tu peux lui demander sa pointure sans te trahir.',
+        caption: 'Des messages anonymes pour poser tes questions sans te dévoiler.',
       },
     },
   },
   formulas: {
-    title: 'Un soir de Noël ou sept semaines de camp.',
-    body: 'Toutes les formules sont gratuites. Le budget des cadeaux, c’est ta gang qui le fixe, pas nous.',
+    title: 'Une formule pour chaque occasion',
+    body: 'Toutes les formules sont gratuites. Le budget des cadeaux, c’est ton groupe qui le fixe.',
     colName: 'Formule',
-    colHow: 'Comment ça se passe',
+    colHow: 'Fonctionnement',
     items: {
       once: {
         name: 'Un échange, une fois',
         rythme: 'Un cadeau chacun, le jour que tu choisis',
-        note: 'Le réveillon, le party de bureau, la fête d’une amie.',
+        note: 'Noël, un party de bureau, un anniversaire.',
       },
       weeks: {
         name: 'Plusieurs semaines',
         rythme: 'Un petit cadeau par semaine, aussi longtemps que tu veux',
-        note: 'Pensé pour les camps. Les jeunes ont pas besoin de courriel : ils pigent avec un billet imprimé et son code QR.',
+        note: 'Idéal pour les camps : les jeunes pigent avec un billet imprimé et son code QR, sans courriel.',
       },
       monthly: {
         name: 'Groupe permanent',
-        rythme: 'Un nouveau tirage chaque mois, qui se fait tout seul',
-        note: 'Avec une petite mission par mois. Les nouveaux peuvent embarquer en cours de route.',
+        rythme: 'Un nouveau tirage chaque mois, automatiquement',
+        note: 'Une petite mission chaque mois. De nouvelles personnes peuvent se joindre en cours de route.',
       },
       custom: {
         name: 'Ta formule',
         rythme: 'Tu choisis la durée et le moment des rappels',
-        note: 'Pour la gang qui fait rien comme les autres.',
+        note: 'Pour les échanges qui sortent de l’ordinaire.',
       },
     },
   },
   features: {
-    title: 'Tout ce qui fait rater un échange de cadeaux.',
+    title: 'Tout ce qu’il faut pour un échange réussi',
     items: {
       rules: {
-        title: 'Les colocs qui se pigent entre eux',
-        text: 'Tu dis qui ne doit pas se piger, et quand tu refais un tirage, personne retombe sur la même personne.',
+        title: 'Exclusions',
+        text: 'Indique qui ne doit pas se piger, comme les couples ou les colocs. Lors d’un nouveau tirage, personne ne retombe sur la même personne.',
       },
       wishes: {
-        title: 'Le troisième foulard de l’année',
-        text: 'Chacun note ce qu’il aime, ce qu’il veut pas et ses allergies, avec une liste de souhaits et des liens.',
+        title: 'Listes de souhaits',
+        text: 'Chacun indique ce qu’il aime, ce qu’il n’aime pas et ses allergies, avec des liens vers les cadeaux souhaités.',
       },
       hints: {
-        title: 'Le « c’est quoi ta pointure? » qui vend la mèche',
-        text: 'Tu écris à la personne que tu gâtes, elle te répond, et ton nom apparaît jamais.',
+        title: 'Messages anonymes',
+        text: 'Écris à la personne que tu as pigée et lis ses réponses, sans jamais révéler ton nom.',
       },
       reminders: {
-        title: 'Celui qui arrive les mains vides',
-        text: 'Le tirage, les nouveaux messages et le jour J arrivent en notification sur le téléphone.',
+        title: 'Rappels',
+        text: 'Le tirage, les nouveaux messages et le jour de l’échange arrivent en notification.',
       },
     },
     privacy:
-      'Tes infos restent à toi. On les vend pas, et tu peux demander qu’on les efface n’importe quand, comme le prévoit la Loi 25.',
+      'Tes données restent privées. Elles ne sont jamais vendues et tu peux demander leur suppression en tout temps, conformément à la Loi 25.',
   },
   finalCta: {
-    title: 'Ta gang a juste à écrire son prénom.',
+    title: 'Crée ton échange de cadeaux en quelques minutes.',
   },
   newName: {
     back: 'Retour',
