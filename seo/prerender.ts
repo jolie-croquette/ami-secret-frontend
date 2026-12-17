@@ -114,7 +114,9 @@ function staticBody(path: PublicPath, lang: Lang, site: string): string {
       parts.push(`<h3>${escapeHtml(item.q)}</h3><p>${escapeHtml(item.a)}</p>`);
     }
   } else {
-    parts.push(`<h1>${escapeHtml(title)}</h1>`, `<p>${escapeHtml(description)}</p>`);
+    // Le titre d'onglet finit par « | Kidonne » : inutile dans le titre de la page.
+    const heading = title.replace(/\s*\|\s*Kidonne$/, '');
+    parts.push(`<h1>${escapeHtml(heading)}</h1>`, `<p>${escapeHtml(description)}</p>`);
   }
 
   const links = NAV[lang]
