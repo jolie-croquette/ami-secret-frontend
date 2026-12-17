@@ -8,13 +8,13 @@ const landing = {
     ctaCode: 'J’ai reçu un code',
   },
   timeline: {
-    title: 'Douze jours. Pas un seul « Répondre à tous ».',
+    title: 'Douze jours. Pas un seul « Répondre à tous ».',
     occasions:
       'L’exemple, c’est la Saint-Valentin au bureau. Ça marche pareil pour le réveillon chez ta grand-mère, le chalet entre chums ou un camp de 80 jeunes.',
     steps: {
       create: {
         date: '2 février',
-        text: 'Tu crées « Saint-Valentin au bureau » et tu colles le lien dans le canal de l’équipe. Un prénom suffit pour embarquer.',
+        text: 'Tu crées « Saint-Valentin au bureau » et tu colles le lien dans le canal de l’équipe. Un prénom suffit pour embarquer.',
       },
       fill: {
         date: '4 février',
@@ -26,7 +26,7 @@ const landing = {
       },
       day: {
         date: '14 février',
-        text: 'Rappel le jour même. Au dîner, tu révèles qui gâtait qui, et ceux qui veulent publient leur « c’était moi » en story.',
+        text: 'Rappel le jour même. Au dîner, tu révèles qui gâtait qui, et ceux qui veulent publient leur « c’était moi » en story.',
       },
     },
   },
@@ -87,7 +87,7 @@ const landing = {
         text: 'Chacun note ce qu’il aime, ce qu’il veut pas et ses allergies, avec une liste de souhaits et des liens.',
       },
       hints: {
-        title: 'Le « c’est quoi ta pointure? » qui vend la mèche',
+        title: 'Le « c’est quoi ta pointure? » qui vend la mèche',
         text: 'Tu écris à la personne que tu gâtes, elle te répond, et ton nom apparaît jamais.',
       },
       reminders: {
