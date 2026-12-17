@@ -125,6 +125,7 @@ const landing: Translation<typeof fr> = {
     cta: 'Set up my office exchange',
     ctaCode: 'I have a code',
     free: 'Free. Coworkers can play with just their first name.',
+    slip: { name: 'Mathieu', likes: 'Black coffee, plants', avoid: 'Chocolate', budget: '$10' },
     how: {
       title: 'How it works',
       create: { title: 'You create the game', text: 'Pick “Valentine’s Day at the office”: a suggested $10 budget and a reminder two days before.' },
