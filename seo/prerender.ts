@@ -230,6 +230,8 @@ export default function seoPrerender(siteUrl: string, vercelJsonPath: string): P
   return {
     name: 'kidonne-seo-prerender',
     apply: 'build',
+    // Après le plugin HTML de Vite, qui émet index.html dans son propre generateBundle.
+    enforce: 'post',
     buildStart() {
       checkVercelRewrites(readFileSync(vercelJsonPath, 'utf8'));
     },
