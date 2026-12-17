@@ -36,7 +36,7 @@ const common: Translation<typeof fr> = {
     suggestionCta: 'Voir en français',
   },
   footer: {
-    madeBy: 'Made in Quebec by Splash, {{year}}.',
+    madeBy: 'Made in Quebec, {{year}}.',
     formerly: 'Formerly Ami Secret',
     navLabel: 'Footer links',
     create: 'Start a game',

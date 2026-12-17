@@ -34,7 +34,7 @@ const common = {
     suggestionCta: 'View in English',
   },
   footer: {
-    madeBy: 'Fait au Québec par Splash, {{year}}.',
+    madeBy: 'Fait au Québec, {{year}}.',
     formerly: 'Anciennement Ami Secret',
     navLabel: 'Liens du pied de page',
     create: 'Créer une partie',
