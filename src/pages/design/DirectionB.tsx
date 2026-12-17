@@ -70,8 +70,8 @@ export default function DirectionB() {
       </header>
 
       {/* ouverture : les papiers */}
-      <section className="relative px-5 md:px-10 pt-10 md:pt-16 pb-24 md:pb-32">
-        <h1 className="text-[56px] leading-[0.95] md:text-[120px] font-bold tracking-[-0.04em] max-w-[11ch]">
+      <section className="relative px-5 md:px-10 pt-10 md:pt-16 pb-24 md:pb-32 md:min-h-[680px]">
+        <h1 className="text-[56px] leading-[0.95] md:text-[120px] font-bold tracking-[-0.04em] max-w-[7ch]">
           Pige des noms.
         </h1>
         <p className="mt-6 text-xl md:text-2xl max-w-[30ch] leading-snug">
@@ -87,7 +87,7 @@ export default function DirectionB() {
         </div>
 
         {/* les papiers éparpillés */}
-        <div className="relative mt-16 h-[360px] md:absolute md:right-8 md:top-6 md:mt-0 md:h-[560px] md:w-[52%]" aria-hidden>
+        <div className="relative mt-16 h-[360px] md:absolute md:right-8 md:top-24 md:mt-0 md:h-[540px] md:w-[46%]" aria-hidden>
           <Slip rotate={-7} style={{ left: '4%', top: '6%' }}>Exclusions pour<br />les couples.</Slip>
           <Slip rotate={5} style={{ left: '48%', top: '0%' }}>Liste de souhaits,<br />avec les liens.</Slip>
           <Slip rotate={-2} style={{ left: '18%', top: '36%' }}>Pas de compte pour<br />les invités.</Slip>
