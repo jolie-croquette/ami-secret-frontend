@@ -33,6 +33,9 @@ const AdminPrivacyRequests = lazy(() => import('@/pages/admin/AdminPrivacyReques
 const PrivacyPolicy = lazy(() => import('@/pages/PrivacyPolicy'));
 const TermsOfUse = lazy(() => import('@/pages/TermsOfUse'));
 const NewName = lazy(() => import('@/pages/NewName'));
+const TicketPage = lazy(() => import('@/pages/TicketPage'));
+const PrintTickets = lazy(() => import('@/pages/PrintTickets'));
+const ValentinePage = lazy(() => import('@/pages/ValentinePage'));
 const SharePhoto = lazy(() => import('@/pages/SharePhoto'));
 
 const NotFound = () => {
@@ -115,7 +118,7 @@ const appRoutes: RouteObject[] = [
     // principal (emails): /game/join?code=ABC123
     path: 'game/join',
     element: withSuspense(
-      <RequireAuth>
+      <RequireAuth optional>
         <JoinGamePage />
       </RequireAuth>
     ),
@@ -124,7 +127,7 @@ const appRoutes: RouteObject[] = [
     // alias: /game/join/ABC123
     path: 'game/join/:code',
     element: withSuspense(
-      <RequireAuth>
+      <RequireAuth optional>
         <JoinGamePage />
       </RequireAuth>
     ),
@@ -156,6 +159,22 @@ const appRoutes: RouteObject[] = [
   // pages légales (publiques)
   { path: 'privacy', element: withSuspense(<PrivacyPolicy />) },
   { path: 'terms', element: withSuspense(<TermsOfUse />) },
+
+  // Billet ou lien perso d'un joueur sans compte (publique)
+  { path: 'billet/:token', element: withSuspense(<TicketPage />) },
+
+  // Billets à imprimer (mode camp et classe)
+  {
+    path: 'lobby/:code/billets',
+    element: withSuspense(
+      <RequireAuth>
+        <PrintTickets />
+      </RequireAuth>
+    ),
+  },
+
+  // Occasion : Saint-Valentin au bureau (publique, pour Google)
+  { path: 'saint-valentin', element: withSuspense(<ValentinePage />) },
 
   // Ami Secret devient Kidonne (publique)
   { path: 'nouveau-nom', element: withSuspense(<NewName />) },

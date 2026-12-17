@@ -81,4 +81,20 @@
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
+  <url>
+    <loc>https://amisecret.xyz/saint-valentin</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://amisecret.xyz/saint-valentin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amisecret.xyz/en/saint-valentin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amisecret.xyz/saint-valentin" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://amisecret.xyz/en/saint-valentin</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://amisecret.xyz/saint-valentin" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://amisecret.xyz/en/saint-valentin" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://amisecret.xyz/saint-valentin" />
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

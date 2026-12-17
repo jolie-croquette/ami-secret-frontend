@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useNavigate } from '@/i18n/navigation';
@@ -19,6 +20,8 @@ import type { GamePreset } from '@/api/types';
 import 'react-toastify/dist/ReactToastify.css';
 
 const CUSTOM = 'custom';
+/** Formule où l'animateur entre les prénoms et ne pige pas lui-même. */
+const CAMP_PRESET = 'camp-classe';
 
 /** Réglages de départ de « Sur mesure » (et si les formules ne chargent pas). */
 const CUSTOM_DEFAULTS = { weeks: 1, reminderDays: 2, monthly: false, avoidRepeat: true };
@@ -55,6 +58,9 @@ export default function CreateGame() {
   const [tweaked, setTweaked] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const navigate = useNavigate();
+  // Une page d'occasion (ex. Saint-Valentin) peut présélectionner sa formule : ?formule=…
+  const [search] = useSearchParams();
+  const wanted = search.get('formule');
 
   const applyPreset = (p: GamePreset | null, keepBudget: boolean) => {
     setWeeks(String(p?.numberOfWeeks ?? CUSTOM_DEFAULTS.weeks));
@@ -78,8 +84,9 @@ export default function CreateGame() {
         if (presetsLoaded.current) return;
         presetsLoaded.current = true;
         // Une formule est choisie par défaut : un clic de moins pour la plupart des gens.
-        setPreset(list[0].key);
-        applyPreset(list[0], false);
+        const first = list.find((p) => p.key === wanted) ?? list[0];
+        setPreset(first.key);
+        applyPreset(first, false);
       })
       .catch(() => {
         // Sans formules, « Sur mesure » reste utilisable avec ses réglages ouverts.
@@ -144,8 +151,8 @@ export default function CreateGame() {
 
   // Les règles du jeu en mots simples, d'après les réglages actuels.
   const steps: string[] = [
-    t('steps.invite'),
-    t('steps.exclusions'),
+    preset === CAMP_PRESET ? t('steps.inviteCamp') : t('steps.invite'),
+    preset === CAMP_PRESET ? t('steps.exclusionsCamp') : t('steps.exclusions'),
     `${t('steps.draw')}${avoidRepeat ? t('steps.noRepeat') : ''}`,
     monthly
       ? `${t('steps.monthly')}${reminderText}`
@@ -411,7 +418,9 @@ export default function CreateGame() {
             {submitting ? <Loader2 className="h-5 w-5 animate-spin" /> : t('submit')}
           </button>
         </div>
-        <p className="mt-3 text-center text-xs text-camp-bark">{t('hint')}</p>
+        <p className="mt-3 text-center text-xs text-camp-bark">
+          {preset === CAMP_PRESET ? t('hintCamp') : t('hint')}
+        </p>
 
       </form>
 

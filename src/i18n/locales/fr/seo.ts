@@ -26,6 +26,11 @@ const seo = {
     title: 'Ami Secret devient Kidonne',
     description: "Ami Secret s'appelle maintenant Kidonne. Ce qui change, et tout ce qui reste pareil.",
   },
+  valentine: {
+    title: 'Saint-Valentin au bureau : échange anonyme entre collègues | Kidonne',
+    description:
+      'Organise une Saint-Valentin au bureau en ami secret : tirage anonyme, budget de 10 $, idées de cadeaux et rappels. Gratuit, prêt en 2 minutes, sans compte pour tes collègues.',
+  },
   app: {
     title: 'Kidonne',
   },

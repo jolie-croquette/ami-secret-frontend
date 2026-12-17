@@ -29,6 +29,15 @@ export const authApi = {
   forgotPassword: (email: string) =>
     api.post<{ ok: boolean }>('/auth/forgot-password', { email }),
 
+  /** Ouvre la session d'un joueur sans compte à partir de son billet ou lien perso. */
+  guestAccess: (token: string) => api.post<{ ok: boolean; code: string | null }>('/auth/guest-access', { token }),
+
+  /** Lien perso d'un joueur sans compte (pour revenir sur un autre appareil). */
+  guestLink: () => api.get<{ accessLink: string }>('/auth/guest-link'),
+
+  /** Un joueur sans compte garde son accès en ajoutant un courriel et un mot de passe. */
+  claim: (email: string, password: string) => api.post<{ ok: boolean }>('/auth/claim', { email, password }),
+
   /** Définit un nouveau mot de passe à partir d'un jeton de réinitialisation. */
   resetPassword: (token: string, password: string) =>
     api.post<{ ok: boolean }>('/auth/reset-password', { token, password }),

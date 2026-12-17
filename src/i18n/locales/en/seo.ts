@@ -28,6 +28,11 @@ const seo: Translation<typeof fr> = {
     title: 'Ami Secret is now Kidonne',
     description: 'Ami Secret is now called Kidonne. What changes, and everything that stays the same.',
   },
+  valentine: {
+    title: 'Valentine’s Day at the office: an anonymous coworker exchange | Kidonne',
+    description:
+      'Run a Secret Santa–style Valentine’s Day at the office: anonymous draw, $10 budget, gift ideas and reminders. Free, ready in 2 minutes, no account needed for coworkers.',
+  },
   app: {
     title: 'Kidonne',
   },

@@ -116,6 +116,41 @@ const landing = {
     why:
       '« Ami secret », c’est juste une sorte d’échange. Les gens s’en servent aussi pour la Saint-Valentin au bureau, les fêtes de famille, les camps et les groupes qui pigent chaque mois. Kidonne, ça marche pour toutes les occasions.',
   },
+  valentine: {
+    kicker: 'Saint-Valentin au bureau',
+    title: 'Un ami secret pour la Saint-Valentin au bureau.',
+    body: 'Chaque collègue pige quelqu’un en secret et lui offre une petite attention le 14 février. Pas de romance, juste de l’appréciation. C’est prêt en deux minutes.',
+    cta: 'Créer l’échange de mon bureau',
+    ctaCode: 'J’ai un code',
+    free: 'Gratuit. Tes collègues peuvent jouer avec juste leur prénom.',
+    slip: { name: 'Mathieu', likes: 'Café noir, plantes', avoid: 'Chocolat', budget: '10 $' },
+    how: {
+      title: 'Comment ça marche',
+      create: { title: 'Tu crées la partie', text: 'Choisis « Saint-Valentin au bureau » : budget de 10 $ suggéré et rappel deux jours avant.' },
+      draw: { title: 'Tu fais le tirage début février', text: 'Partage le lien dans le canal de l’équipe. Chacun pige quelqu’un, en secret.' },
+      give: { title: 'Le 14, on se gâte', text: 'Une attention sur le bureau, puis tu révèles qui gâtait qui. Chacun peut partager sa révélation.' },
+    },
+    ideas: {
+      title: 'Des idées à moins de 10 $',
+      intro: 'Petit, personnel et facile à laisser sur un bureau.',
+      list: {
+        coffee: 'Le café préféré de la personne, avec un mot',
+        plant: 'Une petite plante grasse pour son bureau',
+        note: 'Une carte qui dit ce que tu apprécies de travailler avec elle',
+        snack: 'Sa collation favorite (vérifie les allergies dans sa liste)',
+        desk: 'Un gadget de bureau : stylo cool, post-it drôles, tasse',
+        playlist: 'Une liste de lecture faite pour elle, avec un code QR',
+      },
+    },
+    faq: {
+      title: 'Questions fréquentes',
+      awkward: { q: 'Ce n’est pas gênant, la Saint-Valentin au bureau ?', a: 'On parle d’appréciation entre collègues, pas de romance. Le tirage est anonyme, et l’organisateur peut empêcher certaines paires de se piger.' },
+      cost: { q: 'Combien ça coûte ?', a: 'Kidonne est gratuit. Tu suggères un budget, et Kidonne ne demande jamais de payer.' },
+      account: { q: 'Mes collègues doivent-ils créer un compte ?', a: 'Non. Avec le lien, un prénom suffit. Ceux qui veulent peuvent ajouter un courriel plus tard.' },
+      when: { q: 'Quand faire le tirage ?', a: 'Vers le début de février, pour laisser une semaine ou deux à chacun.' },
+      remote: { q: 'Et si l’équipe est en télétravail ?', a: 'Ça marche aussi : une carte-cadeau, une livraison ou un mot. Les messages anonymes permettent de demander l’adresse sans se trahir.' },
+    },
+  },
 };
 
 export default landing;

@@ -118,6 +118,41 @@ const landing: Translation<typeof fr> = {
     why:
       '“Ami secret” (secret friend) is just one kind of exchange. People also use it for Valentine’s Day at the office, family parties, camps and groups that draw names every month. Kidonne works for every occasion.',
   },
+  valentine: {
+    kicker: 'Valentine’s Day at the office',
+    title: 'A Secret Santa for Valentine’s Day at the office.',
+    body: 'Each coworker secretly draws someone and leaves them a small treat on February 14. No romance, just appreciation. It’s ready in two minutes.',
+    cta: 'Set up my office exchange',
+    ctaCode: 'I have a code',
+    free: 'Free. Coworkers can play with just their first name.',
+    slip: { name: 'Mathieu', likes: 'Black coffee, plants', avoid: 'Chocolate', budget: '$10' },
+    how: {
+      title: 'How it works',
+      create: { title: 'You create the game', text: 'Pick “Valentine’s Day at the office”: a suggested $10 budget and a reminder two days before.' },
+      draw: { title: 'You draw names in early February', text: 'Share the link in your team channel. Everyone draws someone, in secret.' },
+      give: { title: 'On the 14th, the treats come out', text: 'A small gift on the desk, then you reveal who had whom. Everyone can share their reveal.' },
+    },
+    ideas: {
+      title: 'Ideas under $10',
+      intro: 'Small, personal and easy to leave on a desk.',
+      list: {
+        coffee: 'Their favourite coffee, with a note',
+        plant: 'A small succulent for their desk',
+        note: 'A card about what you enjoy about working with them',
+        snack: 'Their favourite snack (check allergies on their list)',
+        desk: 'A desk gadget: a fun pen, silly sticky notes, a mug',
+        playlist: 'A playlist made for them, with a QR code',
+      },
+    },
+    faq: {
+      title: 'Questions',
+      awkward: { q: 'Isn’t Valentine’s Day at the office awkward?', a: 'It’s about appreciation between coworkers, not romance. The draw is anonymous, and the organizer can keep certain pairs from drawing each other.' },
+      cost: { q: 'How much does it cost?', a: 'Kidonne is free. You suggest a budget, and Kidonne never asks anyone to pay.' },
+      account: { q: 'Do my coworkers need an account?', a: 'No. With the link, a first name is enough. Anyone can add an email later.' },
+      when: { q: 'When should we draw names?', a: 'Around early February, so everyone has a week or two.' },
+      remote: { q: 'What if the team works remotely?', a: 'It still works: a gift card, a delivery or a note. Anonymous messages let you ask for an address without giving yourself away.' },
+    },
+  },
 };
 
 export default landing;

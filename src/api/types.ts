@@ -22,7 +22,10 @@ export interface AuthUser {
   lastName?: string;
   /** Nom de camp (surnom) — affiché dans les parties s'il est présent. */
   campName?: string;
-  email: string;
+  /** null pour un compte sans courriel (invité, mode camp). */
+  email: string | null;
+  /** Compte sans courriel : rejoint avec juste un prénom ou par billet. */
+  isGuest?: boolean;
   role?: UserRole;
   isBanned?: boolean;
   likes: string[];
@@ -207,6 +210,8 @@ export interface GamePlayer {
   name: string;
   email?: string;
   avatarUrl?: string | null;
+  /** Joueur sans compte : « link » (lien avec prénom) ou « roster » (billet du mode camp). */
+  guest?: 'link' | 'roster';
 }
 
 export interface AssignmentPerson {
@@ -245,6 +250,24 @@ export interface GameDetails {
   rules?: GameRules;
   /** Invitations envoyées — visibles des organisateurs seulement. */
   invites?: GameInvite[];
+  /** Accepte qu'on rejoigne avec juste un prénom (sans compte). */
+  allowGuests?: boolean;
+}
+
+export interface GameTicket {
+  userId: string;
+  name: string;
+  /** Lien perso du jeune (encodé dans le code QR du billet). */
+  link: string;
+  /** Nom pigé, seulement si demandé et après le tirage. */
+  target?: string | null;
+}
+
+export interface GameTickets {
+  gameName: string;
+  code: string;
+  status: GameStatus;
+  tickets: GameTicket[];
 }
 
 export interface TargetPreferences {

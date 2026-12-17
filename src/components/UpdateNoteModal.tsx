@@ -22,7 +22,7 @@ export default function UpdateNoteModal() {
 
   useEffect(() => {
     // On n'affiche qu'une fois le profil complété, pour ne pas chevaucher le wizard.
-    if (user && user.onBoarded && user.lastSeenUpdate !== UPDATE_NOTE_VERSION) setOpen(true);
+    if (user && user.onBoarded && !user.isGuest && user.lastSeenUpdate !== UPDATE_NOTE_VERSION) setOpen(true);
     else setOpen(false);
   }, [user]);
 

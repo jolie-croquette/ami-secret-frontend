@@ -48,6 +48,10 @@ import ProgressViz from '@/components/lobby/ProgressViz';
 import GiftPhotoPrompt from '@/components/lobby/GiftPhotoPrompt';
 import GiftPhotoFeed from '@/components/lobby/GiftPhotoFeed';
 import OrganizerTools from '@/components/lobby/OrganizerTools';
+import CampTools from '@/components/lobby/CampTools';
+import GuestAccessCard from '@/components/lobby/GuestAccessCard';
+import ShareReveal from '@/components/lobby/ShareReveal';
+import ScratchCard from '@/components/ScratchCard';
 import 'react-toastify/dist/ReactToastify.css';
 
 const STATUS_META: Record<GameStatus, { classes: string }> = {
@@ -520,6 +524,10 @@ export default function GameLobby({ admin }: { admin: boolean }) {
 
             {/* Invitations, règles du tirage, groupe permanent (organisateur) */}
             {admin && game.isAdmin && <OrganizerTools game={game} onChanged={load} />}
+            {admin && game.isAdmin && <CampTools game={game} onChanged={load} />}
+
+            {/* Joueur sans compte : son lien perso et « garder mon accès » */}
+            {!admin && <GuestAccessCard />}
 
             {/* Tirage / lobby */}
             {!drawn ? (
@@ -546,10 +554,32 @@ export default function GameLobby({ admin }: { admin: boolean }) {
                     </h2>
                     {target ? (
                       <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                          <Avatar name={target.name} url={target.avatarUrl} size="md" />
-                          <p className="font-display text-lg font-semibold text-camp-ink">{target.name}</p>
-                        </div>
+                        {me?.isGuest ? (
+                          // Billet du mode camp : on gratte pour découvrir qui on a pigé.
+                          <ScratchCard storageKey={`kidonne:scratched:${game.code}:${game.recurrence?.round ?? 1}:${me.id}`}>
+                            <div className="flex items-center gap-3 bg-white p-4">
+                              <Avatar name={target.name} url={target.avatarUrl} size="md" />
+                              <p className="font-display text-lg font-semibold text-camp-ink">{target.name}</p>
+                            </div>
+                          </ScratchCard>
+                        ) : (
+                          <div className="flex items-center gap-3">
+                            <Avatar name={target.name} url={target.avatarUrl} size="md" />
+                            <p className="font-display text-lg font-semibold text-camp-ink">{target.name}</p>
+                          </div>
+                        )}
+                        {/* La photo vient de la personne gâtée, qui montre le cadeau reçu. */}
+                        {game.status === 'revealed' && (
+                          <ShareReveal
+                            targetName={target.name}
+                            gameName={game.name}
+                            photoUrl={
+                              [...photos]
+                                .filter((ph) => (typeof ph.user === 'string' ? ph.user : ph.user._id) === target._id)
+                                .sort((a, b) => b.createdAt.localeCompare(a.createdAt))[0]?.imageUrl ?? null
+                            }
+                          />
+                        )}
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                           <div>
                             <p className="field-label">{t('target.likes')}</p>

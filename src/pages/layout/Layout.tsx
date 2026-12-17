@@ -13,11 +13,16 @@ export default function Layout() {
     <>
       <Seo />
       <LangSync />
-      <Header />
+      {/* Les billets imprimés (mode camp) n'ont ni en-tête ni pied de page. */}
+      <div className="print:hidden">
+        <Header />
+      </div>
       <main className="">
         <Outlet />
       </main>
-      <Footer />
+      <div className="print:hidden">
+        <Footer />
+      </div>
       <UpdateNoteModal />
       <EnableNotificationsPrompt />
       <MobileTutorial />
